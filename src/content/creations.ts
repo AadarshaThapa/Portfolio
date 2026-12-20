@@ -1,0 +1,58 @@
+import { type Artwork, visible } from "./profile";
+
+export interface Creation {
+  id: string;
+  title: string;
+  date: string;
+  description: string;
+  cover: Artwork;
+  tools: string[];
+  href?: string;
+  demo?: boolean;
+}
+
+// TODO: add a public href only when the experiment is available.
+const records: Creation[] = [
+  {
+    id: "ridge-plot",
+    cover: { src: "/art/northline-detail.webp", alt: "Elevation chart for a ridge walk" },
+    title: "Ridge plot",
+    date: "2025-05-12",
+    description: "A chart sketch that keeps the same elevation scale when you move between walks.",
+    tools: ["SVG", "TypeScript"],
+    href: "/projects/northline",
+    demo: true,
+  },
+  {
+    id: "four-beats",
+    cover: { src: "/art/cadence-detail.webp", alt: "Four measures of a rhythm sequencer" },
+    title: "Four beats",
+    date: "2025-02-03",
+    description: "A circular sketch for counting a measure and finding the downbeat in silence.",
+    tools: ["Web Audio", "SVG"],
+    href: "/projects/cadence",
+    demo: true,
+  },
+  {
+    id: "book-ends",
+    cover: { src: "/art/offset-detail.webp", alt: "Spread of a geometric print and an essay" },
+    title: "Book ends",
+    date: "2024-09-18",
+    description: "A CSS shelf where every book takes up the same proportion of space it would on a desk.",
+    tools: ["CSS Grid"],
+    href: "/projects/offset",
+    demo: true,
+  },
+  {
+    id: "a-good-measure",
+    cover: { src: "/art/formbook-detail.webp", alt: "A type specimen with adjustable settings" },
+    title: "A good measure",
+    date: "2024-04-23",
+    description: "A small reading experiment that keeps the text fixed while the width of a line changes.",
+    tools: ["CSS", "Font Loading API"],
+    href: "/projects/formbook",
+    demo: true,
+  },
+];
+
+export const creations = records.filter(visible).sort((a, b) => b.date.localeCompare(a.date));

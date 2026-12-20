@@ -1,3 +1,4 @@
+import Footer from '@/components/Footer'
 import localFont from 'next/font/local'
 import { Preferences } from '@/components/Preferences'
 import Header from '@/components/Header'
@@ -16,7 +17,7 @@ export default function Layout({children}:{children:React.ReactNode}){
  <a href="#main" className="skip">{words.skip}</a>
  <Preferences>
  <Header/>
- <main id="main">{children}</main>
+ <main id="main">{children}</main><Footer/>
  </Preferences>
  <div className="grain" aria-hidden="true"/>
  </body></html>

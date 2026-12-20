@@ -1,0 +1,48 @@
+---
+title: "Give the dial a keyboard"
+date: "2025-06-08"
+excerpt: "A radio tuner is an invitation to turn something. Start by deciding what one step means to a listener."
+cover:
+  src: "/art/bandscan.webp"
+  alt: "A blue radio player with a circular dial for moving between field recordings"
+tags: ["Accessibility", "Audio", "HTML"]
+demo: true
+---
+
+A hand on a radio dial can make two very different movements. There’s the long sweep across the band when you’re curious about what’s playing. Then comes the tiny correction when you’ve gone a little too far.
+
+On a keyboard, a single tap should be enough to make that correction.
+
+## Count the stops
+
+Imagine a tuner with five field recordings. It has five useful positions. A listener who wants to hear the recording after the one playing now has a very clear destination.
+
+An HTML range input can make each of those destinations a step. Set the minimum to zero, the maximum to the last index and the step to one. In a React component, the same number can drive the selected label and the position of the needle.
+
+```tsx
+<label htmlFor="station">Recording</label>
+<input
+  id="station"
+  type="range"
+  min={0}
+  max={tracks.length - 1}
+  step={1}
+  value={station}
+  aria-valuetext={tracks[station].title}
+  onChange={event => setStation(event.currentTarget.valueAsNumber)}
+/>
+```
+
+This example assumes a nonempty list. If the collection is empty, a short message can take the place of the tuner.
+
+## Listen to the labels
+
+A number such as three is useful to the program. A title such as *Rain on a tin roof* is useful to the listener. Put the current title beside the control and give the range the same words for its accessible value.
+
+Keep the visible focus ring around the control even when the design calls for a drawn dial. A person using the keyboard needs to see where the next press will go.
+
+## Leave playback alone
+
+Moving the needle and starting the sound are separate choices. Someone can move through several titles while paused and decide which recording to play. A clearly labeled play button makes that possible.
+
+Try the simplest rehearsal. Set the mouse aside, tab to the tuner, move two stops and come back one. Start the recording. Pause it. Then do the whole thing again with a screen reader and listen for the station title at every step.

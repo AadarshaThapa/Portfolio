@@ -75,7 +75,7 @@ function Stage({items}:{items:Project[]}){
       {items.map((p,i)=>p.cover.src&&<Image fill key={p.slug} sizes="54vw" alt={i===current?p.cover.alt:''} src={p.cover.src} data-active={current===i}/>)}
       <Ripple src={item.cover.src}/>
     </Link>}
-    <p className="work-hint caps">{hints.water}</p>
+    {item.cover.src&&<p className="work-hint caps">{hints.water}</p>}
     {count>1&&<ol aria-label={words.projectNav} ref={controls} style={{gridTemplateColumns:'repeat('+count+',minmax(0,1fr))'}}>
       {items.map((p,i)=><li key={p.slug}>
        <button className="caps" aria-pressed={i===current} onClick={()=>choose(i)} onKeyDown={e=>keys(e,i)}>

@@ -1,6 +1,7 @@
 @import "tailwindcss" source("../");
 @import "./header.css";
 @import "./home.css";
+@import "./journal.css";
 
 :root {
  --bg:#e9e9e6;--ink:#111;--body:#2a2a27;--muted:#5c5c56;--line:rgb(17 17 17/.18);

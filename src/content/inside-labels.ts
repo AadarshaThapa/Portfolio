@@ -1,0 +1,146 @@
+// Page headings and interface copy. Personal details and records live in their own files.
+export type PageTitle = {
+  label: string;
+  title: string;
+  secondLine?: string;
+  muted?: string;
+  summary?: string;
+};
+
+export const headings = {
+  about: { label: "About", title: "About", muted: "me." },
+  journey: { label: "My journey", title: "The path", secondLine: "that led", muted: "here." },
+  experience: {
+    label: "Experiences", title: "Work", muted: "history.",
+    summary: "Roles and responsibilities, the tools used along the way and the studies behind the work.",
+  },
+  projects: {
+    label: "Project index",
+    title: "Projects &",
+    muted: "studies.",
+    summary: "Open a project to see how it works, which choices shaped the design and what changed between the first sketch and the final build.",
+  },
+  creations: {
+    label: "Creations",
+    title: "Small experiments",
+    summary: "Short studies of individual interactions, materials and tools.",
+  },
+  certifications: {
+    label: "Certifications",
+    title: "Credentials",
+    secondLine: "&",
+    muted: "awards.",
+    summary: "A collection of certificates and awards, grouped by subject. Filter the list or select a preview to read the full document.",
+  },
+  blogs: {
+    label: "Blogs",
+    title: "Engineering",
+    muted: "notes.",
+    summary: "Short pieces about the decisions behind software, from sketching a new interaction to testing it with a keyboard.",
+  },
+  contact: {
+    label: "Contact",
+    title: "Get in",
+    muted: "touch.",
+    summary: "Tell me what you’re working on, the kind of help you need and when you’d like to start.",
+  },
+  privacy: { label: "Privacy", title: "How this site uses", muted: "data." },
+  missing: {
+    label: "Error 404",
+    title: "Not found",
+    summary: "There’s no page at this address. You can start again from the homepage.",
+  },
+} satisfies Record<string, PageTitle>;
+
+export const inside = {
+  home: "Back home",
+  returning: "Returning home",
+  stay: "Stay on this page",
+  about: "About me",
+  fullStory: "Full story",
+  story: "Read the story",
+  projectCount: "Projects",
+  articleCount: "Articles",
+  chapterCount: "Chapters",
+  email: "Email",
+  education: "Education",
+  skills: "Skills",
+  experience: "Experience",
+  resume: "Download résumé (PDF)",
+  credentials: "Credentials",
+  present: "Present",
+  all: "All",
+  filter: "Filter",
+  filterBy: "Filter by category",
+  results: "results",
+  empty: "No entries have been published yet.",
+  sample: "Sample",
+  preview: "Preview",
+  certificate: "Certificate",
+  view: "View certificate",
+  zoom: "Zoom",
+  fit: "Fit",
+  verify: "Verify",
+  document: "Open document",
+  close: "Close preview",
+  previous: "Previous image",
+  next: "Next image",
+  zoomIn: "Zoom in",
+  zoomOut: "Zoom out",
+  caseStudy: "Case study",
+  allProjects: "All projects",
+  nextProject: "Next project",
+  role: "Role",
+  timeline: "Timeline",
+  status: "Status",
+  stack: "Tools",
+  index: "Article index",
+  featured: "Featured",
+  read: "Read article",
+  minRead: "min read",
+  contents: "On this page",
+  related: "More writing",
+  copyLink: "Copy link",
+  copied: "Copied",
+  copyFallback: "Select and copy this text",
+  share: "Share",
+  reading: "Reading progress",
+} as const;
+
+export const inquiry = {
+  direct: "Contact details",
+  location: "Location",
+  namePlaceholder: "Full name",
+  emailPlaceholder: "you@example.com",
+  messagePlaceholder: "What do you have in mind?",
+  draft: "This form opens a draft in your email app. Review the message and send it there, or copy it to use elsewhere.",
+  example: "This is a demo address. Messages sent here won’t reach me.",
+  unavailable: "Email inquiries are currently unavailable.",
+  name: "Your name",
+  email: "Email address",
+  message: "Message",
+  type: "Project type",
+  budget: "Budget",
+  optional: "Optional",
+  projectTypes: ["Website", "Application", "Consulting", "Other"],
+  subject: "Portfolio inquiry",
+  open: "Open email app",
+  copy: "Copy message",
+  blank: "Please enter more than spaces.",
+  invalidEmail: "Please enter a complete email address.",
+} as const;
+
+export const privacy = [
+  {
+    title: "Preferences",
+    body: "This site saves your theme and motion choices in your browser. Clear this site’s storage to reset them. Without a saved motion choice, the site follows your device’s reduced motion preference.",
+  },
+  {
+    title: "Search and contact",
+    body: "Portfolio questions are matched against local content in your browser. The contact form prepares an email on your device. It doesn’t send messages to a server. Sending a draft from your email app shares it with your email provider and the recipient.",
+  },
+  {
+    title: "Links and hosting",
+    body: "This site uses no analytics or advertising trackers. The hosting provider may process ordinary request data such as your IP address and the page you visit. External links open sites with their own privacy practices.",
+  },
+];

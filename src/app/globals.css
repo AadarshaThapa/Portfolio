@@ -43,3 +43,4 @@ html[data-motion=off] .roll-letter{transform:none!important}
 @media(max-width:600px){:root{--display:12.6vw;--section:88px}}
 
 
+.line-link{min-height:24.5px}

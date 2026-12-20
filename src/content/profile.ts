@@ -34,7 +34,7 @@ const example = {
     alt: "Illustration of a figure in profile against a pale circle",
   },
   pitch:
-    "I like making the web feel tangible. A map that turns with the trail, a dial that tunes a station, a page that holds your place when you leave.",
+    "I like making the web feel tangible. A map that turns with the trail, a dial that tunes a station, a notebook that holds your place from one visit to the next.",
   bio: [
     "I’m drawn to **everyday tools**. Take a radio. You can tell what the dial does before you touch it, and the moment you turn it, you hear the change.",
     "That’s the feeling I look for in software. These **concept projects** explore how type, movement and a little feedback can make an unfamiliar interface feel like an old friend.",

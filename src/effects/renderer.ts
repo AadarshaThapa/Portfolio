@@ -21,6 +21,7 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     premultipliedAlpha: true, powerPreference: "low-power",
   });
   if (!host || !gl) return;
+  gsap.ticker.lagSmoothing(0);
 
   let gpu: GPU | undefined;
   let scene: Scene | undefined;
@@ -64,7 +65,10 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height || !scene) return;
-    const ratio = Math.min(window.devicePixelRatio, 1.5, 1920 / Math.max(width, height));
+    // The pigment field is soft and only 624 cells across. Capping the final
+    // pass at ~1.1 MP saves fill rate on wide displays without scaling text.
+    const fillLimit = kind === "ink" ? Math.sqrt(1_100_000 / (width * height)) : 1.5;
+    const ratio = Math.min(window.devicePixelRatio, 1.5, fillLimit, 1920 / Math.max(width, height));
     const w = Math.round(width * ratio), h = Math.round(height * ratio);
     if (canvas.width === w && canvas.height === h) return;
     canvas.width = w;
@@ -81,7 +85,7 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     gpu = new GPU(gl);
     try {
       scene = kind === "ink" ? ink(gpu)
-        : kind === "champagne" ? champagne(gpu) : ripple(gpu, src!, wake);
+        : kind === "champagne" ? champagne(gpu) : ripple(gpu, canvas, src!, wake);
       canvas.width = 1;
       resize();
     } catch {

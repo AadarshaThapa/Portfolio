@@ -34,26 +34,32 @@ void main() {
   outputColor = vec4(pixel.rgb * alpha, alpha);
 }`;
 
-export function ripple(gpu: GPU, src: string, wake: () => void): Scene {
+export function ripple(gpu: GPU, canvas: HTMLCanvasElement, src: string, wake: () => void): Scene {
   const { gl } = gpu;
   const shader = gpu.program(refraction);
   const texture = gpu.texture();
-  const image = new Image();
+  // Reuse the active next/image's decoded responsive source. Fetch the original
+  // only when the effect is mounted without an associated preview.
+  const preview = canvas.parentElement?.querySelector<HTMLImageElement>('img[data-active="true"]');
+  const image = preview ?? new Image();
   const waves = new Float32Array(count * 4);
   let width: number, height: number;
   let cursor = 0, delay = 0, ready = false;
   let sample: Point | undefined;
 
-  image.onload = () => {
+  function upload() {
+    if (!image.naturalWidth || gl.isContextLost()) return;
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
     ready = true;
     wake();
-  };
-  image.src = src;
+  }
+  image.addEventListener("load", upload);
+  if (!preview) image.src = src;
+  if (image.complete) upload();
   gpu.own(() => {
-    image.onload = null;
+    image.removeEventListener("load", upload);
     gl.deleteTexture(texture);
   });
 

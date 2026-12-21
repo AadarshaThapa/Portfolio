@@ -103,6 +103,10 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
   }
   function stir(event: PointerEvent) {
     if (!scene || !visible || !event.isPrimary) return;
+    if (kind !== "ripple" && (event.target as Element).closest("a, button")) {
+      previous = undefined;
+      return;
+    }
     const rect = canvas.getBoundingClientRect();
     const point = {
       x: ((event.clientX - rect.left) * canvas.clientWidth) / rect.width,

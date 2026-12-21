@@ -16,39 +16,35 @@ export const caseStudies: Project[] = [
     categories: ["Web", "Visualization"],
     role: "Software Engineer",
     status: "Procit B.V.",
-    timeline: "2023 – 2024",
+    timeline: "Jun 2023 – Aug 2024",
     summary:
-      "I built a progressive web app that brought **dynamic forms and live reports** together, from the APIs behind the form to the D3.js charts on screen.",
+      "At Procit, I built a **progressive web app and REST APIs** for collecting form responses and displaying them in live dashboards and custom reports.",
     ...artwork(
       "forms",
       "Colored waves layered across an illustrated reporting dashboard",
       "A vertical guide crosses the colored bands of an enlarged chart",
     ),
-    stack: ["JavaScript", "D3.js", "APIs", "Progressive web app"],
+    stack: ["JavaScript", "REST APIs", "D3.js", "Progressive web app"],
     links: [],
     sections: [
       {
-        title: "From a response to a report",
-        body: "At Procit B.V., I worked on a progressive web app for managing dynamic forms. A response had two lives in the product. It began as something a person typed into a field and became one of many observations in a report.",
+        title: "The reporting problem",
+        body: "A fixed form gives a report a predictable set of columns. At Procit, users could change the fields on a form. A report needed to keep each answer tied to the question it came from, even when two forms collected different information.",
       },
       {
-        title: "Across the stack",
-        body: "I developed and optimized APIs that connected the front end to the database. In the browser, I built customized reports and dashboard views using D3.js and updated visual elements as data arrived.",
+        title: "From browser to database",
+        body: "I built the form interface in JavaScript and developed the REST APIs that connected it to the database. The app used those APIs to save submissions and retrieve the data for reports. I also optimized the endpoints used by the front end.",
       },
       {
-        title: "What changes when a field changes?",
-        body: "A chart designer can usually start with a known set of columns. With dynamic forms, the fields depend on the form. A useful report has to preserve the meaning of each response as it moves from the input to the plotted value. This made the connection between the API and the chart a central part of the work.",
-      },
-      {
-        title: "Reading live data",
-        body: "Live updates introduce a visual tradeoff. A chart should reflect the most recent response, but a reader may still be comparing the previous values. The dashboard and the custom reports gave people two ways to read the same information, as it changed and in a report tailored to their needs.",
+        title: "Two ways to read the data",
+        body: "I built dashboards for monitoring incoming responses and custom reports for reviewing collected data. At Procit I also used D3.js to build interactive charts that let users explore biological data as it arrived.",
       },
     ],
   },
   {
     slug: "gene-networks",
     title: "Gene networks",
-    featuredOrder: 2,
+    featuredOrder: 3,
     categories: ["Visualization", "Research"],
     role: "Data Visualization",
     status: "Project",
@@ -84,7 +80,7 @@ export const caseStudies: Project[] = [
   {
     slug: "e-learn-nepal",
     title: "E-Learn Nepal",
-    featuredOrder: 3,
+    featuredOrder: 2,
     categories: ["Web", "Research"],
     role: "Web Development",
     status: "Education",

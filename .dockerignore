@@ -2,6 +2,8 @@
 .next
 .git
 audit
+resume
+output
 tests
 .env*
 *.tsbuildinfo

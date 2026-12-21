@@ -11,9 +11,7 @@ import { hints, words } from "@/content/labels";
 import { usePreferences } from "./Preferences";
 import { Arrow, Emphasis, pad, Roll } from "./Type";
 
-const selected = projects
-  .filter((p) => p.featuredOrder != null)
-  .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
+const selected = projects.filter((p) => p.featuredOrder != null);
 const href = (p: Project) => "/projects/" + p.slug;
 // Fractions of the sticky viewport. Each click lands after the entrance transition.
 const leadIn = 0.25;

@@ -73,22 +73,18 @@ export const profile: Profile = {
         ["Full Stack", "Engineer"],
         ["Creative", "Developer"],
       ]
-    : [
-        ["Full Stack", "Engineer"],
-        ["Data", "Visualization"],
-        ["Software", "Engineer"],
-      ],
-  position: demoMode ? example.position : "Software engineer · Data visualization",
+    : [["Full Stack", "Engineer"]],
+  position: demoMode ? example.position : "Java · Spring Boot · React · AWS",
   company: "", // Neither CV lists a current employer.
   location: demoMode ? example.location : currentLocation,
   pitch: demoMode
     ? example.pitch
-    : "I build web applications that help people explore data. My work ranges from D3.js dashboards for live reports to interactive maps of gene regulatory networks.",
+    : "I build web applications from the database to the browser. At Procit, I developed REST APIs and dashboards that turned form responses into live reports.",
   bio: demoMode
     ? example.bio
     : [
-        `I’m a **software engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built a web application that turned form responses into custom reports and developed interactive dashboards with D3.js.`,
-        "My research at **Kathmandu University** focused on how people use web interfaces. That question still shapes how I design charts, from the labels on a graph to the feedback after a click.",
+        `I’m a **full-stack engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built a progressive web app for dynamic forms. I developed the APIs that connected it to the database and the D3.js dashboards that showed incoming responses.`,
+        "I work with **Java, Spring Boot, React and AWS**. My research at Kathmandu University taught me to look closely at what happens after a click. Did the form save? Can the person reading the report see what changed?",
       ],
   journey: demoMode
     ? example.journey

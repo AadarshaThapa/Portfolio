@@ -7,7 +7,7 @@ export const showcase = [
 ].filter((section) => section.href !== "/certifications" || certifications.length > 0);
 export const navigation = [
   { href: "/about", label: "About" },
-  { href: "/experience", label: "Experiences" },
+  { href: "/experience", label: "Experience" },
   { href: "", label: "Showcase" },
   { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact" },

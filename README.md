@@ -22,6 +22,12 @@ npm start -- -H 127.0.0.1 -p 3000
 
 The development and production builds use webpack. Fonts, the PDF and artwork are local. Rebuild after changing data, flags or MDX because the pages and social preview are generated at build time. Dates use UTC calendar months. Ongoing durations and the copyright year refresh on rebuild.
 
+## Update the résumé
+
+Edit [the LaTeX source](resume/Aadarsha-Thapa-CV.tex), then run `npm run resume:build` from the repository root. The command uses a local `pdflatex` installation with Latin Modern, geometry, xcolor and hyperref. On Windows it uses MiKTeX with automatic package installation disabled.
+
+The script compiles twice and checks for a single page, missing characters and overflowing boxes before updating the website download in `public/` and a standalone copy in `output/pdf/`. Check the page visually and commit the source and the public PDF together. The website build uses the committed PDF and requires no TeX installation.
+
 ## Check a change
 
 ```sh
@@ -60,7 +66,7 @@ Set `REFERENCE_ROUND` to compare against a different saved baseline. Set `PARALL
 
 ## Before going live
 
-1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. The PDF retains its original portfolio link. Replace that file if the link should point to the new domain.
+1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. The résumé still points to the earlier Firebase portfolio. When the new domain is public, update the Portfolio link in the LaTeX source and run `npm run resume:build`.
 2. Keep `demoMode` false and set `profile.siteUrl` to the intended HTTPS origin. Until both conditions hold, robots disallows crawling, metadata requests no indexing, the sitemap is empty and JSON-LD is suppressed.
 3. Test the final URL, social previews, keyboard controls, copy actions, direct links and 404. The form prepares a message for the visitor’s own email app. Only the visitor can send it.
 

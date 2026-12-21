@@ -1,6 +1,6 @@
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
-import { skills } from "@/content/skills";
+import { marqueeSkills, skillGroups, skills } from "@/content/skills";
 import { education } from "@/content/education";
 import { experience } from "@/content/experience";
 import { certifications } from "@/content/certifications";
@@ -21,9 +21,7 @@ export function searchIndex(): Entry[] {
       title: info("/about") + " · " + profile.name,
       detail: profile.pitch || profile.roles[0]?.join(" ") || "",
       keywords:
-        skills.join(" ") +
-        " skills tools education degree " +
-        education.flatMap((e) => [e.organization, e.role, ...e.highlights]).join(" "),
+        "education degree " + education.flatMap((e) => [e.organization, e.role, ...e.highlights]).join(" "),
     },
     {
       path: "/projects",
@@ -57,6 +55,22 @@ export function searchIndex(): Entry[] {
     },
     { path: "/creations", title: info("/creations"), detail: creations.map((c) => c.title).join(" · ") },
     { path: "/journey", title: words.journey, detail: profile.journey[0]?.title || "" },
+    ...(skills.length
+      ? [
+          {
+            path: "/about#skills",
+            title: words.technicalSkills,
+            detail: marqueeSkills.join(" · "),
+            keywords: "tools technology technologies stack",
+          },
+          ...skillGroups.map(({ id, title, items }) => ({
+            path: "/about#skills-" + id,
+            title,
+            detail: items.join(" · "),
+            keywords: items.join(" "),
+          })),
+        ]
+      : []),
     ...projects.map((p) => ({
       path: "/projects/" + p.slug,
       title: p.title,

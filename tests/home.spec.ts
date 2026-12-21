@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { profile, demoMode } from "../src/content/profile";
 import { projects } from "../src/content/projects";
+import { skills } from "../src/content/skills";
 import { certifications } from "../src/content/certifications";
 import { experience } from "../src/content/experience";
 import { getPosts } from "../src/lib/posts";
@@ -64,6 +65,24 @@ test("home reflects the active profile, roles, links and latest writing", async 
     .evaluateAll((nodes) => nodes.map((link) => link.getAttribute("href")));
   if (profile.email) expect(links).toContain("mailto:" + profile.email);
   for (const social of profile.socials) if (social.href) expect(links).toContain(social.href);
+});
+
+test("homepage shortcuts expose the work, résumé, GitHub and skill groups", async ({ page }) => {
+  await page.goto("/");
+  const links = page.locator(".hero-links a");
+  const github = profile.socials.find(({ label }) => label.toLowerCase() === "github");
+  const targets = [projects.length ? "/projects" : "", profile.resume, github?.href].filter(Boolean);
+  expect(await links.evaluateAll((items) => items.map((link) => link.getAttribute("href")))).toEqual(targets);
+  if (profile.resume)
+    await expect(page.locator(".hero-links a[download]")).toHaveAttribute("href", profile.resume);
+  if (skills.length && (profile.position || profile.company)) {
+    const stack = page.locator(".hero-stack");
+    await stack.hover();
+    await expect(stack).toHaveCSS("cursor", "pointer");
+    await stack.click();
+    await expect(page).toHaveURL("/about#skills");
+    await expect(page.locator("#skills h2")).toBeInViewport();
+  }
 });
 
 test("selection follows scroll, keys, links, reverse scroll and last-stage release", async ({ page }) => {

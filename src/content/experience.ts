@@ -21,9 +21,9 @@ const history: Experience[] = [
     start: "2023-06",
     end: "2024-08",
     highlights: [
-      "Built a progressive web app for managing dynamic forms and displaying the responses in custom reports and dashboards.",
-      "Created interactive D3.js visualizations for exploring real-time biological data.",
-      "Developed and optimized APIs connecting the front end to the database.",
+      "Built a progressive web app for creating dynamic forms and reviewing responses in custom reports and dashboards.",
+      "Developed and optimized REST APIs that connected form submissions and reporting views to the database.",
+      "Created interactive D3.js charts for exploring biological data in real time.",
     ],
     tools: ["JavaScript", "D3.js", "REST APIs"],
     href: "/projects/dynamic-forms",

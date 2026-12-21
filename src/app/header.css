@@ -468,7 +468,7 @@ button[aria-expanded="true"] > svg {
   display: none;
 }
 @media (pointer: fine) {
-  .has-dot:not(:has(dialog[open])) :is(body, a, button) {
+  .has-dot:not(:has(dialog[open])) .surface {
     cursor: none;
   }
   .has-dot:not(:has(dialog[open])) .pointer-dot {

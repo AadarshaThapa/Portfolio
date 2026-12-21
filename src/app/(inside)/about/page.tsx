@@ -4,7 +4,7 @@ import { Emphasis } from "@/components/Type";
 import { education } from "@/content/education";
 import { headings, inside } from "@/content/inside-labels";
 import { profile } from "@/content/profile";
-import { skills } from "@/content/skills";
+import { skillGroups, skills } from "@/content/skills";
 import { pageMeta } from "@/lib/meta";
 
 export const metadata = pageMeta(inside.about, "/about", profile.pitch || undefined);
@@ -36,9 +36,18 @@ export default function AboutPage() {
         </div>
       </div>
       {skills.length > 0 && (
-        <section className="inside-skills">
+        <section id="skills" className="inside-skills">
           <h2 className="eyebrow">{inside.skills}</h2>
-          <p>{skills.join(" · ")}</p>
+          {skillGroups.map(({ id, title, items }) => (
+            <div key={id}>
+              <h3 id={`skills-${id}`}>{title}</h3>
+              <ul aria-labelledby={`skills-${id}`}>
+                {items.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </section>
       )}
       <History title={inside.education} records={education} />

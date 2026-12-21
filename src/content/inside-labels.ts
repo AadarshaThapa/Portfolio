@@ -12,12 +12,12 @@ export const headings = {
   about: { label: "About", title: "About", muted: "me." },
   journey: { label: "My journey", title: "The path", secondLine: "that led", muted: "here." },
   experience: {
-    label: "Experiences",
+    label: "Experience",
     title: "Work",
     muted: "history.",
     summary: demoMode
       ? "Example roles and studies for the portfolio preview."
-      : "Software development at Procit B.V., usability research at Kathmandu University and graduate study at Wright State University.",
+      : "I built REST APIs, web applications and D3.js dashboards at Procit B.V. My research at Kathmandu University focused on how people use web applications.",
   },
   projects: {
     label: "Project index",
@@ -25,7 +25,7 @@ export const headings = {
     muted: "studies.",
     summary: demoMode
       ? "Six concept projects exploring everyday tools and interactions."
-      : "Web applications, data visualizations and research projects. Each case study pairs the work with an original illustration.",
+      : "From live reporting at Procit B.V. to an online classroom for students in Nepal. Each case study covers what I built, how it worked and the decisions behind it.",
   },
   creations: {
     label: "Creations",
@@ -38,7 +38,7 @@ export const headings = {
     secondLine: demoMode ? "&" : "",
     muted: demoMode ? "awards." : "credentials.",
     summary: !demoMode
-      ? "My degrees in computer science and computer engineering. Each preview is a personal summary of the program, with the university, date and GPA."
+      ? "My degrees in computer science and computer engineering. Each preview summarizes the program, university, date and CGPA."
       : "A collection of certificates and awards, grouped by subject. Filter the list or select a preview to read the full document.",
   },
   blogs: {
@@ -74,7 +74,7 @@ export const inside = {
   chapterCount: "Chapters",
   email: "Email",
   education: "Education",
-  skills: "Skills",
+  skills: "Technical skills",
   experience: "Experience",
   resume: "Download résumé (PDF)",
   credentials: "Credentials",

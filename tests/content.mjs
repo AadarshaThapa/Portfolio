@@ -161,6 +161,30 @@ test("the demo catalog renders all sample sections even when the active site use
   for (const post of posts) assert.ok(index.includes("/blogs/" + post.slug));
 });
 
+test("skill groups have unique anchors, searchable items and a curated homepage selection", () => {
+  for (const demo of [false, true]) {
+    const load = scenario(demo);
+    const { skills, marqueeSkills, skillGroups } = load("content/skills");
+    assert.equal(new Set(skills).size, skills.length);
+    assert.ok(marqueeSkills.every((skill) => skills.includes(skill)));
+    const index = load("lib/search").searchIndex();
+    const about = render(load("app/(inside)/about/page").default);
+    assert.equal(new Set(skillGroups.map((group) => group.id)).size, skillGroups.length);
+    for (const group of skillGroups) {
+      assert.ok(about.includes('id="skills-' + group.id + '"'));
+      const entry = index.find((item) => item.path === "/about#skills-" + group.id);
+      assert.ok(group.items.every((item) => entry.detail.includes(item)));
+    }
+  }
+  const empty = fixture();
+  assert.ok(
+    !empty("lib/search")
+      .searchIndex()
+      .some((entry) => entry.path.startsWith("/about#skills")),
+  );
+  assert.doesNotMatch(render(empty("app/(inside)/about/page").default), /id="skills"/);
+});
+
 test("zero projects leaves no pinned stage, selectors, case paths or filters", () => {
   const load = fixture();
   assert.equal(render(load("components/Work").default), "");

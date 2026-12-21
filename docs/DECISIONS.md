@@ -30,6 +30,14 @@ Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a scr
 
 The default catalog has six case studies. Four describe projects, one covers the work at Procit B.V. and one covers the usability research at Kathmandu University. The illustrations are original interpretations. The portrait remains a placeholder. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The three articles and the first-person narrative are drafts to review before publication. The separate demo catalog retains the sample viewer with multiple pages.
 
+## Full-stack applications
+
+The published heading stays on Full Stack Engineer. The first screen links directly to projects, the résumé, GitHub and grouped technical skills so readers can skip the pinned showcase. The ink and spark effects stay on the drawing surfaces. Links and buttons use the native pointer. Dynamic forms and E-Learn Nepal lead both the showcase and project index.
+
+The technology list comes from Aadarsha's update. Ansible and SQL are separate entries. The homepage features a shorter selection, and the local search opens the matching category on About. Project and job descriptions only attribute tools supported by the supplied work history. Academic records use CGPA.
+
+The new [LaTeX source](../resume/Aadarsha-Thapa-CV.tex) places each rule below a complete heading with explicit vertical space on both sides. The one-page US Letter PDF is generated locally. The printed contact links still use the existing public destinations.
+
 ## Motion and layout calibration
 
 | Area | Observation and implementation |
@@ -49,7 +57,9 @@ The local captures use the same Chromium dimensions as the public comparison. Ro
 
 The tests cover seven widths, keyboard interaction, focus return, preferences, MDX, filters, direct routes, PDF access, search, a missing route and WebGL fallback. The isolated tests also exercise absent sections and zero, one and very long project titles. The clipboard is intercepted in the browser tests. No outbound inquiry was sent.
 
-### CV build measurements
+### Earlier CV build measurements
+
+The comparison and Lighthouse figures below predate the full-stack shortcuts, fixed role and grouped skills. They document the earlier calibration.
 
 The full round eight comparison used the original reference with a second phone pass for the portrait, experience, writing, footer and credential grid and viewer. The second pass waited longer after wheel corrections because Chromium had sometimes stopped hundreds of pixels above those sections. The original frames remain in round zero. Round nine repeats the inner-page checks. Each homepage phase has a dedicated earlier round and five shared passes. The inner pages have six comparison runs starting at round four. Some early captures timed out or covered a subset of the interactions.
 
@@ -65,7 +75,7 @@ After recalibration the first and third selectors landed at 4015 and 7759 px in 
 
 ### Test and Lighthouse results
 
-Formatting, ESLint, Next type generation, TypeScript, six content tests, the production build and eighteen Playwright tests passed. Browser checks cover the shared location, the education highlights, reading the page before hydration and increased contrast.
+The full-stack update passed ESLint, Next type generation, TypeScript, seven content tests, the production build and twenty Chromium tests. Checks include the homepage links at seven widths, group search, the shared location, education, reading the page before hydration and increased contrast. Local captures at 390, 1348 and 1920 px also checked the skills link and résumé download.
 
 | Local production homepage | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |

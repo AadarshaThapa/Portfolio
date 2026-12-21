@@ -317,4 +317,6 @@ const records: Project[] = [
   },
 ];
 
-export const projects = (demoMode ? records : caseStudies).filter(visible);
+export const projects = (demoMode ? records : caseStudies)
+  .filter(visible)
+  .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));

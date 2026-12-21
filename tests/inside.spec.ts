@@ -5,6 +5,7 @@ import { demoMode, profile } from "../src/content/profile";
 import { education } from "../src/content/education";
 import { experience } from "../src/content/experience";
 import { creations } from "../src/content/creations";
+import { skillGroups, skills } from "../src/content/skills";
 import { getPosts } from "../src/lib/posts";
 
 test.use({ reducedMotion: "reduce" });
@@ -60,6 +61,24 @@ test("the home page, metadata and contact details use the current location", asy
   }
   await page.goto("/contact");
   await expect(page.locator("main dl").getByText(profile.location, { exact: true })).toBeVisible();
+});
+
+test("search leads to the matching skill group and shows the complete skill list", async ({ page }) => {
+  test.skip(!skills.length);
+  const group = skillGroups.find((g) => g.items.includes("Mockito")) ?? skillGroups[0];
+  const query = group.items.includes("Mockito") ? "Mockito" : group.items[0];
+  await page.goto("/experience");
+  await expect(page.locator('main a[href="/about#skills"]')).toBeVisible();
+  await page.locator("header .orb").click();
+  await page.getByRole("searchbox").fill(query);
+  const target = "/about#skills-" + group.id;
+  const result = page.locator(`.search-result[href="${target}"]`);
+  await expect(result).toContainText(query);
+  await result.click();
+  await expect(page).toHaveURL(target);
+  await expect(page.getByRole("heading", { name: group.title, exact: true })).toBeInViewport();
+  await expect(page.locator("#skills h3")).toHaveText(skillGroups.map((g) => g.title));
+  await expect(page.locator("#skills li")).toHaveText(skills);
 });
 
 test("résumé, work history and education match the configured profile", async ({ page, request }) => {

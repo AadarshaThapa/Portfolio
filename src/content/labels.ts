@@ -19,8 +19,12 @@ export const words = {
   none: "No match in this portfolio. Try a project title, a topic or a page name.",
   closeSearch: "Close search",
   scroll: "Scroll",
+  shortcuts: "Portfolio shortcuts",
+  viewProjects: "Projects",
+  pdf: "Résumé PDF",
+  technicalSkills: "Technical skills",
   selected: "Selected work",
-  workTitle: "Applications & visualizations",
+  workTitle: "Web applications & data tools",
   cases: "View case study",
   projects: "All projects",
   skills: "Capabilities",
@@ -54,11 +58,19 @@ export const words = {
   projectNav: "Choose a project",
   description: demoMode
     ? profile.pitch
-    : `${profile.name} is a software engineer${profile.location ? " based in " + profile.location : ""} working on web applications, interactive data visualization and usability research.`,
+    : `${profile.name} is a full-stack engineer${profile.location ? " based in " + profile.location : ""}. Explore web applications, REST APIs and live dashboards, plus skills in Java, Spring Boot, React and AWS.`,
 };
 export const hints = {
-  paper: { hero: "Move to swirl the ink. Click for a splash.", footer: "Leave a final ink mark." },
-  champagne: { hero: "Move to scatter sparks. Click for a burst.", footer: "Scatter a few more sparks." },
+  paper: {
+    hero: "Move to swirl the ink. Click for a splash.",
+    touch: "Tap to spread the ink.",
+    footer: "Leave a final ink mark.",
+  },
+  champagne: {
+    hero: "Move to scatter sparks. Click for a burst.",
+    touch: "Tap to scatter sparks.",
+    footer: "Scatter a few more sparks.",
+  },
   water: "Glide across the image to ripple it",
   portrait: "Brush over the portrait",
 };

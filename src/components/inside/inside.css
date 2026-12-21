@@ -363,15 +363,40 @@ html:has(.credential-dialog[open]) {
   margin-top: 40px;
 }
 .inside-skills {
-  padding-top: 40px;
-  border-top: var(--rule);
   margin-top: var(--section-gap);
+  scroll-margin-top: 96px;
 }
-.inside-skills p {
-  font-size: clamp(24px, 3vw, 42px);
+.inside-skills .eyebrow {
+  margin-bottom: 32px;
+}
+.inside-skills > div {
+  display: grid;
+  grid-template-columns: var(--columns);
+  align-items: baseline;
+  gap: 12px 40px;
+  border-top: var(--rule);
+  padding-block: clamp(20px, 2vw, 28px);
+}
+.inside-skills h3 {
+  scroll-margin-top: 96px;
+  font-size: clamp(20px, 1.75vw, 24px);
   line-height: 1.25;
-  margin-top: 32px;
   letter-spacing: -0.02em;
+}
+.inside-skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0.32em;
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.6;
+}
+.inside-skills li:not(:last-child)::after {
+  content: ",";
+}
+@media (min-width: 768px) {
+  .inside-skills ul {
+    grid-column: 2 / -1;
+  }
 }
 .history {
   margin-top: var(--section-gap);

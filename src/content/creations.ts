@@ -81,16 +81,6 @@ const studies: Creation[] = [
     tools: ["Interaction design"],
     href: "/projects/web-usability",
   },
-  {
-    id: "ribbon",
-    title: "Interwoven lines",
-    date: "2026-12-21",
-    cover: { src: "/art/cv-structure-detail.webp", alt: "Interwoven fine lines in a close view of a ribbon" },
-    description:
-      "A study of depth and overlap for the protein structure project, made with fine lines and a limited palette.",
-    tools: ["Abstract illustration"],
-    href: "/projects/protein-structures",
-  },
 ];
 export const creations = (demoMode ? records : studies)
   .filter(visible)

@@ -11,7 +11,9 @@ import { hints, words } from "@/content/labels";
 import { usePreferences } from "./Preferences";
 import { Arrow, Emphasis, pad, Roll } from "./Type";
 
-const selected = projects.filter((p) => p.featuredOrder != null);
+const selected = projects
+  .filter((p) => p.featuredOrder != null)
+  .sort((a, b) => a.featuredOrder! - b.featuredOrder!);
 const href = (p: Project) => "/projects/" + p.slug;
 // Fractions of the sticky viewport. Each click lands after the entrance transition.
 const leadIn = 0.15;
@@ -130,14 +132,16 @@ function Stage({ items }: { items: Project[] }) {
                     sizes="54vw"
                     alt={i === current ? p.cover.alt : ""}
                     src={p.cover.src}
+                    unoptimized={p.cover.screenshot}
+                    data-screenshot={p.cover.screenshot}
                     data-active={current === i}
                   />
                 ),
             )}
-            <Ripple src={item.cover.src} />
+            {!item.cover.screenshot && <Ripple src={item.cover.src} />}
           </Link>
         )}
-        {item.cover.src && <p className="work-hint caps">{hints.water}</p>}
+        {item.cover.src && !item.cover.screenshot && <p className="work-hint caps">{hints.water}</p>}
         {count > 1 && (
           <ol
             aria-label={words.projectNav}
@@ -181,8 +185,14 @@ export default function Work() {
                 {p.title}
               </h3>
               {p.cover.src && (
-                <div>
-                  <Image fill sizes="(max-width: 860px) 92vw, 720px" src={p.cover.src} alt={p.cover.alt} />
+                <div data-screenshot={p.cover.screenshot}>
+                  <Image
+                    fill
+                    sizes="(max-width: 860px) 92vw, 720px"
+                    src={p.cover.src}
+                    alt={p.cover.alt}
+                    unoptimized={p.cover.screenshot}
+                  />
                 </div>
               )}
               <p>

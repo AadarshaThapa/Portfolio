@@ -98,10 +98,11 @@ export function Picture({
 }) {
   if (!image.src) return null;
   return (
-    <div className={portrait ? "inside-portrait" : "inside-cover"}>
+    <div className={portrait ? "inside-portrait" : "inside-cover"} data-screenshot={image.screenshot}>
       <Image
         src={image.src}
         alt={image.alt}
+        unoptimized={image.screenshot}
         fill
         sizes={portrait ? "(max-width: 767px) 90vw, 40vw" : "92vw"}
         loading={eager || portrait ? "eager" : "lazy"}

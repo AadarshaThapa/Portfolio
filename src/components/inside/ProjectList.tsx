@@ -18,10 +18,11 @@ export function ProjectList({ records }: { records: Tile[] }) {
         {entries.map((project, index) => (
           <Link key={project.slug} href={`/projects/${project.slug}`} className="project-row">
             {project.cover.src && (
-              <div>
+              <div data-screenshot={project.cover.screenshot}>
                 <Image
                   src={project.cover.src}
                   alt={project.cover.alt}
+                  unoptimized={project.cover.screenshot}
                   fill
                   sizes="(max-width: 767px) 92vw, 50vw"
                   loading={index ? "lazy" : "eager"}

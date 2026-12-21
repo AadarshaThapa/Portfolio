@@ -13,6 +13,7 @@ export interface Project {
   socialImage?: string;
   gallery: Artwork[];
   stack: string[];
+  keywords?: string[];
   links: Resource[];
   timeline: string;
   sections: Chapter[];
@@ -318,6 +319,5 @@ const records: Project[] = [
   },
 ];
 
-export const projects = (demoMode ? records : caseStudies)
-  .filter(visible)
-  .sort((a, b) => (a.featuredOrder ?? Infinity) - (b.featuredOrder ?? Infinity));
+// File order determines the full project index and next-project links.
+export const projects = (demoMode ? records : caseStudies).filter(visible);

@@ -4,7 +4,7 @@ export const demoMode: boolean = false;
 // Shared by the hero, biography, contact page, footer and page descriptions.
 const currentLocation = "Raleigh-Durham, NC";
 
-export type Artwork = { src: string; alt: string };
+export type Artwork = { src: string; alt: string; screenshot?: boolean };
 export type Resource = { label: string; href: string };
 export type Chapter = { title: string; body: string };
 
@@ -103,11 +103,11 @@ export const profile: Profile = {
         },
         {
           title: "Making dense data readable",
-          body: "I also built interactive tools for viewing biological data. In a separate project on gene regulatory networks, the challenge was how to show many connections at once without burying the viewer in labels. I built a force-directed graph with color and hover interactions.\n\nThat work brought together two parts of computer engineering that interest me most. One is the performance of software as the data grows. The other is the experience of trying to understand what appears on screen.",
+          body: "I built GRN Visualizer because I kept losing my place when I followed a connection from one spreadsheet column to another. With D3.js, I could highlight a path and keep the rest of the network in view.\n\nComparing two versions of a network raised a different problem. When the layout changed, I had to find each gene again. I kept the positions fixed across both graphs so I could focus on which connections had changed.",
         },
         {
           title: "Graduate study at Wright State",
-          body: "At Wright State University in Ohio, I studied AI, data science and information retrieval as part of my master’s in computer science. My coursework in algorithms for biological data connects closely to my work on gene networks and protein structures.\n\nWhen I build a visualization, I keep coming back to a practical question. What would help someone understand the result well enough to decide what to do next?",
+          body: "At Wright State University in Ohio, I studied AI, data science and information retrieval as part of my master’s in computer science. My coursework in algorithms for biological data connects closely to my work on GRN Visualizer.\n\nWhen I build a visualization, I keep coming back to a practical question. What would help someone understand the result well enough to decide what to do next?",
         },
       ],
   portrait: demoMode

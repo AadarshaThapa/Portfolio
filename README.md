@@ -49,7 +49,7 @@ The browser tests reuse a server on port 3000 or start a development server. Run
 
 ## Homepage and navigation
 
-The hero pairs the role with a short professional statement and links to projects, the résumé, GitHub and skills. A brief introduction leads into three featured projects, then skills, About, Experience and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has all six case studies, category filters and the Creations gallery.
+The hero pairs the role with a short professional statement and links to projects, the résumé, GitHub and skills. A brief introduction leads into three featured projects, then skills, About, Experience and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has all five case studies, category filters and the Creations gallery.
 
 Desktop and mobile menus link directly to About, Experience, Projects, [Research](https://aadarshathapa.github.io/research/), Blog and Contact. About links to Journey. Both About and Experience link to Education & Credentials. Existing addresses for `/blogs`, `/journey`, `/certifications` and `/creations` still work.
 

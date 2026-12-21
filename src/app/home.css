@@ -433,6 +433,13 @@
 #work-mobile article img {
   object-fit: cover;
 }
+#work-mobile article div[data-screenshot="true"] {
+  box-sizing: content-box;
+}
+.work-art img[data-screenshot="true"],
+#work-mobile article [data-screenshot="true"] img {
+  object-fit: contain;
+}
 #work-mobile article p {
   font-size: 15px;
   line-height: 1.55;

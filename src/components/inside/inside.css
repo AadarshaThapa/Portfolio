@@ -147,7 +147,7 @@
   transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.3, 1);
 }
 .credential-open:is(:hover, :focus-visible) img,
-.project-row:is(:hover, :focus-visible) img {
+.project-row:is(:hover, :focus-visible) > div:not([data-screenshot="true"]) img {
   transform: scale(1.045);
 }
 .credential-grid .inside-meta {
@@ -336,6 +336,15 @@ html:has(.credential-dialog[open]) {
 .inside-portrait img {
   object-fit: cover;
 }
+.inside-cover[data-screenshot="true"] {
+  aspect-ratio: 16/10;
+  /* Leave room for the floating menu and theme control around the full capture. */
+  max-width: calc(80svh * 16 / 10);
+  margin-inline: auto;
+}
+.inside [data-screenshot="true"] img {
+  object-fit: contain;
+}
 .inside-bio {
   display: grid;
   grid-template-columns: minmax(0, 33.5%) 1fr;
@@ -482,6 +491,9 @@ html:has(.credential-dialog[open]) {
   border-radius: 8px;
   overflow: hidden;
   border: var(--rule);
+}
+.project-row > [data-screenshot="true"] {
+  box-sizing: content-box;
 }
 .project-row h2 {
   font-size: clamp(28px, 3vw, 44px);

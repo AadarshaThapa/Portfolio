@@ -90,7 +90,7 @@ export function searchIndex(): Entry[] {
       path: "/projects/" + p.slug,
       title: p.title,
       detail: p.summary.replaceAll("**", ""),
-      keywords: p.stack.concat(p.categories).join(" "),
+      keywords: [...p.stack, ...p.categories, ...(p.keywords ?? [])].join(" "),
     })),
     ...posts.map((p) => ({
       path: "/blogs/" + p.slug,

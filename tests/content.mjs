@@ -92,15 +92,18 @@ const longProject = {
   sections: [],
 };
 
-test("the homepage highlights three projects and keeps all six case studies available", () => {
+test("the homepage highlights three projects and the index keeps all five case studies in order", () => {
   const load = scenario();
   const projects = load("content/projects").projects;
   const featured = projects.filter((project) => project.featuredOrder != null);
   assert.deepEqual(
     featured.map((project) => project.slug),
-    ["lectureiq", "dynamic-forms", "e-learn-nepal"],
+    ["lectureiq", "dynamic-forms", "gene-networks"],
   );
-  assert.equal(projects.length, 6);
+  assert.deepEqual(
+    projects.map((project) => project.slug),
+    ["lectureiq", "dynamic-forms", "e-learn-nepal", "web-usability", "gene-networks"],
+  );
   const home = render(load("components/Work").default);
   const index = render(load("app/(inside)/projects/page").default);
   for (const project of projects) {

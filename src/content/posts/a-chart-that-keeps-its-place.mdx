@@ -1,0 +1,39 @@
+---
+title: "When a live chart changes under your cursor"
+date: "2026-12-21"
+excerpt: "A small example of how to keep the same data point selected when a report refreshes."
+cover:
+  src: "/art/cv-forms-detail.webp"
+  alt: "A guide line crossing several colored bands on a chart"
+tags: ["JavaScript", "Data visualization"]
+---
+
+Imagine reading a report with three categories. You put your pointer over the second bar just as another response comes in. The bars reorder. The tooltip stays open, but now it describes something else.
+
+The chart is up to date. Your question is still about the previous bar.
+
+## Give the selection an identity
+
+Keeping the index of the selected bar feels natural because the bars are already in an array. But an index describes a position. The person reading the chart probably cares about a category.
+
+Here is a small example using an ID that stays with the category.
+
+```ts
+type Row = { id: string; label: string; count: number };
+
+function selection(rows: Row[], selectedId: string) {
+  return rows.find(row => row.id === selectedId) ?? null;
+}
+```
+
+After a refresh, look up the selected ID in the new rows. If the category still exists, use its new position for the highlight and its new value for the tooltip. If it disappeared, clear the highlight and explain why.
+
+## Decide what should move
+
+For a chart that ranks results, reordering is useful information. For a chart that someone reads repeatedly throughout the day, keeping a stable category order can make changes easier to notice. Decide whether the reader is following a rank or a particular category.
+
+## Try a keyboard
+
+Focus a bar, refresh the data and continue with the arrow keys. The same question applies. Can you still tell which category you were reading? If the chart rebuilds every element on each update, focus may disappear entirely. Keeping an element associated with the same ID helps preserve that connection.
+
+[See the dynamic forms and reporting project](/projects/dynamic-forms).

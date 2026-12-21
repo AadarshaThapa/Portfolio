@@ -1,0 +1,10 @@
+**/node_modules
+.next
+.git
+audit
+resume
+output
+tests
+.env*
+*.tsbuildinfo
+Aadarsha_Thapa_CV*.pdf

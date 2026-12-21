@@ -1,0 +1,182 @@
+@import "tailwindcss" source("../");
+@import "./header.css";
+@import "./home.css";
+@import "./journal.css";
+
+:root {
+  --bg: #e9e9e6;
+  --ink: #111;
+  --body: #2a2a27;
+  --muted: #5c5c56;
+  --line: rgb(17 17 17/0.18);
+  --gutter: clamp(20px, 4vw, 56px);
+  --section: clamp(96px, 14.4vw, 200px);
+  --display: min(11.2vw, 200px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+:root[data-theme="champagne"] {
+  --bg: #0f0f11;
+  --ink: #e9e9e6;
+  --body: #c6c6c1;
+  --muted: #8c8c86;
+  --line: rgb(233 233 230/0.18);
+  color-scheme: dark;
+}
+html,
+body {
+  background: var(--bg);
+  color: var(--body);
+  margin: 0;
+}
+body {
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+button,
+a,
+summary {
+  touch-action: manipulation;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+a,
+button {
+  color: inherit;
+}
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+::selection {
+  color: var(--bg);
+  background-color: var(--ink);
+}
+strong {
+  font-weight: 650;
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  background: var(--bg);
+  color: var(--ink);
+  border: 0;
+  padding: 0;
+  margin: auto;
+}
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: radial-gradient(var(--ink) 0.55px, transparent 0.85px) 0 0/3px 3px;
+  opacity: 0.027;
+}
+.skip {
+  position: fixed;
+  top: -120px;
+  left: 12px;
+  padding: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 100;
+}
+.skip:focus {
+  top: 12px;
+}
+.caps,
+.eyebrow,
+.action,
+.line-link {
+  font-size: 12px;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.eyebrow,
+.action,
+.line-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow {
+  color: var(--muted);
+  gap: 14px;
+}
+.eyebrow::before {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background: var(--line);
+}
+.action,
+.line-link {
+  color: var(--ink);
+}
+.line-link {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid var(--line);
+  padding-block: 0 4px;
+  transition: border-color 0.25s;
+}
+.line-link:hover,
+.line-link:focus-visible {
+  border-color: currentColor;
+}
+.roll,
+.roll > [aria-hidden] {
+  display: inline-block;
+  line-height: 1.16;
+  vertical-align: middle;
+}
+.roll {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.roll-letter {
+  position: relative;
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.roll-letter:after {
+  content: attr(data-copy);
+  position: absolute;
+  left: 0;
+  top: 105%;
+}
+:is(a, button):is(:hover, :focus-visible) .roll-letter {
+  transform: translateY(-105%);
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-motion="off"] .roll-letter {
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  :root {
+    --display: 12.6vw;
+    --section: 88px;
+  }
+}
+
+.line-link {
+  min-height: 24.5px;
+}

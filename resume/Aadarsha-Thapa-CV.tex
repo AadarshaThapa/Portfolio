@@ -1,0 +1,97 @@
+% Compile with pdfLaTeX. Run npm run resume:build from the project root.
+% Keep the experience bullets specific to tools actually used at each employer.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,left=0.65in,right=0.65in,top=0.65in,bottom=0.6in]{geometry}
+\usepackage{xcolor}
+\usepackage[hidelinks,unicode]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={Aadarsha Thapa - Full-Stack Software Engineer},pdfauthor={Aadarsha Thapa}}
+\definecolor{ink}{HTML}{142331}
+\definecolor{accent}{HTML}{174E63}
+\definecolor{line}{HTML}{91A9B0}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\raggedbottom
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\urlstyle{same}
+
+% Place the rule in vertical mode below the complete heading, including descenders.
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{14pt}%
+  {\sffamily\bfseries\fontsize{13}{15}\selectfont\color{accent}#1\par}%
+  \nobreak\vskip 3.8pt
+  {\color{line}\hrule height 0.55pt}%
+  \nobreak\vskip 6pt
+}
+\newcommand{\entry}[3]{%
+  \par\addvspace{7pt}%
+  \textbf{#1}\enspace\textbar\enspace #2\hfill{\small #3}\par\nobreak
+}
+\newcommand{\point}[1]{%
+  \par\addvspace{2.5pt}%
+  \begingroup\hangindent=1.16em\hangafter=1
+  \makebox[1.16em][l]{\color{accent}\textbullet}#1\par\endgroup
+}
+\newcommand{\project}[2]{%
+  \par\addvspace{6pt}\textbf{#1}\enspace #2\par
+}
+\newcommand{\skill}[2]{%
+  \par\addvspace{3pt}\begingroup\fontsize{10.5}{12.5}\selectfont\hangindent=1.14in\hangafter=1
+  \makebox[1.14in][l]{\sffamily\bfseries #1}#2\par\endgroup
+}
+\newcommand{\sep}{\enspace{\color{line}\textbar}\enspace}
+\newcommand{\link}[2]{\href{#1}{\textcolor{accent}{#2}}}
+
+\begin{document}
+\color{ink}
+{\fontsize{25}{27}\selectfont\bfseries Aadarsha Thapa}\hfill
+{\sffamily\fontsize{13}{15}\selectfont Full-Stack Software Engineer}\par
+\vspace{4pt}
+{\sffamily\fontsize{9.5}{12}\selectfont
+Raleigh-Durham, NC\sep
+\link{mailto:thapaaadarsha73@gmail.com}{thapaaadarsha73@gmail.com}\sep
+\link{https://www.linkedin.com/in/aadarshathapa/}{linkedin.com/in/aadarshathapa}\sep
+\link{https://github.com/AadarshaThapa}{github.com/AadarshaThapa}\sep
+\link{https://portfolio-866f3.firebaseapp.com/}{Portfolio}\par}
+\vspace{7pt}
+Full-stack engineer focused on Java, Spring Boot, React and AWS. Built REST APIs and a progressive web app at Procit~B.V. that turned form responses into live dashboards and custom reports.
+
+\cvsection{Experience}
+\entry{Software Engineer}{Procit B.V., Nepal}{Jun 2023 -- Aug 2024}
+\point{Built dynamic forms in JavaScript so users could collect data and review responses in custom reports.}
+\point{Developed and optimized REST APIs that connected the form and dashboard views to the database.}
+\point{Created interactive D3.js charts that let users explore biological data as it arrived in real time.}
+
+\entry{Research Engineer}{Kathmandu University, Nepal}{Mar 2022 -- Jun 2022}
+\point{Led cognitive walkthroughs and heuristic evaluations to identify unclear controls in web applications.}
+\point{Redesigned interfaces using Norman's usability principles and evaluated the changes with a five-point survey. Documented the findings and design decisions in a research report.}
+
+\cvsection{Selected Projects}
+\project{E-Learn Nepal}{Built an online classroom with live polls, discussion forums and interactive activities. Used participation data and student usability sessions to refine the interface.}
+\project{Gene Network Explorer}{Converted gene expression data to JSON and built a force-directed graph with interactive labels. Optimized graph handling for larger networks.}
+\project{Protein Structure Visualization}{Built Tableau and Matplotlib dashboards that let users compare protein structures and explore the results of a Biopython analysis.}
+\project{Breast Cancer Image Classification}{Trained a TensorFlow convolutional neural network to classify images as benign or malignant. Tracked accuracy and loss while tuning model parameters.}
+
+\cvsection{Technical Skills}
+\skill{Languages}{Java, TypeScript, JavaScript, Python, SQL, R, C/C++, MATLAB}
+\skill{Backend}{Spring Boot, Spring MVC, Spring Security, Spring Cloud, Spring Data JPA, Hibernate, Spring~Batch, Spring WebFlux, Node.js, REST APIs}
+\skill{Web \& testing}{React, Angular, D3.js, JUnit, Mockito}
+\skill{Cloud}{AWS (EC2, Lambda, S3, RDS, EKS, IAM, CloudWatch), Microsoft Azure}
+\skill{DevOps}{Docker, Kubernetes, Terraform, Ansible, Jenkins, Linux}
+\skill{Messaging}{Apache Kafka, Kafka Streams, RabbitMQ, ActiveMQ, Amazon SQS, Amazon SNS}
+\skill{Data stores}{PostgreSQL, MySQL, Oracle, MongoDB, DynamoDB, Redis, Elasticsearch}
+\skill{Generative AI}{OpenAI APIs, LangChain, Amazon Bedrock, vector databases, prompt engineering}
+\skill{ML \& analytics}{TensorFlow, PyTorch, scikit-learn, Tableau, Matplotlib, Biopython}
+
+\cvsection{Education}
+\entry{M.S. in Computer Science}{Wright State University}{Dec 2026 \sep CGPA 4.0/4.0}
+Coursework: AI, Data Science, Information Retrieval, Distributed Computing, Algorithm Design and Analysis, and Algorithms for Biological Data.\par
+\entry{B.E. in Computer Engineering}{Kathmandu University}{Aug 2018 -- May 2023 \sep CGPA 3.51/4.0}
+Coursework: Human-Computer Interaction (HCI), Computer Vision, Computer Graphics, Databases, and Advanced Algorithms.\par
+\end{document}

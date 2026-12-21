@@ -1,0 +1,44 @@
+---
+title: "How steep is a line on a screen?"
+date: "2025-10-14"
+excerpt: "An elevation profile can make a gentle walk look like a scramble. Here’s a small experiment with two trails and one shared scale."
+cover:
+  src: "/art/northline-detail.webp"
+  alt: "A dark elevation profile tracing a series of peaks on an orange field"
+tags: ["Data", "SVG", "Design"]
+demo: true
+---
+
+Draw two rectangles on a sheet of paper. In the first, draw a diagonal from the bottom left to the top right. Copy the line into the second rectangle.
+
+Now label the top of one rectangle 60 meters and the other 600 meters. The walks look identical. Your legs would know the difference.
+
+## The trouble with a tidy fit
+
+It’s tempting to give every chart the full height of its container. An elevation profile with a tiny hill in the middle looks a little lonely when most of the plot is empty. Stretch it from the lowest point to the highest point and suddenly the hill has a satisfying shape.
+
+That choice makes sense when the question is where a path starts to climb. It gets confusing when you put two possible walks next to each other and ask which one has the bigger climb.
+
+## Pick a common ceiling
+
+Take a pair of walks of the same length, both starting at the water’s edge. Find the highest point across the pair. Round up to the next hundred meters and keep a little space above the baseline for a level path.
+
+```ts
+const paths = [[0, 10, 60, 20], [0, 450, 600, 120]]
+const peak = Math.max(...paths.flat())
+const ceiling = Math.max(100, Math.ceil(peak / 100) * 100)
+
+function plotY(meters: number, height: number) {
+  return height * (1 - meters / ceiling)
+}
+```
+
+The subtraction flips the measurement for an SVG coordinate system, where the top of the chart has a smaller y value than the bottom. At a chart height of 120 pixels, the low hill now rises just 12 pixels from the baseline.
+
+## Keep the small hill
+
+Those 12 pixels do valuable work. They tell a reader the two walks are quite different. A label at the summit gives the height to anyone who wants a precise number.
+
+For routes with different lengths, the horizontal axis needs the same care. A kilometer should take up the same space in both plots if the reader is comparing gradients. And a route that climbs three hills can demand more total ascent than one with a single high point. A separate line of text can carry that number.
+
+I like the paper test because it’s so quick. Cover the labels with a hand, look at the shapes again and say what you think they mean. Then uncover the numbers.

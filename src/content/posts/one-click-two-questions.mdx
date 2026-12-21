@@ -1,0 +1,33 @@
+---
+title: "What should happen after a click?"
+date: "2026-12-21"
+excerpt: "A walkthrough for spotting the gap between a button responding and a task finishing."
+cover:
+  src: "/art/cv-ux-detail.webp"
+  alt: "Three controls showing a pointer and a completed action"
+tags: ["Usability", "Interaction design"]
+---
+
+A button changes color as you press it. A moment later it returns to its original color. Has the form been saved?
+
+That small uncertainty is a good starting point for a usability walkthrough.
+
+## Start before the click
+
+Choose a concrete task, such as changing the email address on an account. Before touching the page, write down which control you expect to use. Look at the words on the button. Do they describe what will happen to your changes?
+
+Now try the same task with the keyboard. A visible focus indicator makes it possible to predict which control will receive the next keypress.
+
+## Separate the two questions
+
+The first question is whether the page received the action. A pressed state and a prompt change to “Saving…” can answer it.
+
+The second question is whether the change succeeded. That answer might arrive a few seconds later. A message such as “Email address updated” belongs after confirmation. If the request fails, the person needs a way to retry without typing everything again.
+
+## Watch the pause
+
+During a walkthrough, leave a deliberate pause between the click and the response. Watch what the interface communicates during that time. If a second click looks like the only sensible next step, there is a piece of feedback missing.
+
+The same test works for a contact form that opens an email app. The page can say that it prepares a draft. Only the person sending that draft knows whether the message actually went out.
+
+[Read about the web usability study](/projects/web-usability).

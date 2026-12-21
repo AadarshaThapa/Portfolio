@@ -1,0 +1,44 @@
+---
+title: "A bookshelf has a baseline"
+date: "2025-02-19"
+excerpt: "Put two books on the same shelf and their proportions become obvious. A few lines of CSS can keep that relationship intact."
+cover:
+  src: "/art/offset.webp"
+  alt: "Two differently sized volumes from a model print archive"
+tags: ["CSS", "Print", "Design"]
+demo: true
+---
+
+On a desk, a pocket book can disappear under a magazine. In an online catalog, the same pocket book often takes up exactly as much space as the magazine. The grid has quietly made a decision about scale.
+
+## Start at the bottom
+
+Put both volumes upright on a shelf. Their bottom edges line up. Everything above that line says something about the height and width of each edition.
+
+For a small digital shelf, I like to keep the captions outside the cover area. That leaves one box for each cover and a separate place for the title, year and format. A title that wraps to three lines can leave the baseline exactly where it was.
+
+## Choose a reference size
+
+Suppose the tallest book is 300 millimeters high and the pocket book is 150. Set a common shelf height. Give the smaller volume half that height and let its image keep its own proportions.
+
+```css
+.shelf {
+  display: flex;
+  align-items: end;
+  gap: 2rem;
+  height: clamp(12rem, 28vw, 26rem);
+}
+
+.shelf img {
+  height: calc(100% * var(--height-mm) / 300);
+  width: auto;
+}
+```
+
+The custom property holds a plain number. The unit lives in its name so a future editor knows which measurement to enter. A new tallest volume would also need a new reference height.
+
+## Keep the close view
+
+At shelf scale a small cover can be hard to decipher. Make the book title a clear link and give each publication a detail page with a larger image. A pair of dimensions next to the image keeps the reader oriented after the change in scale.
+
+There’s a useful side effect to this arrangement. An unusually tall pamphlet or a very wide foldout starts a conversation before anyone has read its title. Sometimes that odd format is exactly what makes a reader pull something off the shelf.

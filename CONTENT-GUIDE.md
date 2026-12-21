@@ -2,12 +2,12 @@
 
 Start in [src/content/profile.ts](src/content/profile.ts). Search for `export const profile`. The site opens with Aadarsha’s CV material and `demoMode = false`. Set that flag to true to see the fictional preview with six different projects, five example roles, twelve sample credentials and three example posts. Switch back to false and rebuild before publishing.
 
-The live profile combines the two supplied CVs. The more recent version supplies the research title, education dates, public email and social links. It also provides the download at [public/Aadarsha-Thapa-CV.pdf](public/Aadarsha-Thapa-CV.pdf). The older CV supplies additional information about E-Learn Nepal, research and tools. The homepage uses a discipline in place of a current employer. The portrait is a placeholder illustration.
+The live profile combines the two supplied CVs. The more recent version supplies the research title, education dates, public email and social links. The older CV supplies additional information about E-Learn Nepal, research and tools. The [downloadable résumé](public/Aadarsha-Thapa-CV.pdf) uses the newer CV with the current location and selected Wright State coursework. Both source CVs remain unchanged. The homepage uses a discipline in place of a current employer. The portrait is a placeholder illustration.
 
 ## First edits
 
 1. Check `firstName`, `lastName` and `roles`. Each role is a pair of lines, such as `["Full Stack", "Engineer"]`. Keep the most important pair first. That pair also supplies the accessible heading.
-2. Edit the values on the right of each `demoMode ? example.field : value` expression. The final value is the one shown on the CV site. Keep optional fields empty when they do not apply.
+2. Set `currentLocation` at the top of the file. It feeds the biography, homepage, contact page, footer, search and site description. Edit the values on the right of each `demoMode ? example.field : value` expression. The final value is the one shown on the CV site. Keep optional fields empty when they do not apply. Update the PDF separately when changing your location or coursework.
 3. Review the drafted `pitch`, two `bio` paragraphs and optional `journey` chapters. The pitch works best at roughly 25–45 words. Use `**double asterisks**` around a short phrase for emphasis in paragraphs and project summaries. Keep the pitch plain.
 4. Set `siteUrl` to your complete HTTPS origin before publishing. Check canonical URLs, the sitemap and social cards against this origin. The preview uses a local address when this field is blank.
 

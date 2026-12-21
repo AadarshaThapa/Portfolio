@@ -24,7 +24,9 @@ The brief wins on privacy, disabled motion, data safety, original content and th
 
 ## Content from the two CVs
 
-The newer CV supplies contact details, education and employment dates, the Research Engineer title and the downloadable résumé. The older CV adds E-Learn Nepal, the research methods, coursework and tools. The two versions disagree on the research title, the final month of the bachelor’s degree and reported improvements in usability. The website uses Research Engineer and May 2023, and leaves out conflicting percentages. The original PDF is unchanged and still links to the earlier portfolio. Neither CV names a current employer.
+The newer CV supplies contact details, education and employment dates, the Research Engineer title and the base for the downloadable résumé. The older CV adds E-Learn Nepal, the research methods, undergraduate coursework and tools. The two versions disagree on the research title, the final month of the bachelor’s degree and reported improvements in usability. The website uses Research Engineer and May 2023, and leaves out conflicting percentages. Neither CV names a current employer.
+
+Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged. The public copy retains the earlier portfolio link.
 
 The default catalog has six case studies. Four describe projects, one covers the work at Procit B.V. and one covers the usability research at Kathmandu University. The illustrations are original interpretations. The portrait remains a placeholder. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The three articles and the first-person narrative are drafts to review before publication. The separate demo catalog retains the sample viewer with multiple pages.
 
@@ -63,7 +65,7 @@ After recalibration the first and third selectors landed at 4015 and 7759 px in 
 
 ### Test and Lighthouse results
 
-Formatting, ESLint, Next type generation, TypeScript, six content tests, the production build and seventeen Playwright tests passed. Two of the browser tests check that the page can be read before hydration and with increased contrast.
+Formatting, ESLint, Next type generation, TypeScript, six content tests, the production build and eighteen Playwright tests passed. Browser checks cover the shared location, the education highlights, reading the page before hydration and increased contrast.
 
 | Local production homepage | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |

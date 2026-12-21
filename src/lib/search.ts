@@ -23,7 +23,7 @@ export function searchIndex(): Entry[] {
       keywords:
         skills.join(" ") +
         " skills tools education degree " +
-        education.map((e) => e.organization + " " + e.role).join(" "),
+        education.flatMap((e) => [e.organization, e.role, ...e.highlights]).join(" "),
     },
     {
       path: "/projects",

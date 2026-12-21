@@ -28,7 +28,7 @@ const degrees: Certification[] = education.flatMap((entry) => {
       issuer: entry.organization,
       date: entry.end,
       category: graphic === "graduate" ? "Graduate" : "Undergraduate",
-      description: entry.highlights[0],
+      description: entry.highlights.join(" "),
       previews: [
         {
           src: "/art/" + graphic + ".svg",

@@ -1,6 +1,9 @@
 // Set true for the fictional design preview. Keep false for the CV portfolio.
 export const demoMode: boolean = false;
 
+// Shared by the hero, biography, contact page, footer and page descriptions.
+const currentLocation = "Raleigh-Durham, NC";
+
 export type Artwork = { src: string; alt: string };
 export type Resource = { label: string; href: string };
 export type Chapter = { title: string; body: string };
@@ -77,14 +80,14 @@ export const profile: Profile = {
       ],
   position: demoMode ? example.position : "Software engineer · Data visualization",
   company: "", // Neither CV lists a current employer.
-  location: demoMode ? example.location : "Fairborn, Ohio",
+  location: demoMode ? example.location : currentLocation,
   pitch: demoMode
     ? example.pitch
     : "I build web applications that help people explore data. My work ranges from D3.js dashboards for live reports to interactive maps of gene regulatory networks.",
   bio: demoMode
     ? example.bio
     : [
-        "I’m a **software engineer** in Fairborn, Ohio. At Procit B.V., I built a web application that turned form responses into custom reports and developed interactive dashboards with D3.js.",
+        `I’m a **software engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built a web application that turned form responses into custom reports and developed interactive dashboards with D3.js.`,
         "My research at **Kathmandu University** focused on how people use web interfaces. That question still shapes how I design charts, from the labels on a graph to the feedback after a click.",
       ],
   journey: demoMode
@@ -103,8 +106,8 @@ export const profile: Profile = {
           body: "I also built interactive tools for viewing biological data. In a separate project on gene regulatory networks, the challenge was how to show many connections at once without burying the viewer in labels. I built a force-directed graph with color and hover interactions.\n\nThat work brought together two parts of computer engineering that interest me most. One is the performance of software as the data grows. The other is the experience of trying to understand what appears on screen.",
         },
         {
-          title: "Computer science in Ohio",
-          body: "My studies continued at Wright State University in Ohio, where my graduate work focused on computer science. My projects have also included an online learning platform for students in Nepal, image classification, and visualizations of protein structures.\n\nAcross those projects, I keep coming back to a practical question. What would help a person understand this result well enough to decide what to do next?",
+          title: "Graduate study at Wright State",
+          body: "At Wright State University in Ohio, I studied AI, data science and information retrieval as part of my master’s in computer science. My coursework in algorithms for biological data connects closely to my work on gene networks and protein structures.\n\nWhen I build a visualization, I keep coming back to a practical question. What would help someone understand the result well enough to decide what to do next?",
         },
       ],
   // TODO: replace this original placeholder illustration with your portrait.

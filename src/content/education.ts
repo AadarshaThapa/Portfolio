@@ -11,7 +11,10 @@ const studies: Education[] = [
     organization: "Wright State University",
     start: "",
     end: "2026-12",
-    highlights: ["Cumulative GPA of 4.0 out of 4.0."],
+    highlights: [
+      "Cumulative GPA of 4.0 out of 4.0.",
+      "Selected coursework included AI, Data Science, Information Retrieval, Distributed Computing, Algorithm Design and Analysis, and Algorithms for Biological Data.",
+    ],
     tools: [],
   },
   {

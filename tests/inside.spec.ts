@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { certifications } from "../src/content/certifications";
 import { projects } from "../src/content/projects";
-import { profile } from "../src/content/profile";
+import { demoMode, profile } from "../src/content/profile";
 import { education } from "../src/content/education";
 import { experience } from "../src/content/experience";
 import { creations } from "../src/content/creations";
@@ -49,6 +49,19 @@ test("project filtering, direct case studies and next-project links follow the d
   else await expect(next).toHaveAttribute("href", `/projects/${projects[1].slug}`);
 });
 
+test("the home page, metadata and contact details use the current location", async ({ page }) => {
+  test.skip(!profile.location);
+  await page.goto("/");
+  await expect(page.locator(".hero-meta span")).toHaveText(profile.location);
+  await expect(page.locator("footer")).toContainText(profile.location);
+  if (!demoMode) {
+    const description = page.locator('meta[name="description"]');
+    expect(await description.getAttribute("content")).toContain(profile.location);
+  }
+  await page.goto("/contact");
+  await expect(page.locator("main dl").getByText(profile.location, { exact: true })).toBeVisible();
+});
+
 test("résumé, work history and education match the configured profile", async ({ page, request }) => {
   await page.goto("/experience");
   const rows = page.locator(".history article");
@@ -57,6 +70,7 @@ test("résumé, work history and education match the configured profile", async 
   for (const [i, record] of records.entries()) {
     await expect(rows.nth(i)).toContainText(record.role);
     await expect(rows.nth(i)).toContainText(record.organization);
+    await expect(rows.nth(i).locator("li")).toHaveText(record.highlights);
   }
   await expect(page.locator('main a[href="/certifications"]')).toHaveCount(certifications.length ? 1 : 0);
   const download = page.locator("main a[download]");
@@ -74,8 +88,10 @@ test("résumé, work history and education match the configured profile", async 
   await page.goto("/about");
   const courses = page.locator(".history article");
   await expect(courses).toHaveCount(education.length);
-  for (const [i, entry] of education.entries())
+  for (const [i, entry] of education.entries()) {
     await expect(courses.nth(i)).toContainText(entry.organization);
+    await expect(courses.nth(i).locator("li")).toHaveText(entry.highlights);
+  }
 });
 
 test("creations index hides absent entries and actions", async ({ page }) => {

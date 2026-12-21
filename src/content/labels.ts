@@ -1,3 +1,5 @@
+import { demoMode, profile } from "./profile";
+
 // Site-wide controls and home page copy. See inside-labels.ts for individual pages.
 export const words = {
   skip: "Skip to content",
@@ -50,8 +52,9 @@ export const words = {
   demo: "Portfolio preview",
   role: "Portfolio",
   projectNav: "Choose a project",
-  description:
-    "Aadarsha Thapa is a software engineer in Fairborn, Ohio working with web applications, interactive data visualization and usability research.",
+  description: demoMode
+    ? profile.pitch
+    : `${profile.name} is a software engineer${profile.location ? " based in " + profile.location : ""} working on web applications, interactive data visualization and usability research.`,
 };
 export const hints = {
   paper: { hero: "Move to swirl the ink. Click for a splash.", footer: "Leave a final ink mark." },

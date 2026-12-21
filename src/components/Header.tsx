@@ -5,7 +5,7 @@ import type { Entry } from "@/lib/search";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, showcase } from "@/content/navigation";
+import { currentSection, navigation } from "@/content/navigation";
 import { profile } from "@/content/profile";
 import { words } from "@/content/labels";
 import { Mark, Roll, Arrow, pad } from "./Type";
@@ -22,62 +22,8 @@ function Orb({ open }: { open: () => void }) {
     </button>
   );
 }
-function Chevron() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" aria-hidden>
-      <path d="m3 4.5 3 3 3-3" />
-    </svg>
-  );
-}
 
-function Showcase({ active }: { active: boolean }) {
-  const [open, show] = useState(false);
-  const ref = useRef<HTMLButtonElement>(null);
-  return (
-    <div
-      className="showcase"
-      onPointerEnter={(e) => {
-        if (e.pointerType === "mouse") show(true);
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === "mouse" && !e.currentTarget.contains(document.activeElement)) show(false);
-      }}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) show(false);
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape") {
-          ref.current?.focus();
-          show(false);
-        }
-      }}
-    >
-      <button
-        ref={ref}
-        className="nav-label caps"
-        data-active={active}
-        onClick={() => show(true)}
-        onFocus={() => show(true)}
-        aria-expanded={open}
-        aria-controls="showcase-links"
-      >
-        <Roll text={navigation[2].label} />
-        <Chevron />
-      </button>
-      <div id="showcase-links" className="showcase-list" hidden={!open}>
-        {showcase.map((s) => (
-          <Link href={s.href} key={s.href} onClick={() => show(false)}>
-            <span className="caps">{s.label}</span>
-            <small>{s.detail}</small>
-          </Link>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function Menu({ close }: { close: () => void }) {
-  const [nested, expand] = useState(false);
+function Menu({ close, active }: { close: () => void; active: string }) {
   return (
     <div className="menu-panel">
       <div
@@ -94,30 +40,10 @@ function Menu({ close }: { close: () => void }) {
       <nav aria-label={words.main}>
         {navigation.map(({ href, label }, i) => (
           <div className="menu-line" key={label} style={{ animationDelay: 180 + i * 55 + "ms" }}>
-            {href ? (
-              <Link onClick={close} href={href}>
-                <small>{pad(i + 1)}</small>
-                <Roll text={label} />
-              </Link>
-            ) : (
-              <>
-                <button aria-expanded={nested} onClick={() => expand(!nested)}>
-                  <small>{pad(i + 1)}</small>
-                  <Roll text={label} />
-                  <Chevron />
-                </button>
-                {nested && (
-                  <div className="menu-children">
-                    {showcase.map((s) => (
-                      <Link onClick={close} href={s.href} key={s.href}>
-                        {s.label}
-                        <Arrow />
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </>
-            )}
+            <Link onClick={close} href={href} aria-current={active === href ? "location" : undefined}>
+              <small aria-hidden="true">{pad(i + 1)}</small>
+              <Roll text={label} />
+            </Link>
           </div>
         ))}
       </nav>
@@ -149,7 +75,7 @@ function Menu({ close }: { close: () => void }) {
 }
 
 export default function Header({ entries }: { entries: Entry[] }) {
-  const pathname = usePathname();
+  const active = currentSection(usePathname());
   const [scrolled, collapse] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLDialogElement>(null);
@@ -164,28 +90,22 @@ export default function Header({ entries }: { entries: Entry[] }) {
     window.addEventListener("scroll", track, { passive: true });
     return () => window.removeEventListener("scroll", track);
   }, []);
-  const active = (href: string) => pathname === href || pathname.startsWith(href + "/");
   return (
     <>
       <header className="site-nav">
         <Mark />
         <div className="nav-tools">
           <nav className="wide-nav" aria-label={words.main}>
-            {navigation.map((s) =>
-              s.href ? (
-                <Link
-                  className="caps nav-label"
-                  key={s.href}
-                  data-active={active(s.href)}
-                  aria-current={active(s.href) ? "page" : undefined}
-                  href={s.href}
-                >
-                  <Roll text={s.label} />
-                </Link>
-              ) : (
-                <Showcase key={s.label} active={showcase.some((s) => active(s.href))} />
-              ),
-            )}
+            {navigation.map(({ href, label }) => (
+              <Link
+                className="caps nav-label"
+                key={href}
+                aria-current={active === href ? "location" : undefined}
+                href={href}
+              >
+                <Roll text={label} />
+              </Link>
+            ))}
             <MotionSwitch />
           </nav>
           <Orb open={launch} />
@@ -212,7 +132,7 @@ export default function Header({ entries }: { entries: Entry[] }) {
         </div>
       )}
       <dialog className="menu-dialog" ref={menu} aria-label={words.menu}>
-        <Menu close={close} />
+        <Menu close={close} active={active} />
       </dialog>
       <dialog ref={search} className="search-dialog" aria-label={words.ask}>
         <Search entries={entries} close={() => search.current?.close()} />

@@ -5,6 +5,7 @@ import { demoMode, profile } from "../src/content/profile";
 import { education } from "../src/content/education";
 import { experience } from "../src/content/experience";
 import { creations } from "../src/content/creations";
+import { research } from "../src/content/research";
 import { skillGroups, skills } from "../src/content/skills";
 import { getPosts } from "../src/lib/posts";
 
@@ -87,6 +88,26 @@ test("search leads to the matching skill group and shows the complete skill list
   await expect(page.locator("#skills li")).toHaveText(skills);
 });
 
+test("Research links its questions to the corresponding case studies", async ({ page }) => {
+  await page.goto("/about");
+  await page.locator("header .orb").click();
+  await page.getByRole("searchbox").fill("research");
+  await page.locator('.search-result[href="/research"]').click();
+  await expect(page).toHaveURL("/research");
+  await expect(page.locator("header nav [aria-current]")).toHaveAttribute("href", "/research");
+  const topics = page.locator(".research-topics section");
+  await expect(topics).toHaveCount(research.length);
+  for (const [i, { question, project }] of research.entries()) {
+    await expect(topics.nth(i)).toContainText(question);
+    await expect(topics.nth(i).locator("a")).toHaveAttribute("href", "/projects/" + project.slug);
+  }
+  if (!demoMode && projects.some((p) => p.slug === "web-usability")) {
+    await expect(topics.first()).toContainText("Kathmandu University");
+    await expect(topics.first()).toContainText("cognitive walkthroughs");
+    await expect(topics.first()).toContainText("five-point usability survey");
+  }
+});
+
 test("résumé, work history and education match the configured profile", async ({ page, request }) => {
   await page.goto("/experience");
   const rows = page.locator(".history article");
@@ -111,6 +132,10 @@ test("résumé, work history and education match the configured profile", async 
     await expect(download).toHaveCount(0);
   }
   await page.goto("/about");
+  await expect(page.locator('main a[href="/journey"]')).toHaveCount(profile.journey.length ? 1 : 0);
+  if (certifications.length) {
+    await expect(page.locator('main a[href="/certifications"]')).toContainText("Education & Credentials");
+  }
   const courses = page.locator(".history article");
   await expect(courses).toHaveCount(education.length);
   for (const [i, entry] of education.entries()) {
@@ -119,7 +144,17 @@ test("résumé, work history and education match the configured profile", async 
   }
 });
 
-test("creations index hides absent entries and actions", async ({ page }) => {
+test("Projects includes Creations and the original gallery links still work", async ({ page }) => {
+  await page.goto("/projects");
+  const jump = page.locator('main a[href="#creations"]');
+  if (creations.length) {
+    await jump.click();
+    await expect(page).toHaveURL(/\/projects#creations$/);
+    await expect(page.locator("#creations-title")).toBeInViewport();
+    await expect(page.locator("#creations article")).toHaveCount(creations.length);
+  } else {
+    await expect(jump).toHaveCount(0);
+  }
   await page.goto("/creations");
   const entries = page.locator(".creation-list article");
   await expect(entries).toHaveCount(creations.length);

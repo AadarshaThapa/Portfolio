@@ -1,0 +1,32 @@
+{
+  "title": "Designing a Reliable Checkout",
+  "source": "Synthetic English lecture with illustrative timestamps, written for a retrieval test.",
+  "language": "en",
+  "total_segments": 24,
+  "segments": [
+    {"start": 0, "end": 12, "text": "Think of checkout as a state machine. An order moves from pending to paid to shipped. A cancelled order cannot move directly to shipped."},
+    {"start": 12, "end": 24, "text": "A shopper can edit the price displayed in the browser. At checkout, the server looks up each product in the catalog and calculates the total itself."},
+    {"start": 24, "end": 36, "text": "Suppose two shoppers try to buy the last backpack. A conditional update reduces stock only if enough units remain. Only one buyer gets the item."},
+    {"start": 36, "end": 48, "text": "We put a ten-minute hold on the stock while the shopper enters payment details. An expiration job releases the reservation if the shopper walks away."},
+    {"start": 48, "end": 60, "text": "Writing the order and its line items belongs in one database transaction. If inserting a line fails, we roll back the entire purchase."},
+    {"start": 60, "end": 72, "text": "A payment request can succeed even when the response is lost. Reuse the same idempotency key on every retry so the provider returns the original charge."},
+    {"start": 72, "end": 84, "text": "A timeout caps the time we spend waiting for the bank. Once that deadline passes, we show a pending status instead of leaving the spinner running."},
+    {"start": 84, "end": 96, "text": "Retries can overwhelm an already busy service. Exponential backoff increases the wait after each failure, and random jitter spreads requests out over time."},
+    {"start": 96, "end": 108, "text": "When enough requests fail, a circuit breaker temporarily stops calls to the payment provider. Later, it lets a few probes through to check for recovery."},
+    {"start": 108, "end": 120, "text": "If the payment succeeds but we cannot complete the order, we need a compensating action. In this example, the saga issues a refund."},
+    {"start": 120, "end": 132, "text": "To avoid losing an event between committing the purchase and sending a message, save an outbox row in the same transaction. A relay publishes it later."},
+    {"start": 132, "end": 144, "text": "Sending a confirmation email can take several seconds. We queue that work for a background worker so the shopper can see the receipt immediately."},
+    {"start": 144, "end": 156, "text": "A worker might process a message and crash before acknowledging it. The consumer records each event identifier and skips any delivery it has already handled."},
+    {"start": 156, "end": 168, "text": "A malformed event can fail every time we try it. After a fixed number of attempts, move it to a dead letter queue for inspection."},
+    {"start": 168, "end": 180, "text": "Route all updates for a given order to the same Kafka partition. Using the order identifier as the key keeps those events in sequence."},
+    {"start": 180, "end": 192, "text": "The order history page reads from a replica. Replication lag explains why a new purchase may be missing there for a few seconds after checkout."},
+    {"start": 192, "end": 204, "text": "Caching the product catalog speeds up browsing. When the merchant changes a description, invalidate that product's cache entry so the next read fetches the update."},
+    {"start": 204, "end": 216, "text": "To speed up the query for a shopper's recent orders, create a composite index on customer identifier and creation time. This avoids scanning the whole table."},
+    {"start": 216, "end": 228, "text": "A trace identifier travels with a request from the storefront through inventory and billing. It lets us follow one checkout across several services."},
+    {"start": 228, "end": 240, "text": "Average response time can hide slow checkouts. The ninety-ninth percentile tells us the duration at or below which ninety-nine percent of requests finish."},
+    {"start": 240, "end": 252, "text": "Watch the age of the oldest unprocessed message. A rising age means the workers are falling behind, even if the queue length looks normal."},
+    {"start": 252, "end": 264, "text": "Before a holiday sale, run a load test that gradually adds simulated buyers. Record when the checkout error rate starts climbing as traffic increases."},
+    {"start": 264, "end": 276, "text": "For the first production rollout, send only one percent of traffic to the new version. This canary limits the number of shoppers affected by a defect."},
+    {"start": 276, "end": 288, "text": "At the end of the day, reconcile the bank settlement report against our order ledger. Any unexplained difference goes to the operations team for review."}
+  ]
+}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { words } from "@/content/labels";
+import { headings } from "@/content/inside-labels";
 import { Marquee } from "./Marquee";
 import { profile } from "@/content/profile";
 import { experience } from "@/content/experience";
@@ -59,10 +60,9 @@ function Experience() {
           <h2>{words.history}</h2>
         </div>
         <div className="index-actions">
-          {profile.journey.length > 0 && <Action href="/journey" label={words.journey} />}
           <Action href="/experience" label={words.resume} />
           {certifications.length > 0 && (
-            <Action href="/certifications" label={certifications.length + " " + words.credentials} />
+            <Action href="/certifications" label={headings.certifications.label} />
           )}
         </div>
       </div>

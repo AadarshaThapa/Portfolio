@@ -2,6 +2,8 @@ import { Schema } from "@/components/Schema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Action, Chapters, Page, Picture } from "@/components/inside/Page";
+import { LectureIQ } from "@/components/inside/LectureIQ";
+import { lecture } from "@/content/lectureiq";
 import { Arrow } from "@/components/Type";
 import { inside } from "@/content/inside-labels";
 import { projects } from "@/content/projects";
@@ -33,6 +35,7 @@ export async function generateMetadata(props: Props) {
 export default async function ProjectPage(props: Props) {
   const project = await current(props);
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const isLecture = project.slug === lecture.slug && !project.demo;
   const details = [
     [inside.role, project.role],
     [inside.timeline, project.timeline],
@@ -46,6 +49,7 @@ export default async function ProjectPage(props: Props) {
       heading={{ label: inside.caseStudy, title: project.title, summary: project.summary }}
       actions={
         <>
+          {isLecture && <Action href="#demo" text={lecture.watch} />}
           <Action href="/projects" text={inside.allProjects} />
           {project.links.map(({ href, label }) => (
             <Action key={label} href={href} text={label} />
@@ -64,8 +68,14 @@ export default async function ProjectPage(props: Props) {
           ))}
         </dl>
       )}
-      <Picture image={project.cover} eager />
-      <Chapters items={project.sections} />
+      {isLecture ? (
+        <LectureIQ project={project} />
+      ) : (
+        <>
+          <Picture image={project.cover} eager />
+          <Chapters items={project.sections} />
+        </>
+      )}
       {project.gallery.map((image) => (
         <Picture key={image.src} image={image} />
       ))}

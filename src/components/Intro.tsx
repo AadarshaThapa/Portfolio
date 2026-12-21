@@ -18,8 +18,8 @@ export default function Intro() {
       const progress = gsap.timeline({
         scrollTrigger: {
           trigger: root,
-          start: "top top",
-          end: "bottom bottom",
+          start: "top 90%",
+          end: "top 22%",
           scrub: true,
           invalidateOnRefresh: true,
         },

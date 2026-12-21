@@ -41,14 +41,15 @@ test("keyboard navigation, Escape, scrolled menu and local search", async ({ pag
   expect(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))).toBe(
     false,
   );
-  const toggle = page.locator("header .showcase button");
-  await toggle.focus();
-  await expect(page.locator("#showcase-links")).toBeVisible();
-  await page.keyboard.press("Tab");
-  await expect(page.locator("#showcase-links a").first()).toBeFocused();
-  await page.keyboard.press("Escape");
-  await expect(toggle).toBeFocused();
-  await expect(page.locator("#showcase-links")).toBeHidden();
+  const links = page.locator("header nav a");
+  const destinations = ["/about", "/experience", "/projects", "/research", "/blogs", "/contact"];
+  await expect(links).toHaveCount(destinations.length);
+  await links.first().focus();
+  for (const [i, href] of destinations.entries()) {
+    if (i) await page.keyboard.press("Tab");
+    await expect(links.nth(i)).toBeFocused();
+    await expect(links.nth(i)).toHaveAttribute("href", href);
+  }
   const orb = page.locator("header .orb");
   await orb.click();
   const input = page.getByRole("searchbox");
@@ -97,6 +98,7 @@ test("seven viewport widths, usable hero and routes", async ({ page }) => {
       "/",
       "/certifications",
       "/projects",
+      "/research",
       "/experience",
       "/about",
       "/creations",
@@ -111,7 +113,7 @@ test("seven viewport widths, usable hero and routes", async ({ page }) => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, url + " at " + width).toBeLessThanOrEqual(1);
       if (url === "/") {
-        for (const link of await page.locator(".hero-links a, .hero-stack").all()) {
+        for (const link of await page.locator(".hero-links a, .hero-stack, .hero-statement").all()) {
           await expect(link).toBeInViewport({ ratio: 0.99 });
         }
         const data = await page

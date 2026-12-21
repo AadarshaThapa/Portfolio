@@ -51,6 +51,7 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
             </span>
           ))}
         </h1>
+        {profile.statement && <p className="hero-statement">{profile.statement}</p>}
       </div>
       <div className="hero-baseline difference">
         <div className="hero-meta caps">

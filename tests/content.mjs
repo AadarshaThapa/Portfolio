@@ -43,6 +43,7 @@ function scenario(demoMode = false) {
     cache.set(id, exports);
     compileFunction(outputText, ["exports", "require"], { filename: file })(exports, (specifier) => {
       if (specifier.endsWith(".css")) return {};
+      if (specifier.endsWith(".json")) return JSON.parse(read(posix.join(posix.dirname(file), specifier)));
       if (specifier.startsWith("@/")) return load(specifier.slice(2));
       if (specifier.startsWith(".")) return load(posix.join(posix.dirname(id), specifier));
       return external(specifier);
@@ -62,6 +63,7 @@ function fixture(projects = []) {
     position: "",
     location: "",
     company: "",
+    statement: "",
     pitch: "",
     email: "",
     resume: "",
@@ -89,6 +91,24 @@ const longProject = {
   stack: [],
   sections: [],
 };
+
+test("the homepage highlights three projects and keeps all six case studies available", () => {
+  const load = scenario();
+  const projects = load("content/projects").projects;
+  const featured = projects.filter((project) => project.featuredOrder != null);
+  assert.deepEqual(
+    featured.map((project) => project.slug),
+    ["lectureiq", "dynamic-forms", "e-learn-nepal"],
+  );
+  assert.equal(projects.length, 6);
+  const home = render(load("components/Work").default);
+  const index = render(load("app/(inside)/projects/page").default);
+  for (const project of projects) {
+    const link = 'href="/projects/' + project.slug + '"';
+    assert.equal(home.includes(link), featured.includes(project));
+    assert.ok(index.includes(link), project.slug);
+  }
+});
 
 test("publishing hides all demo records, case routes and search entries", () => {
   const preview = scenario(true);

@@ -83,6 +83,7 @@ const pigment =
 uniform sampler2D dye;
 uniform vec4 bloom;
 uniform float life;
+uniform float density;
 uniform float phase;
 void main() {
   // A fresh drop expands through its own pigment. Slow the current briefly
@@ -97,12 +98,11 @@ void main() {
 
   if (radius > 0.) {
     vec2 p = relative(uv * size) / radius;
-    if (size.x < 520. && life > 4.) p.x *= 0.94;
     float angle = atan(p.y, p.x) + phase;
     float edge = 1.0 + 0.18 * sin(3. * angle) + 0.12 * cos(5. * angle + phase)
                       + 0.07 * sin(8. * angle);
     float d = length(p) / edge;
-    float drop = 1.0 - smoothstep(0.29, 1.15, d);
+    float drop = density * (1.0 - smoothstep(0.29, 1.15, d));
     color = vec2(drop, drop * life) + color * (1.0 - drop);
   }
   result = color;
@@ -143,7 +143,7 @@ function buffers(gpu: GPU, width: number, height: number) {
   };
 }
 
-type Drop = { start: Point; end: Point; radius: number; life: number; force: Point };
+type Drop = { start: Point; end: Point; radius: number; life: number; density: number; force: Point };
 
 export function ink(gpu: GPU): Scene {
   const { gl } = gpu;
@@ -167,16 +167,19 @@ export function ink(gpu: GPU): Scene {
     center = at;
     const small = kind === "idle",
       first = kind === "load";
-    const scale = Math.min(1.2, Math.max(0.78, height / 936));
-    const r = (small ? 29 : first ? 48 : 56) * scale;
-    radius = (small ? 128 : first ? 310 : 372) * scale;
+    const phone = width < 600;
+    const scale = Math.min(1.2, Math.max(0.78, height / 936)) * (first && phone ? 0.75 : 1);
+    const r = (small ? 29 : first ? 38 : 56) * scale;
+    radius = (small ? 128 : first ? 220 : 372) * scale;
     rate = small ? 2.85 : first ? 3.05 : 4.95;
-    phase = first ? (width < 520 ? 0.94 : 2.54) : Math.random() * Math.PI * 2;
+    phase = first ? (phone ? 0.94 : 2.54) : Math.random() * Math.PI * 2;
     drop = {
       start: at,
       end: at,
       radius: r,
-      life: small ? 2.4 : first ? 4.9 : 3.15,
+      life: small ? 2.4 : first ? 3.8 : 3.15,
+      // Keep automatic drops translucent. Pointer input still uses full-strength ink.
+      density: kind === "click" ? 1 : phone ? 0.26 : 0.32,
       force: { x: -18 * Math.sin(phase), y: 14 * Math.cos(phase) },
     };
     idle = first ? 4.45 : small ? 2.15 : 2.75;
@@ -199,7 +202,7 @@ export function ink(gpu: GPU): Scene {
       height = h;
       fields?.dispose();
       fields = buffers(gpu, width, height);
-      burst({ x: width * 0.5, y: height * (width < 520 ? 0.53 : 0.5) }, "load");
+      burst({ x: width * 0.65, y: height * (width < 1100 ? 0.63 : 0.55) }, "load");
     },
     stir(end, previous, click) {
       idle = 2.75;
@@ -216,6 +219,7 @@ export function ink(gpu: GPU): Scene {
         end,
         radius: 28 + Math.min(distance, 35) * 0.58,
         life: 2.15,
+        density: 1,
         force: { x: dx * factor, y: dy * factor },
       };
     },
@@ -256,6 +260,7 @@ export function ink(gpu: GPU): Scene {
       transport.sample("flow", flow.texture);
       transport.sample("dye", dye.texture, 1);
       gl.uniform1f(transport.uniform("life"), drop?.life ?? 0);
+      gl.uniform1f(transport.uniform("density"), drop?.density ?? 0);
       gl.uniform1f(transport.uniform("phase"), phase);
       gl.uniform4f(transport.uniform("bloom"), center.x, center.y, radius, rate);
       transport.draw(dye.destination);

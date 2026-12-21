@@ -14,8 +14,8 @@ import { Arrow, Emphasis, pad, Roll } from "./Type";
 const selected = projects.filter((p) => p.featuredOrder != null);
 const href = (p: Project) => "/projects/" + p.slug;
 // Fractions of the sticky viewport. Each click lands after the entrance transition.
-const leadIn = 0.25;
-const itemTravel = 2;
+const leadIn = 0.15;
+const itemTravel = 0.7;
 const selectedProgress = 0.57;
 const all = (
   <Link href="/projects" className="line-link">

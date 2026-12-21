@@ -43,20 +43,8 @@ export const caseStudies: Project[] = [
     links: [{ label: "Source on GitHub", href: "https://github.com/Deepak878/LectureIQ/tree/main" }],
     sections: [
       {
-        title: "Finding one explanation",
-        body: "Students often remember an idea from a lecture but forget the exact words the professor used. Our team built LectureIQ so students can describe a concept in their own words and go straight to the relevant part of an audio or video recording.",
-      },
-      {
-        title: "From audio to searchable passages",
-        body: "I built the initial audio extraction and transcription pipeline. FFmpeg extracts audio from video, and faster-whisper produces a local transcript with start and end times. I worked on turning each passage into a vector with Sentence Transformers, keeping the timestamps with the text in Qdrant.",
-      },
-      {
-        title: "Keeping the source in reach",
-        body: "I built the lecture portal with a player, transcript, search and chat. A search ranks passages by meaning. Each result keeps its timestamp so a student can return to the recording and check the surrounding explanation.",
-      },
-      {
-        title: "Questions and practice",
-        body: "I also contributed to the question-answering and study tools. The Flask app sends relevant transcript passages to Llama 3.3 70B through the Groq API. Students can ask a follow-up question, generate flashcards or take a quiz. Transcription and search run locally, while these study tools need an API key.",
+        title: "Why keep the timestamp?",
+        body: "A student might remember a professor discussing duplicate charges without remembering the term “idempotency.” Searching by meaning can find that explanation. Keeping the timestamp with each passage lets the student hear the example that led up to it and check the answer in context.",
       },
     ],
   },
@@ -95,7 +83,6 @@ export const caseStudies: Project[] = [
   {
     slug: "gene-networks",
     title: "Gene networks",
-    featuredOrder: 4,
     categories: ["Visualization", "Research"],
     role: "Data Visualization",
     status: "Project",
@@ -167,7 +154,6 @@ export const caseStudies: Project[] = [
   {
     slug: "web-usability",
     title: "Web usability",
-    featuredOrder: 5,
     categories: ["Research", "Web"],
     role: "Research Engineer",
     status: "University study",
@@ -203,7 +189,6 @@ export const caseStudies: Project[] = [
   {
     slug: "protein-structures",
     title: "Protein data",
-    featuredOrder: 6,
     categories: ["Visualization", "Research"],
     role: "Visual Analytics",
     status: "Project",

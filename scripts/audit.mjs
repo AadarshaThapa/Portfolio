@@ -176,8 +176,8 @@ const run = async (width) => {
           await rest(75);
           measures.roll = await metrics({});
           await shot("hover", nav);
-          await p.locator("header nav button").first().hover();
-          await shot("showcase", { item: 'header nav a[href="/projects"]' });
+          await p.locator('header nav a[href="/projects"]').hover();
+          await shot("projects-nav", { item: 'header nav a[href="/projects"]' });
           await p.mouse.move(0, 0);
         }
         await exercise("theme", async () => {

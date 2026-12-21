@@ -42,6 +42,10 @@ test("home reflects the active profile, roles, links and latest writing", async 
   await expect(page.locator("main h1")).toHaveAccessibleName(
     [profile.name, ...(profile.roles[0] || [profile.firstName, profile.lastName])].join(" "),
   );
+  if (profile.statement) {
+    await expect(page.locator(".hero-statement")).toHaveText(profile.statement);
+    await expect(page.locator(".hero-statement")).toBeInViewport({ ratio: 1 });
+  }
   const timeline = page.locator(".timeline-row");
   const credit = page.locator(".footer-credit");
   await expect(credit).toBeVisible();
@@ -62,10 +66,11 @@ test("home reflects the active profile, roles, links and latest writing", async 
   }
   const credentialLink = page.locator('.home-index a[href="/certifications"]');
   if (certifications.length && experience.length) {
-    await expect(credentialLink).toContainText(String(certifications.length));
+    await expect(credentialLink).toHaveAccessibleName("Education & Credentials");
   } else {
     await expect(credentialLink).toHaveCount(0);
   }
+  await expect(page.locator('.home-index a[href="/journey"]')).toHaveCount(0);
   const links = await page
     .locator("footer a")
     .evaluateAll((nodes) => nodes.map((link) => link.getAttribute("href")));
@@ -95,12 +100,27 @@ test("selection follows scroll, keys, links, reverse scroll and last-stage relea
   test.skip(work.length < 3);
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 1366, height: 768 });
   await page.goto("/");
   const stage = page.locator("#work");
   const controls = stage.locator("ol button");
+  await expect(stage).toBeVisible();
   await expect(controls).toHaveCount(work.length);
+  if (!demoMode) {
+    await page.evaluate(() => document.fonts.ready);
+    expect(await stage.evaluate((el) => el.getBoundingClientRect().height / innerHeight)).toBeLessThanOrEqual(
+      3.5,
+    );
+    if (experience.length) {
+      const firstJob = page.locator(".timeline-row").first();
+      expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top / innerHeight)).toBeLessThan(7);
+    }
+  }
   await stage.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY + 80));
   await expect(stage.locator("h3")).toHaveText(work[0].title);
+  await expect(stage.locator(".work-links a").last()).toHaveAttribute("href", "/projects");
+  await stage.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY + innerHeight));
+  await expect(stage.locator("h3")).toHaveText(work[1].title);
   await controls.nth(2).click();
   await expect(controls.nth(2)).toHaveAttribute("aria-pressed", "true");
   await expect(stage.locator(".work-links a").first()).toHaveAttribute("href", "/projects/" + work[2].slug);
@@ -128,7 +148,7 @@ test("selection follows scroll, keys, links, reverse scroll and last-stage relea
   expect(errors).toEqual([]);
 });
 
-test("mobile nested menu, focus containment, return and navigation", async ({ browser }) => {
+test("direct mobile links, focus containment, return and navigation", async ({ browser }) => {
   const context = await browser.newContext({
     isMobile: true,
     hasTouch: true,
@@ -153,10 +173,16 @@ test("mobile nested menu, focus containment, return and navigation", async ({ br
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   await trigger.tap();
-  await dialog.locator(".menu-line button").tap();
-  const path = certifications.length ? "/certifications" : "/projects";
-  await dialog.locator(`a[href="${path}"]`).tap();
-  await expect(page).toHaveURL(path);
+  await expect(dialog.locator("nav a .sr-only")).toHaveText([
+    "About",
+    "Experience",
+    "Projects",
+    "Research",
+    "Blog",
+    "Contact",
+  ]);
+  await dialog.getByRole("link", { name: "Projects", exact: true }).tap();
+  await expect(page).toHaveURL("/projects");
   await expect(dialog).toBeHidden();
   await context.close();
 });

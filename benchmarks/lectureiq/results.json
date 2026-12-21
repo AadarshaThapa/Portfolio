@@ -1,0 +1,474 @@
+{
+  "summary": {
+    "questions": 24,
+    "segments": 24,
+    "hits_at_1": 8,
+    "hits_at_3": 20,
+    "hits_at_5": 21
+  },
+  "vector_only": {
+    "questions": 24,
+    "segments": 24,
+    "hits_at_1": 16,
+    "hits_at_3": 24,
+    "hits_at_5": 24
+  },
+  "results": [
+    {
+      "query": "How do we avoid charging a customer twice?",
+      "target_start": 60,
+      "returned_starts": [
+        120,
+        60,
+        24,
+        204,
+        36
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        60,
+        144,
+        96,
+        108,
+        36
+      ]
+    },
+    {
+      "query": "What stops someone from paying a penny for a laptop by changing the HTML?",
+      "target_start": 12,
+      "returned_starts": [
+        96,
+        60,
+        12,
+        192,
+        108
+      ],
+      "rank": 3,
+      "cosine_only_starts": [
+        12,
+        192,
+        264,
+        24,
+        60
+      ]
+    },
+    {
+      "query": "Can we dispatch a package after the buyer calls off the purchase?",
+      "target_start": 0,
+      "returned_starts": [
+        120,
+        48,
+        24,
+        180,
+        96
+      ],
+      "rank": null,
+      "cosine_only_starts": [
+        36,
+        120,
+        0,
+        108,
+        60
+      ]
+    },
+    {
+      "query": "Who wins if two people place an order for the last available unit?",
+      "target_start": 24,
+      "returned_starts": [
+        24,
+        108,
+        48,
+        180,
+        276
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        24,
+        108,
+        48,
+        0,
+        276
+      ]
+    },
+    {
+      "query": "When can another buyer get an item left in an abandoned cart?",
+      "target_start": 36,
+      "returned_starts": [
+        24,
+        48,
+        252,
+        120,
+        180
+      ],
+      "rank": null,
+      "cosine_only_starts": [
+        36,
+        24,
+        0,
+        120,
+        48
+      ]
+    },
+    {
+      "query": "How do we keep an incomplete set of products out of a saved order?",
+      "target_start": 48,
+      "returned_starts": [
+        48,
+        108,
+        192,
+        0,
+        120
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        48,
+        24,
+        120,
+        108,
+        180
+      ]
+    },
+    {
+      "query": "What should the user see if the bank takes too long to respond?",
+      "target_start": 72,
+      "returned_starts": [
+        228,
+        60,
+        72,
+        276,
+        132
+      ],
+      "rank": 3,
+      "cosine_only_starts": [
+        228,
+        72,
+        132,
+        96,
+        36
+      ]
+    },
+    {
+      "query": "How do we prevent clients from all trying again at the same instant?",
+      "target_start": 84,
+      "returned_starts": [
+        156,
+        120,
+        60,
+        24,
+        84
+      ],
+      "rank": 5,
+      "cosine_only_starts": [
+        84,
+        96,
+        144,
+        60,
+        252
+      ]
+    },
+    {
+      "query": "How can we tell when it is safe to resume calls after an outage?",
+      "target_start": 96,
+      "returned_starts": [
+        96,
+        84,
+        228,
+        156,
+        36
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        84,
+        96,
+        144,
+        72,
+        60
+      ]
+    },
+    {
+      "query": "How does the customer get their money back if fulfillment fails?",
+      "target_start": 108,
+      "returned_starts": [
+        48,
+        60,
+        108,
+        96,
+        84
+      ],
+      "rank": 3,
+      "cosine_only_starts": [
+        96,
+        108,
+        0,
+        60,
+        144
+      ]
+    },
+    {
+      "query": "What if our process dies after the database commit but before notifying the broker?",
+      "target_start": 120,
+      "returned_starts": [
+        48,
+        144,
+        120,
+        276,
+        156
+      ],
+      "rank": 3,
+      "cosine_only_starts": [
+        120,
+        144,
+        36,
+        48,
+        96
+      ]
+    },
+    {
+      "query": "Why can I see proof of purchase before anything arrives in my inbox?",
+      "target_start": 132,
+      "returned_starts": [
+        120,
+        132,
+        180,
+        48,
+        144
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        120,
+        180,
+        132,
+        216,
+        192
+      ]
+    },
+    {
+      "query": "How does a subscriber recognize a duplicate notification?",
+      "target_start": 144,
+      "returned_starts": [
+        144,
+        60,
+        132,
+        216,
+        120
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        144,
+        180,
+        216,
+        132,
+        120
+      ]
+    },
+    {
+      "query": "Where can an engineer find messages that never succeeded?",
+      "target_start": 156,
+      "returned_starts": [
+        60,
+        156,
+        240,
+        144,
+        108
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        144,
+        156,
+        96,
+        240,
+        216
+      ]
+    },
+    {
+      "query": "How do we keep a shipment update from overtaking the payment event?",
+      "target_start": 168,
+      "returned_starts": [
+        0,
+        168,
+        120,
+        60,
+        36
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        168,
+        120,
+        108,
+        24,
+        144
+      ]
+    },
+    {
+      "query": "Why does my purchase only appear after refreshing my account page?",
+      "target_start": 180,
+      "returned_starts": [
+        180,
+        120,
+        48,
+        24,
+        192
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        180,
+        192,
+        60,
+        120,
+        36
+      ]
+    },
+    {
+      "query": "How do we stop showing stale product details after an edit?",
+      "target_start": 192,
+      "returned_starts": [
+        192,
+        12,
+        36,
+        156,
+        48
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        192,
+        24,
+        180,
+        48,
+        36
+      ]
+    },
+    {
+      "query": "Which fields help the database find my latest purchases efficiently?",
+      "target_start": 204,
+      "returned_starts": [
+        48,
+        204,
+        180,
+        24,
+        192
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        204,
+        48,
+        192,
+        12,
+        216
+      ]
+    },
+    {
+      "query": "How can I connect a billing log to the original web request?",
+      "target_start": 216,
+      "returned_starts": [
+        60,
+        216,
+        96,
+        48,
+        132
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        60,
+        216,
+        96,
+        12,
+        276
+      ]
+    },
+    {
+      "query": "Which latency metric captures the slowest one percent of visits?",
+      "target_start": 228,
+      "returned_starts": [
+        228,
+        264,
+        84,
+        240,
+        72
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        228,
+        84,
+        204,
+        240,
+        180
+      ]
+    },
+    {
+      "query": "What signals a backlog even if the number of pending jobs stays flat?",
+      "target_start": 240,
+      "returned_starts": [
+        84,
+        240,
+        36,
+        0,
+        72
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        240,
+        84,
+        72,
+        144,
+        96
+      ]
+    },
+    {
+      "query": "How would we estimate how many simultaneous shoppers the store can handle?",
+      "target_start": 252,
+      "returned_starts": [
+        24,
+        36,
+        264,
+        12,
+        204
+      ],
+      "rank": null,
+      "cosine_only_starts": [
+        264,
+        12,
+        252,
+        24,
+        36
+      ]
+    },
+    {
+      "query": "How do we expose a release to a small group of real customers first?",
+      "target_start": 264,
+      "returned_starts": [
+        36,
+        264,
+        204,
+        132,
+        144
+      ],
+      "rank": 2,
+      "cosine_only_starts": [
+        264,
+        36,
+        24,
+        252,
+        120
+      ]
+    },
+    {
+      "query": "How do we spot differences between what we sold and what the bank paid us?",
+      "target_start": 276,
+      "returned_starts": [
+        276,
+        0,
+        108,
+        24,
+        72
+      ],
+      "rank": 1,
+      "cosine_only_starts": [
+        276,
+        12,
+        216,
+        252,
+        48
+      ]
+    }
+  ]
+}

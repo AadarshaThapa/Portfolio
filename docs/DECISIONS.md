@@ -1,10 +1,34 @@
-# Calibration and implementation decisions
+# Implementation decisions and earlier measurements
 
-The supplied repository is a GitHub profile with a README, assets and workflow directory. The workspace was empty. This project has independent history. No upstream code, remote, personal copy, font files, or artwork were imported. The public pages were rendered in Chromium. Measurements, screenshots, and videos remain under ignored audit/. DM Sans is supplied by Fontsource through next/font/local.
+## Current homepage and navigation
 
-## Phase 0
+The hero keeps the Full Stack Engineer heading and adds one sentence about full-stack applications, backend systems and AI. The first ink drop is smaller and offset from the title. Automatic drops use lower density, especially on phones. Pointer input retains full-strength ink. The first screen links directly to projects, the résumé, GitHub and grouped skills.
 
-| Property | Estimate | Observed and used |
+The introduction names work at Procit and on LectureIQ. Its words appear as the section enters the viewport. Only LectureIQ, Dynamic forms and E-Learn Nepal appear in Selected Work. The shorter desktop stage leaves less scrolling before the employment history. Short screens, phones and reduced motion use a stacked list. Projects retains all six case studies and the Creations gallery.
+
+The measurements below use Chromium with motion enabled, after fonts load. The first job is measured from the top of the document to the first employment row. The Experience link also opens the full work history directly.
+
+| Viewport and build | Project section height | First job position |
+| --- | ---: | ---: |
+| 1366 × 768, previous release | 13.25 screens | 18.43 screens |
+| 1366 × 768, revised export | 3.25 screens | 6.86 screens |
+| 390 × 844, revised export | 1.95 screens | 4.99 screens |
+
+Both menus have six direct links in the same order. About links to Journey. About and Experience link to Education & Credentials at `/certifications`. Projects links to `#creations` and the old `/creations` page remains available. Research connects the Kathmandu University study to applied work on LectureIQ and E-Learn Nepal. Blog retains `/blogs`. Contact still opens a local email draft.
+
+## LectureIQ evidence
+
+[The project record](../src/content/case-studies.ts) supplies the cover, summary and team source. [The case study details](../src/content/lectureiq.ts) link Aadarsha’s contributions to individual commits and describe indexing, retrieval and playback.
+
+The [30-second silent recording and two screenshots](../public/lectureiq/) show the unmodified [portal at commit d255af3](https://github.com/Deepak878/LectureIQ/tree/d255af31ef312518563d3cd8cb6feb7db98453de) with local sample slides, a synthetic transcript and a saved `/search` response from the evaluation. The recording demonstrates navigation and playback. It cannot establish search latency.
+
+The [retrieval check](../benchmarks/lectureiq/README.md) compares the web app’s reranking with vector search alone. The expected passage appeared in the first three results for 20 of 24 questions with reranking and 24 of 24 with vector search alone. These figures apply to one synthetic lecture. For the question shown in the demo, reranking moved the expected passage from first to second place.
+
+## Original reference measurements
+
+The original design study started from a public GitHub profile. This portfolio has independent history. The reference was measured in Chromium, and the original captures remain in the ignored `audit/` folder. The following table documents the earlier design. Its spacing, scroll distances and ink coverage predate the current homepage.
+
+| Property | Estimate | Original observation |
 | --- | --- | --- |
 | Gutter | 4vw | 20px minimum, 4vw, 56px cap at 1920 |
 | Header | 40px top | 18–40px at 3vw. Mark 18–22px. Desktop gap 44px, smaller desktop 32px |
@@ -20,7 +44,7 @@ The supplied repository is a GitHub profile with a README, assets and workflow d
 | Footer | repeated mark | 24px mark, 11px contact labels, 15px details, 12px lower links |
 | Initial effect | small disturbance | Ink covers a substantial central area, especially on phone. Paper is the initial theme |
 
-The brief wins on privacy, disabled motion, data safety, original content and the dedicated projects filter. This site has no consent banner, tracking, external chatbot or form backend. Empty profile links are omitted. The mobile home reference has filters, deliberately kept on the projects index here. Sticky CSS positioning with ScrollTrigger progress uses native scrolling. No separate smooth-scroll engine is required.
+The reference included filters on the mobile homepage. This portfolio keeps filters on the Projects page, uses native scrolling and supports reduced motion. Search and contact drafts stay in the browser.
 
 ## Content from the two CVs
 
@@ -28,17 +52,17 @@ The newer CV supplies contact details, education and employment dates, the Resea
 
 Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged.
 
-The default catalog has six case studies. Four describe projects, one covers the work at Procit B.V. and one covers the usability research at Kathmandu University. The illustrations are original interpretations. The portrait remains a placeholder. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The three articles and the first-person narrative are drafts to review before publication. The separate demo catalog retains the sample viewer with multiple pages.
+The default catalog has six case studies. Four describe projects, one covers work at Procit B.V. and one covers usability research at Kathmandu University. About uses the supplied illustrated portrait. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The separate demo catalog retains the sample viewer with multiple pages.
 
-## Full-stack applications
-
-The published heading stays on Full Stack Engineer. The first screen links directly to projects, the résumé, GitHub and grouped technical skills so readers can skip the pinned showcase. The ink and spark effects stay on the drawing surfaces. Links and buttons use the native pointer. LectureIQ leads the showcase and project index, followed by Dynamic forms and E-Learn Nepal. It replaces Image study and links to the team’s public source. Its illustrations use a sample transcript.
+## Skills and résumé
 
 The technology list comes from Aadarsha's update. Ansible and SQL are separate entries. The homepage features a shorter selection, and the local search opens the matching category on About. Project and job descriptions only attribute tools supported by the supplied work history. Academic records use CGPA.
 
 The [LaTeX source](../resume/Aadarsha-Thapa-CV.tex) places each rule below a complete heading with explicit vertical space on both sides. The one-page US Letter PDF uses clickable LinkedIn and GitHub labels so the portfolio address and email fit on the same line and remain readable in print.
 
-## Motion and layout calibration
+## Earlier motion and layout calibration
+
+These observations describe the original six-project homepage. The current introduction scrolls with the page. Desktop scroll travel now includes an initial 15% of a screen height plus 70% for each featured project. Use the earlier scroll positions below only to interpret archived captures.
 
 | Area | Observation and implementation |
 | --- | --- |
@@ -51,7 +75,7 @@ The [LaTeX source](../resume/Aadarsha-Thapa-CV.tex) places each rule below a com
 | Lower sections | The skills strip measured about 39 CSS px/s with WebGL disabled. Each track uses its measured width to maintain that speed. On wide screens the portrait caps at 440 px and the about and experience content spans at most 1320 px. The featured title caps at 92 px. |
 | Credentials | At 1348 px the heading starts at y231.25, the filters at y526.97 and the first preview at y665.97. The heading size is 86.272 px and the card title is 20 px at weight 500. The two academic categories require fewer filter rows on mobile. A single preview omits paging controls. |
 
-## Verification and limits
+## Earlier verification and limits
 
 The local captures use the same Chromium dimensions as the public comparison. Round zero holds the reference. The first three rounds focus on the individual homepage phases. Round four includes the full demo flow. Round five starts the CV comparisons. Later captures check corrections to the ink, typography, motion, viewer and wide layout. See the ignored `audit/round-N/report.md` files, the viewport WebM files and `audit/timings.md` for the raw comparisons and pre-correction motion measurements.
 
@@ -73,7 +97,7 @@ All three H1 and intro boxes matched the reference to the recorded precision. Th
 
 After recalibration the first and third selectors landed at 4015 and 7759 px in the desktop check. The skills band moved at 38.6 px/s over a 1.5 s sample with WebGL disabled. The mobile panel and link durations matched their samples. The letter roll matched both duration and stagger. The intro showed 1, 6, 12, 18 and 24 fully opaque words out of 25 at the five scroll samples. The last sample was 1 px short of the end and the final word had reached .986 opacity.
 
-### Test and Lighthouse results
+### Earlier test and Lighthouse results
 
 The full-stack update passed ESLint, Next type generation, TypeScript, seven content tests, the production build and twenty Chromium tests. Checks include the homepage links at seven widths, group search, the shared location, education, reading the page before hydration and increased contrast. Local captures at 390, 1348 and 1920 px also checked the skills link and résumé download.
 

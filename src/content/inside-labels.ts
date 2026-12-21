@@ -29,20 +29,29 @@ export const headings = {
   },
   creations: {
     label: "Creations",
-    title: "Small experiments",
-    summary: "Short studies of individual interactions, materials and tools.",
+    title: demoMode ? "Small experiments" : "Project illustrations",
+    summary: demoMode
+      ? "Short studies of individual interactions, materials and tools."
+      : "Each illustration highlights one interaction or visual idea from a case study.",
   },
   certifications: {
-    label: "Certifications",
-    title: demoMode ? "Credentials" : "Academic",
-    secondLine: demoMode ? "&" : "",
-    muted: demoMode ? "awards." : "credentials.",
+    label: "Education & Credentials",
+    title: demoMode ? "Credentials &" : "Degrees &",
+    muted: demoMode ? "awards." : "coursework.",
     summary: !demoMode
-      ? "My degrees in computer science and computer engineering. Each preview summarizes the program, university, date and CGPA."
+      ? "My graduate coursework at Wright State University builds on my computer engineering degree from Kathmandu University."
       : "A collection of certificates and awards, grouped by subject. Filter the list or select a preview to read the full document.",
   },
+  research: {
+    label: "Research",
+    title: "Questions",
+    muted: "& methods.",
+    summary: demoMode
+      ? "A sample question about reading and comparing charts."
+      : "I’m interested in how people interpret and verify the information a system returns. My work brings together human-computer interaction (HCI), data visualization and machine learning for information retrieval.",
+  },
   blogs: {
-    label: "Blogs",
+    label: "Blog",
     title: "Engineering",
     muted: "notes.",
     summary:
@@ -67,7 +76,6 @@ export const inside = {
   returning: "Returning home",
   stay: "Stay on this page",
   about: "About me",
-  fullStory: "Full story",
   story: "Read the story",
   projectCount: "Projects",
   articleCount: "Articles",

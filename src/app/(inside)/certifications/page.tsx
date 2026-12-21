@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/meta";
 const heading = headings.certifications;
 export const metadata = pageMeta(heading.label, "/certifications", heading.summary);
 
-export default function CertificationsPage() {
+export default function EducationAndCredentialsPage() {
   return (
     <Page
       variant="credentials"

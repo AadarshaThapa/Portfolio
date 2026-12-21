@@ -413,7 +413,7 @@ html:has(.credential-dialog[open]) {
   padding-block: 40px;
 }
 .history article > div + div,
-.inside-chapters section > div {
+.inside-chapters section > div:last-child {
   grid-column: 2 / -1;
 }
 .history article > div + div {
@@ -521,6 +521,27 @@ html:has(.credential-dialog[open]) {
 .inside-chapters p + p {
   margin-top: 1.4em;
 }
+.research-topics {
+  padding-bottom: 0;
+}
+.research-topics section + section {
+  border-top: var(--rule);
+  padding-top: 48px;
+}
+.research-topics h2 {
+  margin-block: 8px;
+}
+.research-topics h3 {
+  margin-bottom: 20px;
+  font-size: clamp(23px, 2.15vw, 34px);
+  line-height: 1.23;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.research-topics .action {
+  margin-top: 20px;
+  min-height: 36px;
+}
 .inside-facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
@@ -599,12 +620,23 @@ html:has(.credential-dialog[open]) {
   color: var(--muted);
   margin-top: 14px;
 }
+.project-index .inside-aside .action {
+  margin-top: 16px;
+}
+.project-creations {
+  padding-top: var(--section-gap);
+}
+.project-creations > p {
+  margin-block: 12px 32px;
+  font-size: clamp(17px, 1.5vw, 20px);
+  line-height: 1.5;
+}
 .creation-list {
   display: grid;
   grid-template-columns: var(--columns);
   gap: 48px 24px;
 }
-.creation-list h2 {
+.creation-list :is(h2, h3) {
   font-size: 20px;
   font-weight: 500;
   margin-block: 20px 6px;
@@ -958,7 +990,7 @@ html:not([data-motion="off"]) :is(.credential-grid, .project-list, .credential-v
     gap: 24px;
   }
   .history article > div + div,
-  .inside-chapters section > div {
+  .inside-chapters section > div:last-child {
     grid-column: auto;
   }
   .history article > div + div {

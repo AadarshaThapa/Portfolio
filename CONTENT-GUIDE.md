@@ -8,7 +8,7 @@ The profile combines the two supplied CVs. The more recent version supplies the 
 
 1. Check `firstName`, `lastName` and `roles`. A single pair of lines such as `["Full Stack", "Engineer"]` keeps the headline steady. If you add more pairs, the first still supplies the accessible heading. The `position` line highlights core technologies and links to the full skills list. Projects, résumé and GitHub shortcuts appear when their data is present.
 2. Set `currentLocation` at the top of the file. It feeds the biography, homepage, contact page, footer, search and site description. Edit the values on the right of each `demoMode ? example.field : value` expression. The final value is the one shown on the CV site. Keep optional fields empty when they do not apply. Update the PDF separately when changing your location or coursework.
-3. Review the drafted `pitch`, two `bio` paragraphs and optional `journey` chapters. The pitch works best at roughly 25–45 words. Use `**double asterisks**` around a short phrase for emphasis in paragraphs and project summaries. Keep the pitch plain.
+3. Use `statement` for one sentence beneath the hero title. Follow it with a short `pitch` naming concrete work. These two fields use plain text. Review the two `bio` paragraphs and optional `journey` chapters. Use `**double asterisks**` for emphasis in biography paragraphs and project summaries.
 4. The Pages build supplies `https://aadarshathapa.github.io` as `NEXT_PUBLIC_SITE_URL`. Override that environment variable for a different host. Check canonical URLs, the sitemap, the résumé link and social cards when changing the origin.
 
 ## Content map
@@ -17,24 +17,33 @@ All paths in this table are relative to [src/content](src/content). Add personal
 
 | Area | File | Fields and behavior |
 | --- | --- | --- |
-| Wordmark, hero, introduction | [profile.ts](src/content/profile.ts) | `firstName`, `lastName`, `roles`, `position`, `company`, `location`, `pitch`. The full name comes from the two name fields. |
-| Home biography, /about, /journey | [profile.ts](src/content/profile.ts) | `portrait`, `bio`, `journey`. Each chapter has a unique `title` and a `body`. Separate paragraphs within a body with `\n\n`. |
+| Wordmark, hero, introduction | [profile.ts](src/content/profile.ts) | `firstName`, `lastName`, `roles`, `statement`, `position`, `company`, `location`, `pitch`. The full name comes from the two name fields. |
+| Home biography, /about, /journey | [profile.ts](src/content/profile.ts) | `portrait`, `bio`, `journey`. About links to Journey when chapters exist. Each chapter has a unique `title` and a `body`. Separate paragraphs with `\n\n`. |
 | Footer, contact and social links | [profile.ts](src/content/profile.ts) | `email`, `socials`, `location`, `resume`, optional `credit`. Use `{ label, href }` for a link. Use labels such as `LinkedIn` and `GitHub`. An empty array hides social actions. |
-| Header, full menu and Showcase | [navigation.ts](src/content/navigation.ts) | Edit the `navigation` and `showcase` arrays. Keep the empty Showcase destination for the submenu. Preserve the other route paths when changing labels. |
+| Desktop and mobile menus | [navigation.ts](src/content/navigation.ts) | One `navigation` array supplies six direct links in order. About, Experience, Projects, Research, Blog and Contact share the same destinations on both layouts. Blog uses `/blogs`. `currentSection` associates secondary pages with their parent links. |
 | Home headings, controls, search and interaction hints | [labels.ts](src/content/labels.ts) | Edit `words` and `hints`. The Paper and Champagne hints are separate. `words.description` is the default metadata description. |
 | Internal headings, 404, filters and viewer | [inside-labels.ts](src/content/inside-labels.ts) | Edit `headings` and `inside`. `muted` is the secondary phrase in a heading. |
 | Contact form and privacy | [inside-labels.ts](src/content/inside-labels.ts) | `inquiry` controls the form fields, project types, subject and feedback. `privacy` contains the policy paragraphs. Review them if hosting, tracking, mail or storage changes. |
-| Selected Work, /projects and case studies | [projects.ts](src/content/projects.ts) | Edit `caseStudies` in [case-studies.ts](src/content/case-studies.ts). `projects.ts` holds the type and demo records. `slug` supplies the permanent URL. Numeric `featuredOrder` controls the home, index and next-project order. Omit it for an index-only item. Those items follow the featured work in file order. `categories` supplies filters. |
+| Selected Work, /projects and case studies | [case-studies.ts](src/content/case-studies.ts) | Give the three homepage picks `featuredOrder` values 1, 2 and 3. Omit this field on the other projects. All six remain on Projects, with featured work first and the rest in file order. `slug` supplies the permanent URL and `categories` supplies filters. [projects.ts](src/content/projects.ts) holds the type, sorting and demo records. |
+| Research, /research | [research.ts](src/content/research.ts) | Link each question to a case study by `slug`. Set the context, area, question and paragraphs in `body`. Only topics linked to visible projects appear. Keep study methods and project descriptions distinct from measured findings. |
 | Skills, search and /about | [skills.ts](src/content/skills.ts) | Add a group with a unique `id`, a `title` and a list of `items` in `published`. Search links to `/about#skills-<id>`. Choose a shorter list for the homepage marquee in `featured` using the same spellings. Only list a tool under an employer or project when you used it there. |
 | Experience and studies | [experience.ts](src/content/experience.ts), [education.ts](src/content/education.ts) | Add to `history` or `studies`. A blank start date with a known end month is supported for education. Set a stable `id`, `role` or program, `organization`, `start`, optional `end`, `highlights`, `tools` and optional `href`. Omit `end` for an ongoing role. |
-| /creations | [creations.ts](src/content/creations.ts) | Add `id`, `title`, `date`, `description`, `cover`, `tools` and optional `href` to `studies`. |
-| /certifications | [certifications.ts](src/content/certifications.ts) | The two education summaries use data from education.ts and graphics in public/art/graduate.svg and undergrad.svg. Update their lettering when changing a degree. Add independent credentials to `published` and update the page heading as appropriate. The first image in `previews` is the grid thumbnail. Extra images appear in the same viewer. An empty list hides the viewer action. `document` and `verify` are optional. |
+| Creations, /projects#creations | [creations.ts](src/content/creations.ts) | Add `id`, `title`, `date`, `description`, `cover`, `tools` and optional `href` to `studies`. The original `/creations` route uses the same gallery. |
+| Education & Credentials, /certifications | [certifications.ts](src/content/certifications.ts) | About and Experience link to this page. Degree summaries use `education.ts` and the graphics `public/art/graduate.svg` and `public/art/undergrad.svg`. Update their lettering when changing a degree. Add independent credentials to `published`. The first image in `previews` is the thumbnail. Extra images appear in the viewer. An empty list hides the viewer action. `document` and `verify` are optional. |
 | Latest writing, /blogs and individual posts | [posts/](src/content/posts) | Use one local `.mdx` file per post. Omit `demo: true` for CV mode. The filename without its extension is the URL slug. Dates determine order. The homepage uses the three most recent posts. |
 | Dates and durations | [dates.ts](src/content/dates.ts) | Use ISO dates like `2025-07-23`. Durations include the start and end calendar months. Dates display in UTC. |
 
 Keep IDs and slugs unique. Prefer lowercase letters, digits and hyphens for slugs. Changing a slug breaks existing bookmarks. Reuse the exact spelling of a category or tag to group related entries. Counts, selectors, dates and durations come from the records.
 
 The orb uses [a local search index](src/lib/search.ts) assembled from page names, visible content, article tags and project tools. Check the results after renaming routes or categories. [Structured data](src/components/Schema.tsx) requires a configured site URL and demo mode off.
+
+## LectureIQ
+
+Edit the `lectureiq` record in [case-studies.ts](src/content/case-studies.ts) for the summary, role, artwork, stack and source link. [lectureiq.ts](src/content/lectureiq.ts) holds the contribution commits, architecture, evaluation notes, media paths, alt text and timed demo transcript. Keep the project slug consistent across both files.
+
+The [silent 30-second demo](public/lectureiq/demo.mp4), [search screenshot](public/lectureiq/search.png) and [playback screenshot](public/lectureiq/playback.png) were captured from the unmodified [LectureIQ portal](https://github.com/Deepak878/LectureIQ/tree/d255af31ef312518563d3cd8cb6feb7db98453de). They use local sample slides, a synthetic transcript and a saved `/search` response from the evaluation. When replacing media, check the captions, timestamps and selected result against the recording.
+
+Follow the [retrieval check](benchmarks/lectureiq/README.md) to repeat the comparison. The [case study component](src/components/inside/LectureIQ.tsx) reads both score rows from [results.json](benchmarks/lectureiq/results.json) at build time. The test covers retrieval from one synthetic lecture. It does not measure transcription accuracy or generated answers.
 
 ## Images and files
 
@@ -44,7 +53,7 @@ Copy images into `public/art/`. Write paths from the public root, so `public/art
 | --- | --- | --- |
 | Portrait | 895 × 1120 | The homepage and About page share `public/art/dp.webp`. Use a 4∶5 image and update `portrait.src` and `portrait.alt` in the profile. |
 | Default link preview | 1200 × 630 | `src/app/social.png/route.tsx` pairs `src/app/social.png/portrait.svg` with the name and first role from the profile. Preview it at [`/social.png`](http://127.0.0.1:3000/social.png). The browser tab uses `src/app/icon.svg` separately. |
-| LectureIQ | 1900 × 1000 | The cover and sample transcript are `cv-lecture.svg` and `cv-lecture-detail.svg`. The optional `socialImage` field selects `lectureiq-share.png` for sharing sites that require a raster preview. |
+| LectureIQ artwork | 1900 × 1000 | The cover and illustrated example are `cv-lecture.svg` and `cv-lecture-detail.svg`. The optional `socialImage` field selects `lectureiq-share.png` for sharing sites that require a raster preview. Keep the portal captures in `public/lectureiq/`. |
 | Project covers, gallery, creations and posts | 1900 × 1000 | Keep the subject within the central 1600 × 1000 for 16∶10 previews. Project and post covers also serve as social previews. |
 | Credential pages | 1600 × 1000 | Supply a sharp image for zoom. Use the full document in the viewer. Redact private details before saving the file. |
 | Résumé and credential documents | PDF | Edit [the LaTeX source](resume/Aadarsha-Thapa-CV.tex). Run `npm run resume:build` to refresh the public download and a separate copy in `output/pdf/`. Change `profile.resume` if you change the path. |
@@ -61,7 +70,6 @@ These examples describe a fictional study. Replace the text, links and files bef
 {
   slug: "walking-map",
   title: "Walking Map",
-  featuredOrder: 7,
   categories: ["Web", "Maps"],
   role: "Design",
   status: "Concept",

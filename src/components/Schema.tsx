@@ -1,6 +1,6 @@
 import { demoMode, profile } from "@/content/profile";
 import { words } from "@/content/labels";
-import { navigation, showcase } from "@/content/navigation";
+import { navigation } from "@/content/navigation";
 import { base, pageUrl } from "@/lib/meta";
 import type { Post } from "@/lib/posts";
 import type { Project } from "@/content/projects";
@@ -28,7 +28,7 @@ export function Schema({ post, project }: { post?: Post; project?: Project }) {
   } else {
     const group = post ? "/blogs" : "/projects";
     const path = group + "/" + item.slug;
-    const section = [...navigation, ...showcase].find((n) => n.href === group);
+    const section = navigation.find((n) => n.href === group);
     graph.push({
       "@type": "BreadcrumbList",
       itemListElement: [

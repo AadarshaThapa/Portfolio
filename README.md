@@ -2,7 +2,7 @@
 
 [Live portfolio](https://aadarshathapa.github.io/) · [LectureIQ case study](https://aadarshathapa.github.io/projects/lectureiq/) · [Résumé](https://aadarshathapa.github.io/Aadarsha-Thapa-CV.pdf)
 
-A portfolio for software engineering, data visualization and usability research. It uses the Next.js App Router, React, strict TypeScript, Tailwind, DM Sans through next/font, local MDX and original WebGL2 shaders. The app has no analytics, account system, external search API or delivery backend.
+A full-stack software engineering portfolio covering backend systems, applied AI and usability research. It uses the Next.js App Router, React, strict TypeScript, Tailwind, DM Sans through next/font, local MDX and original WebGL2 shaders. The app has no analytics, account system, external search API or delivery backend.
 
 Start with [profile.ts](src/content/profile.ts), then follow the [content guide](CONTENT-GUIDE.md). The CV portfolio is the default. Set `demoMode` to true for a separate example catalog.
 
@@ -47,15 +47,25 @@ The browser tests reuse a server on port 3000 or start a development server. Run
 - Browser tests cover keyboard use, desktop and mobile navigation, the project stage, content routes, filters, the viewer, the résumé, MDX, draft validation, themes, reduced motion and a WebGL-disabled browser.
 - The width checks cover 360, 390, 768, 1024, 1348, 1440 and 1920 CSS pixels. Mobile emulation uses a touch-enabled 390 × 844 context at device scale 2.
 
-## How the interaction works
+## Homepage and navigation
+
+The hero pairs the role with a short professional statement and links to projects, the résumé, GitHub and skills. A brief introduction leads into three featured projects, then skills, About, Experience and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has all six case studies, category filters and the Creations gallery.
+
+Desktop and mobile menus link directly to About, Experience, Projects, [Research](https://aadarshathapa.github.io/research/), Blog and Contact. About links to Journey. Both About and Experience link to Education & Credentials. Existing addresses for `/blogs`, `/journey`, `/certifications` and `/creations` still work.
 
 The initial document has usable text and links. A short head script reads local theme and motion preferences before paint. On a first visit, Paper is selected and the operating system controls reduced motion. The menu and search use modal dialogs. The orb matches terms against a local index of page titles, summaries, technology names and tags.
 
-The home page uses native scroll, CSS sticky positioning and GSAP ScrollTrigger. Disabling motion replaces the desktop stage with the same stacked list used on phones. WebGL loads after paint and renders on the GSAP ticker. Canvas visibility gates the renderer. Context loss, blocked WebGL and reduced motion leave the text and the underlying project images available. No Lenis instance or second rendering clock is needed.
+The homepage uses native scrolling, CSS sticky positioning and GSAP ScrollTrigger. Short or narrow screens and reduced motion use a stacked project list. WebGL loads after paint and renders on the GSAP ticker. Automatic ink drops are translucent, with a smaller opening splash on phones. Pointer input keeps its full strength. Text and project images remain available when WebGL is blocked.
+
+## LectureIQ
+
+Edit the project summary and artwork in [case-studies.ts](src/content/case-studies.ts). [lectureiq.ts](src/content/lectureiq.ts) contains the contribution links, architecture, demo transcript, screenshot descriptions and evaluation notes.
+
+The [30-second silent demo and two screenshots](public/lectureiq/) show the unmodified [LectureIQ portal](https://github.com/Deepak878/LectureIQ/tree/d255af31ef312518563d3cd8cb6feb7db98453de) with local sample slides, a synthetic transcript and a saved `/search` response from the evaluation. The [retrieval check](benchmarks/lectureiq/README.md) explains how to reproduce the ranking comparison and what the results cover.
 
 ## Visual comparison
 
-The [decision log](docs/DECISIONS.md) records the measured layout, intentional differences and limits. Captures are local, ignored by Git, Vercel and Docker. Pass the public comparison origin at runtime. Keep its screenshots and metrics outside the deployed app.
+The [decision log](docs/DECISIONS.md) separates the current design from the original reference measurements. Old captures predate the shorter homepage and direct navigation. Captures are local, ignored by Git, Vercel and Docker. Pass the public comparison origin at runtime. Keep its screenshots and metrics outside the deployed app.
 
 ```sh
 npm run audit:visual -- "https://YOUR-REFERENCE-ORIGIN" 0 1234

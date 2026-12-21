@@ -61,10 +61,11 @@ export const words = {
   },
   demo: "Portfolio preview",
   role: "Portfolio",
+  pageTitle: demoMode ? profile.name : `${profile.name} | Full-Stack Software Engineer`,
   projectNav: "Choose a project",
   description: demoMode
     ? profile.pitch
-    : `${profile.name} is a full-stack engineer${profile.location ? " based in " + profile.location : ""}. Explore web applications, REST APIs and live dashboards, plus skills in Java, Spring Boot, React and AWS.`,
+    : `${profile.name} is a full-stack software engineer${profile.location ? " in " + profile.location : ""} with interests in AI and distributed systems. Explore LectureIQ and other projects.`,
 };
 export const hints = {
   paper: {

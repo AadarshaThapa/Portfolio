@@ -16,6 +16,7 @@ export interface Profile {
   position: string;
   company: string;
   location: string;
+  statement: string;
   pitch: string;
   bio: string[];
   journey: Chapter[];
@@ -77,14 +78,17 @@ export const profile: Profile = {
   position: demoMode ? example.position : "Java · Spring Boot · React · AWS",
   company: "", // Neither CV lists a current employer.
   location: demoMode ? example.location : currentLocation,
+  statement: demoMode
+    ? ""
+    : "I build full-stack applications, design backend systems, and explore how artificial intelligence can improve the way people interact with information.",
   pitch: demoMode
     ? example.pitch
-    : "I build web applications from the database to the browser. At Procit, I developed REST APIs and dashboards that turned form responses into live reports.",
+    : "I built REST APIs for live dashboards at Procit and worked on transcription and semantic search for LectureIQ.",
   bio: demoMode
     ? example.bio
     : [
-        `I’m a **full-stack engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built a progressive web app for dynamic forms. I developed the APIs that connected it to the database and the D3.js dashboards that showed incoming responses.`,
-        "I work with **Java, Spring Boot, React and AWS**. My primary research interests lie at the intersection of human-computer interaction and data visualization.",
+        `I’m a **full-stack software engineer**${currentLocation ? " based in " + currentLocation : ""}. I work with **Java, Spring Boot, React and AWS**. At Procit B.V., I built a progressive web app that collected form responses and displayed them on live D3.js dashboards.`,
+        "I’m interested in **AI and distributed systems**. My data science coursework at Wright State University and research in human-computer interaction (HCI) at Kathmandu University shape how I design search and visualization tools.",
       ],
   journey: demoMode
     ? example.journey

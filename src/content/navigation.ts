@@ -1,14 +1,17 @@
-import { certifications } from "./certifications";
 // Edit navigation in one place for both header layouts and portfolio search.
-export const showcase = [
-  { href: "/projects", label: "Projects", detail: "Selected builds and case studies" },
-  { href: "/creations", label: "Creations", detail: "Small ideas in motion" },
-  { href: "/certifications", label: "Certifications", detail: "Academic credentials" },
-].filter((section) => section.href !== "/certifications" || certifications.length > 0);
 export const navigation = [
   { href: "/about", label: "About" },
   { href: "/experience", label: "Experience" },
-  { href: "", label: "Showcase" },
-  { href: "/blogs", label: "Blogs" },
+  { href: "/projects", label: "Projects" },
+  { href: "/research", label: "Research" },
+  { href: "/blogs", label: "Blog" },
   { href: "/contact", label: "Contact" },
 ];
+
+export function currentSection(pathname: string) {
+  const section = pathname.split("/")[1];
+  if (section === "journey") return "/about";
+  if (section === "certifications") return "/experience";
+  if (section === "creations") return "/projects";
+  return "/" + section;
+}

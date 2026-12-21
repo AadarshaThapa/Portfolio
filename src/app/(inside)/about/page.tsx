@@ -1,6 +1,7 @@
 import { History } from "@/components/inside/History";
 import { Action, Page, Picture } from "@/components/inside/Page";
 import { Emphasis } from "@/components/Type";
+import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { headings, inside } from "@/content/inside-labels";
 import { profile } from "@/content/profile";
@@ -28,7 +29,10 @@ export default function AboutPage() {
           ))}
           <div className="inside-links">
             {profile.email && <Action href={`mailto:${profile.email}`} text={inside.email} />}
-            {profile.journey.length > 0 && <Action href="/journey" text={inside.fullStory} />}
+            {profile.journey.length > 0 && <Action href="/journey" text={headings.journey.label} />}
+            {certifications.length > 0 && (
+              <Action href="/certifications" text={headings.certifications.label} />
+            )}
             {profile.socials.map(({ href, label }) => (
               <Action key={label} href={href} text={label} />
             ))}

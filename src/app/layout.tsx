@@ -4,7 +4,6 @@ import Footer from "@/components/Footer";
 import localFont from "next/font/local";
 import { Preferences } from "@/components/Preferences";
 import Header from "@/components/Header";
-import { profile } from "@/content/profile";
 import { words } from "@/content/labels";
 import { pageMeta } from "@/lib/meta";
 import "./globals.css";
@@ -14,7 +13,7 @@ const dm = localFont({
   weight: "100 1000",
   display: "swap",
 });
-export const metadata = pageMeta(profile.name, "/");
+export const metadata = pageMeta(words.pageTitle, "/");
 const firstPaint = `(()=>{const d=document.documentElement.dataset;d.motion=matchMedia('(prefers-reduced-motion:reduce)').matches?'off':'on';try{if(localStorage.getItem('theme')==='champagne')d.theme='champagne';const m=localStorage.getItem('motion');if(m==='on'||m==='off')d.motion=m}catch{}})()`;
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

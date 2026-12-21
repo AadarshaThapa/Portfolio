@@ -1,12 +1,19 @@
-# Aadarsha Thapa
+# Aadarsha Thapa’s portfolio
 
-[Live portfolio](https://aadarshathapa.github.io/) · [LectureIQ case study](https://aadarshathapa.github.io/projects/lectureiq/) · [Résumé](https://aadarshathapa.github.io/Aadarsha-Thapa-CV.pdf)
+[Live site](https://aadarshathapa.github.io/) · [LectureIQ](https://aadarshathapa.github.io/projects/lectureiq/) · [GRN Visualizer](https://aadarshathapa.github.io/projects/gene-networks/) · [Résumé (PDF)](https://aadarshathapa.github.io/Aadarsha-Thapa-CV.pdf)
 
-A full-stack software engineering portfolio covering backend systems, applied AI and usability research. It uses the Next.js App Router, React, strict TypeScript, Tailwind, DM Sans through next/font, local MDX and original WebGL2 shaders. The app has no analytics, account system, external search API or delivery backend.
+I built this site with Next.js, React and strict TypeScript. It publishes to GitHub Pages as static HTML, with local MDX articles, interactive WebGL2 effects and client-side search.
 
-Start with [profile.ts](src/content/profile.ts), then follow the [content guide](CONTENT-GUIDE.md). The CV portfolio is the default. Set `demoMode` to true for a separate example catalog.
+## Explore the code
+
+- **Search.** The [index builder](src/lib/search.ts) collects public pages, projects and articles at build time. The [search dialog](src/components/Search.tsx) matches queries locally, so search works without a backend.
+- **Project navigation.** The [Selected Work component](src/components/Work.tsx) supports keyboard navigation and a stacked layout for small screens and reduced motion. [Playwright tests](tests/grn.spec.ts) follow a project from the homepage, search and a retired URL to the same case study.
+- **Rendering.** The [ink effect](src/effects/ink.ts) runs in WebGL2. [Fallback tests](tests/fallback.spec.ts) check that the introduction and project links work with JavaScript disabled.
+- **LectureIQ evaluation.** The [retrieval check](benchmarks/lectureiq/) includes a synthetic lecture, 24 labeled questions and a Python script for comparing vector search with cross-encoder reranking.
 
 ## Run locally
+
+To edit the content, start with [profile.ts](src/content/profile.ts) and the [content guide](CONTENT-GUIDE.md). Set `demoMode` to true to load a separate example catalog.
 
 Use Node 24 LTS or a compatible newer Node version and npm. On Windows, use `npm.cmd` and `npx.cmd` if PowerShell blocks the .ps1 wrappers.
 

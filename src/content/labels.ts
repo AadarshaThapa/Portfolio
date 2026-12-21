@@ -53,6 +53,12 @@ export const words = {
   form: "Form",
   openLink: "Open",
   privacy: "Privacy",
+  footerCredit: {
+    start: "Built with",
+    heart: "love",
+    middle: "and 50",
+    coffee: "cups of coffee",
+  },
   demo: "Portfolio preview",
   role: "Portfolio",
   projectNav: "Choose a project",

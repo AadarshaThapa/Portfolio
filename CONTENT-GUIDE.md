@@ -9,7 +9,7 @@ The profile combines the two supplied CVs. The more recent version supplies the 
 1. Check `firstName`, `lastName` and `roles`. A single pair of lines such as `["Full Stack", "Engineer"]` keeps the headline steady. If you add more pairs, the first still supplies the accessible heading. The `position` line highlights core technologies and links to the full skills list. Projects, résumé and GitHub shortcuts appear when their data is present.
 2. Set `currentLocation` at the top of the file. It feeds the biography, homepage, contact page, footer, search and site description. Edit the values on the right of each `demoMode ? example.field : value` expression. The final value is the one shown on the CV site. Keep optional fields empty when they do not apply. Update the PDF separately when changing your location or coursework.
 3. Review the drafted `pitch`, two `bio` paragraphs and optional `journey` chapters. The pitch works best at roughly 25–45 words. Use `**double asterisks**` around a short phrase for emphasis in paragraphs and project summaries. Keep the pitch plain.
-4. Set `siteUrl` to your complete HTTPS origin before publishing. Check canonical URLs, the sitemap and social cards against this origin. The preview uses a local address when this field is blank.
+4. The Pages build supplies `https://aadarshathapa.github.io` as `NEXT_PUBLIC_SITE_URL`. Override that environment variable for a different host. Check canonical URLs, the sitemap, the résumé link and social cards when changing the origin.
 
 ## Content map
 
@@ -43,7 +43,8 @@ Copy images into `public/art/`. Write paths from the public root, so `public/art
 | Use | Supplied dimensions | Editing advice |
 | --- | --- | --- |
 | Portrait | 895 × 1120 | The homepage and About page share `public/art/dp.webp`. Use a 4∶5 image and update `portrait.src` and `portrait.alt` in the profile. |
-| Default link preview | 1200 × 630 | `src/app/social/route.tsx` pairs the 4∶5 illustration in `src/app/social/portrait.svg` with the name and first role from the profile. Preview it at [`/social`](http://127.0.0.1:3000/social). The browser tab uses `src/app/icon.svg` separately. |
+| Default link preview | 1200 × 630 | `src/app/social.png/route.tsx` pairs `src/app/social.png/portrait.svg` with the name and first role from the profile. Preview it at [`/social.png`](http://127.0.0.1:3000/social.png). The browser tab uses `src/app/icon.svg` separately. |
+| LectureIQ | 1900 × 1000 | The cover and sample transcript are `cv-lecture.svg` and `cv-lecture-detail.svg`. The optional `socialImage` field selects `lectureiq-share.png` for sharing sites that require a raster preview. |
 | Project covers, gallery, creations and posts | 1900 × 1000 | Keep the subject within the central 1600 × 1000 for 16∶10 previews. Project and post covers also serve as social previews. |
 | Credential pages | 1600 × 1000 | Supply a sharp image for zoom. Use the full document in the viewer. Redact private details before saving the file. |
 | Résumé and credential documents | PDF | Edit [the LaTeX source](resume/Aadarsha-Thapa-CV.tex). Run `npm run resume:build` to refresh the public download and a separate copy in `output/pdf/`. Change `profile.resume` if you change the path. |

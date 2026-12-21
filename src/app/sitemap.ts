@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { demoMode, profile } from "@/content/profile";
-import { base } from "@/lib/meta";
+import { pageUrl } from "@/lib/meta";
 import { projects } from "@/content/projects";
 import { getPosts } from "@/lib/posts";
 import { navigation, showcase } from "@/content/navigation";
+
+export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   if (demoMode || !profile.siteUrl) return [];
@@ -17,5 +19,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       .filter((p) => !p.demo)
       .map((p) => "/blogs/" + p.slug),
   ];
-  return [...new Set(paths)].map((path) => ({ url: new URL(path, base).href }));
+  return [...new Set(paths)].map((path) => ({ url: pageUrl(path) }));
 }

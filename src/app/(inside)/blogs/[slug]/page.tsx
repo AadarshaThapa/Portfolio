@@ -13,6 +13,8 @@ import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return getPosts().map(({ slug }) => ({ slug }));
 }

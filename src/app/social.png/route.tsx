@@ -9,7 +9,7 @@ export async function GET() {
     readFile(
       path.join(process.cwd(), "node_modules/@fontsource/dm-sans/files/dm-sans-latin-400-normal.woff"),
     ),
-    readFile(path.join(process.cwd(), "src/app/social/portrait.svg")),
+    readFile(path.join(process.cwd(), "src/app/social.png/portrait.svg")),
   ]);
   const name = [profile.firstName, profile.lastName].filter(Boolean);
   const role = profile.roles[0]?.join(" ");

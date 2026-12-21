@@ -120,7 +120,7 @@ export const profile: Profile = {
         { label: "LinkedIn", href: "https://www.linkedin.com/in/aadarshathapa/" },
         { label: "GitHub", href: "https://github.com/AadarshaThapa" },
       ],
-  siteUrl: "", // TODO: enter the final HTTPS origin before enabling indexing.
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "",
 };
 
 export function visible<T extends { demo?: boolean }>(record: T) {

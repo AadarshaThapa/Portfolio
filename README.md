@@ -1,5 +1,7 @@
 # Aadarsha Thapa
 
+[Live portfolio](https://aadarshathapa.github.io/) · [LectureIQ case study](https://aadarshathapa.github.io/projects/lectureiq/) · [Résumé](https://aadarshathapa.github.io/Aadarsha-Thapa-CV.pdf)
+
 A portfolio for software engineering, data visualization and usability research. It uses the Next.js App Router, React, strict TypeScript, Tailwind, DM Sans through next/font, local MDX and original WebGL2 shaders. The app has no analytics, account system, external search API or delivery backend.
 
 Start with [profile.ts](src/content/profile.ts), then follow the [content guide](CONTENT-GUIDE.md). The CV portfolio is the default. Set `demoMode` to true for a separate example catalog.
@@ -66,13 +68,21 @@ Set `REFERENCE_ROUND` to compare against a different saved baseline. Set `PARALL
 
 ## Before going live
 
-1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. The résumé still points to the earlier Firebase portfolio. When the new domain is public, update the Portfolio link in the LaTeX source and run `npm run resume:build`.
-2. Keep `demoMode` false and set `profile.siteUrl` to the intended HTTPS origin. Until both conditions hold, robots disallows crawling, metadata requests no indexing, the sitemap is empty and JSON-LD is suppressed.
+1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. If the domain changes, update the link in the LaTeX source and run `npm run resume:build`.
+2. Keep `demoMode` false. The Pages build sets `NEXT_PUBLIC_SITE_URL` for the public site. Other builds use this variable when supplied. An empty site URL or demo mode disables indexing, the sitemap and structured data.
 3. Test the final URL, social previews, keyboard controls, copy actions, direct links and 404. The form prepares a message for the visitor’s own email app. Only the visitor can send it.
+
+## GitHub Pages
+
+The editable source lives in [AadarshaThapa/Portfolio](https://github.com/AadarshaThapa/Portfolio). The [Pages repository](https://github.com/AadarshaThapa/aadarshathapa.github.io) serves only the exported files on its `main` branch. Source pushes and site releases are separate.
+
+Run `npm run build:pages` to create `out/` for the public address. The script sets the canonical origin, enables static export, fixes Windows prefetch paths and includes `.nojekyll` for the Next.js assets. To publish an update, copy the complete contents of `out/`, including `.nojekyll`, into a separate checkout of the Pages repository. Review the changes, remove obsolete generated assets there and commit and push to its `main`. Check the Pages deployment and open a project directly after it completes.
+
+Use `npm run build` again before running `npm start` locally. Both build commands use the same Next.js build directory.
 
 ## Vercel
 
-Push the reviewed source to your own Git repository. Import it as a [Next.js project on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs), select the project root, use npm and the build command `npm run build`, and keep the framework’s output directory. No keys are required. Check the preview before assigning your domain. Update `profile.siteUrl` and rebuild for the final hostname.
+Push the reviewed source to your own Git repository. Import it as a [Next.js project on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs), select the project root, use npm and the build command `npm run build`, and keep the framework’s output directory. No keys are required. Check the preview before assigning your domain. Set `NEXT_PUBLIC_SITE_URL` and rebuild for the final hostname.
 
 ## AWS
 
@@ -98,4 +108,4 @@ Follow the [ECR push instructions](https://docs.aws.amazon.com/AmazonECR/latest/
 
 ## Static export
 
-Although the build prerenders pages, this configuration uses Next.js image optimization at request time. Serve it with Next or a compatible platform. For S3 with CloudFront, follow the [static export guide](https://nextjs.org/docs/app/guides/static-exports). Configure `output: "export"`, disable the default image optimizer or provide a static-compatible image loader, and set `dynamicParams = false` on the two slug routes. Keep their `generateStaticParams` functions and the static social image handler. Configure extensionless URL handling and the 404 at the host. Rebuild for each content change and test every direct URL before using that variant.
+For another static host, set `NEXT_PUBLIC_SITE_URL` to its HTTPS origin before running `npm run build:pages`. This targets the root of a domain. The export uses directory indexes, local images at their original size, the known project and article slugs, a static social image and a custom 404. Serve `index.html` for directory requests and use `404.html` for unknown URLs. Rebuild for each content change.

@@ -1,7 +1,7 @@
 import { demoMode, profile } from "@/content/profile";
 import { words } from "@/content/labels";
 import { navigation, showcase } from "@/content/navigation";
-import { base } from "@/lib/meta";
+import { base, pageUrl } from "@/lib/meta";
 import type { Post } from "@/lib/posts";
 import type { Project } from "@/content/projects";
 
@@ -35,7 +35,7 @@ export function Schema({ post, project }: { post?: Post; project?: Project }) {
         [words.home, "/"],
         [section?.label || group.slice(1), group],
         [item.title, path],
-      ].map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: url(href) })),
+      ].map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: pageUrl(href) })),
     });
     if (post)
       graph.push({
@@ -45,7 +45,7 @@ export function Schema({ post, project }: { post?: Post; project?: Project }) {
         author: person,
         description: post.excerpt,
         image: url(post.cover.src),
-        mainEntityOfPage: url(path),
+        mainEntityOfPage: pageUrl(path),
       });
   }
   return (

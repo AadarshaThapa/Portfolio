@@ -9,6 +9,8 @@ import { pageMeta } from "@/lib/meta";
 
 type Props = { params: Promise<{ slug: string }> };
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return projects.map(({ slug }) => ({ slug }));
 }
@@ -24,7 +26,7 @@ export async function generateMetadata(props: Props) {
     project.title,
     `/projects/${project.slug}`,
     project.summary.replaceAll("**", ""),
-    project.cover.src,
+    project.socialImage || project.cover.src,
   );
 }
 

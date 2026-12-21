@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { profile, demoMode } from "../src/content/profile";
 import { projects } from "../src/content/projects";
 import { skills } from "../src/content/skills";
+import { words } from "../src/content/labels";
 import { certifications } from "../src/content/certifications";
 import { experience } from "../src/content/experience";
 import { getPosts } from "../src/lib/posts";
@@ -42,6 +43,11 @@ test("home reflects the active profile, roles, links and latest writing", async 
     [profile.name, ...(profile.roles[0] || [profile.firstName, profile.lastName])].join(" "),
   );
   const timeline = page.locator(".timeline-row");
+  const credit = page.locator(".footer-credit");
+  await expect(credit).toBeVisible();
+  await expect(credit.getByRole("img", { name: words.footerCredit.heart })).toBeVisible();
+  await expect(credit.getByRole("img", { name: words.footerCredit.coffee })).toBeVisible();
+  await expect(credit).toContainText(words.footerCredit.middle);
   await expect(timeline).toHaveCount(experience.length);
   for (const [i, job] of experience.entries()) {
     await expect(timeline.nth(i)).toContainText(job.role);
@@ -172,7 +178,7 @@ test("indexing requires published content and a site URL, and social art is serv
     for (const post of getPosts())
       expect(sitemap).toContain(new URL("/blogs/" + post.slug, profile.siteUrl).href);
   }
-  const card = await request.get("/social");
+  const card = await request.get("/social.png");
   expect(card.headers()["content-type"]).toContain("image/png");
   expect((await card.body()).length).toBeGreaterThan(5000);
 });

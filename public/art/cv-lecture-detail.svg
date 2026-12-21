@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1000" viewBox="0 0 1900 1000" role="img" aria-labelledby="title description">
+  <title id="title">LectureIQ sample transcript</title>
+  <desc id="description">A highlighted passage about searching by meaning corresponds to a point on the recorded waveform.</desc>
+  <defs>
+    <radialGradient id="field" cx="70%" cy="18%" r="77%">
+      <stop stop-color="#10362d"/>
+      <stop offset=".53" stop-color="#0c211e"/>
+      <stop offset="1" stop-color="#071715"/>
+    </radialGradient>
+    <linearGradient id="signal" gradientUnits="userSpaceOnUse" x1="0" x2="1900">
+      <stop stop-color="#3d978b"/>
+      <stop offset=".27" stop-color="#5bcba5"/>
+      <stop offset=".5" stop-color="#9fffb3"/>
+      <stop offset=".74" stop-color="#e0ff73"/>
+      <stop offset=".92" stop-color="#52d695"/>
+      <stop offset="1" stop-color="#24ab84"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#c5ff70" stop-opacity=".4"/>
+      <stop offset=".4" stop-color="#b2f562" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#b2f562" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ruler" width="120" height="42" patternUnits="userSpaceOnUse">
+      <path d="M1 0V38 M25 0V16 M49 0V16 M73 0V16 M97 0V16" stroke="#b5d1ae" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1900" height="1000" fill="url(#field)"/>
+  <g transform="translate(209 113)">
+    <path d="M0-7V7M14-19V19M28-32V32M42-15V15M56-23V23M70-4V4" stroke="#d9ff69" stroke-width="7" stroke-linecap="round"/>
+    <text x="100" y="9" font-family="Consolas, 'Courier New', monospace" font-size="24" letter-spacing="3.3" fill="#d9ff69">SAMPLE TRANSCRIPT</text>
+  </g>
+  <path fill="none" d="M0 263v114M12 266v108M24 288v64M36 277v86M48 305v30M60 296v48M72 294v52M84 304v32M96 292v56M108 302v36M120 298v44M132 297v46M144 306v28M156 301v38M168 304v32M180 308v24M192 310v20M204 310v20M216 310v20M228 302v36M240 295v50M252 294v52M264 225v190M276 262v116M288 223v194M300 244v152M312 285v70M324 268v104M336 282v76M348 269v102M360 260v120M372 252v136M384 280v80M396 274v92M408 296v48M420 304v32M432 287v66M444 302v36M456 274v92M468 280v80M480 291v58M492 289v62M504 306v28M516 304v32M528 301v38M540 291v58M552 282v76M564 249v142M576 264v112M588 261v118M600 238v164M612 301v38M624 226v188M636 264v112M648 268v104M660 269v102M672 301v38M684 301v38M696 307v26M708 307v26M720 304v32M732 294v52M744 294v52M756 284v72M768 280v80M780 303v34M792 269v102M804 295v50M816 267v106M828 239v162M840 265v110M852 220v200M864 258v124M876 258v124M888 250v140M900 231v178M912 228v184M924 181v278M936 193v254M948 246v148M960 208v224M972 297v46M984 260v120M996 262v116M1008 282v76M1020 245v150M1032 276v88M1044 268v104M1056 274v92M1068 284v72M1080 282v76M1092 267v106M1104 272v96M1116 280v80M1128 276v88M1140 304v32M1152 294v52M1164 301v38M1176 303v34M1188 280v80M1200 295v50M1212 283v74M1224 290v60M1236 298v44M1248 295v50M1260 292v56M1272 286v68M1284 264v112M1296 225v190M1308 255v130M1320 191v258M1332 255v130M1344 263v114M1356 210v220M1368 280v80M1380 196v248M1392 229v182M1404 244v152M1416 247v146M1428 274v92M1440 278v84M1452 267v106M1464 246v148M1476 258v124M1488 214v212M1500 273v94M1512 281v78M1524 292v56M1536 311v18M1548 299v42M1560 302v36M1572 290v60M1584 275v90M1596 284v72M1608 282v76M1620 290v60M1632 293v54M1644 292v56M1656 257v126M1668 268v104M1680 220v200M1692 225v190M1704 283v74M1716 242v156M1728 300v40M1740 284v72M1752 285v70M1764 293v54M1776 279v82M1788 283v74M1800 283v74M1812 286v68M1824 270v100M1836 286v68M1848 250v140M1860 263v114M1872 279v82M1884 260v120M1896 304v32M1908 281v78" stroke="url(#signal)" stroke-width="7.5" stroke-linecap="round"/>
+  <rect y="504" width="1900" height="42" fill="url(#ruler)" opacity=".6"/>
+  <path d="M0 504H1900" stroke="#afc6ac" stroke-opacity=".37" stroke-width="2"/>
+  <g transform="translate(1406 320)">
+    <path d="M0 -169V225" stroke="#e1ff77" stroke-width="3"/>
+    <path d="M-14 -169H14L0 -148Z" fill="#e1ff77"/>
+    <circle r="101" fill="url(#flare)"/>
+    <circle r="31" fill="#132f21" stroke="#dbff70" stroke-width="2.5"/>
+    <circle r="16" fill="#e1ff77"/>
+  </g>
+  <text x="1406" y="126" text-anchor="middle" font-size="62" font-family="Consolas, 'Courier New', monospace" letter-spacing="-2" fill="#e2ff7c">12:48</text>
+  <g font-family="Georgia, 'Times New Roman', serif" font-size="96" letter-spacing="-2.5" fill="#eff7e7">
+    <text x="206" y="710" textLength="1370" lengthAdjust="spacingAndGlyphs">Semantic search finds passages by</text>
+    <rect x="191" y="749" width="402" height="113" fill="#deff6f"/>
+    <text x="392" y="830" text-anchor="middle" textLength="365" lengthAdjust="spacingAndGlyphs" fill="#071715">meaning,</text>
+    <text x="616" y="830" textLength="1000" lengthAdjust="spacingAndGlyphs">even if the words differ.</text>
+  </g>
+</svg>

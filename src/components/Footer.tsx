@@ -8,6 +8,29 @@ import { usePreferences } from "./Preferences";
 import { useCopy } from "./inside/useCopy";
 import { Surface } from "@/effects";
 
+function FooterCredit() {
+  const { start, heart, middle, coffee } = words.footerCredit;
+  return (
+    <p className="footer-credit">
+      {start}{" "}
+      <svg role="img" aria-label={heart} width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 21.5C10 20 1.5 13.4 1.5 7.8A5.8 5.8 0 0 1 12 4.5a5.8 5.8 0 0 1 10.5 3.3c0 5.6-8.5 12.2-10.5 13.7Z" />
+      </svg>{" "}
+      {middle}{" "}
+      <svg role="img" aria-label={coffee} width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 9h14v3a7 7 0 0 1-14 0Z" />
+        <path
+          d="M16 10h2.5a3 3 0 0 1 0 6H15M2 21h17M7 6c1.5-2-1.5-2 0-4m5 4c1.5-2-1.5-2 0-4"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </svg>
+    </p>
+  );
+}
+
 export default function Footer() {
   const { motion, theme } = usePreferences();
   const { copy, copied, feedback } = useCopy();
@@ -76,8 +99,11 @@ export default function Footer() {
           <Link href="/privacy">{words.privacy}</Link>
           {credit?.href && <a href={credit.href}>{credit.label}</a>}
         </div>
-        {motion && <p>{hints[theme].footer}</p>}
-        <span>© {new Date().getFullYear()}</span>
+        {motion && <p className="footer-hint">{hints[theme].footer}</p>}
+        <div>
+          <span>© {new Date().getFullYear()}</span>
+          <FooterCredit />
+        </div>
       </div>
     </footer>
   );

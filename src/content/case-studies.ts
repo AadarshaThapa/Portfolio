@@ -10,9 +10,60 @@ function artwork(id: string, cover: string, detail: string) {
 
 export const caseStudies: Project[] = [
   {
+    slug: "lectureiq",
+    title: "LectureIQ",
+    featuredOrder: 1,
+    categories: ["Web", "Machine learning"],
+    role: "Full-stack development",
+    status: "Team project",
+    timeline: "Feb – Apr 2026",
+    summary:
+      "Search a recorded lecture **by meaning** and jump to the moment a concept was explained. I worked on transcription, semantic search and the study interface.",
+    cover: {
+      src: "/art/cv-lecture.svg",
+      alt: "LectureIQ wordmark above a green audio waveform with a playhead at 12:48",
+    },
+    socialImage: "/art/lectureiq-share.png",
+    gallery: [
+      {
+        src: "/art/cv-lecture-detail.svg",
+        alt: "A sample transcript highlights the word “meaning” below the audio waveform at 12:48",
+      },
+    ],
+    stack: [
+      "Python",
+      "Flask",
+      "FFmpeg",
+      "faster-whisper",
+      "Sentence Transformers",
+      "Qdrant",
+      "Groq API",
+      "Llama 3.3 70B",
+    ],
+    links: [{ label: "Source on GitHub", href: "https://github.com/Deepak878/LectureIQ/tree/main" }],
+    sections: [
+      {
+        title: "Finding one explanation",
+        body: "Students often remember an idea from a lecture but forget the exact words the professor used. Our team built LectureIQ so students can describe a concept in their own words and go straight to the relevant part of an audio or video recording.",
+      },
+      {
+        title: "From audio to searchable passages",
+        body: "I built the initial audio extraction and transcription pipeline. FFmpeg extracts audio from video, and faster-whisper produces a local transcript with start and end times. I worked on turning each passage into a vector with Sentence Transformers, keeping the timestamps with the text in Qdrant.",
+      },
+      {
+        title: "Keeping the source in reach",
+        body: "I built the lecture portal with a player, transcript, search and chat. A search ranks passages by meaning. Each result keeps its timestamp so a student can return to the recording and check the surrounding explanation.",
+      },
+      {
+        title: "Questions and practice",
+        body: "I also contributed to the question-answering and study tools. The Flask app sends relevant transcript passages to Llama 3.3 70B through the Groq API. Students can ask a follow-up question, generate flashcards or take a quiz. Transcription and search run locally, while these study tools need an API key.",
+      },
+    ],
+  },
+  {
     slug: "dynamic-forms",
     title: "Dynamic forms",
-    featuredOrder: 1,
+    featuredOrder: 2,
     categories: ["Web", "Visualization"],
     role: "Software Engineer",
     status: "Procit B.V.",
@@ -44,7 +95,7 @@ export const caseStudies: Project[] = [
   {
     slug: "gene-networks",
     title: "Gene networks",
-    featuredOrder: 3,
+    featuredOrder: 4,
     categories: ["Visualization", "Research"],
     role: "Data Visualization",
     status: "Project",
@@ -80,7 +131,7 @@ export const caseStudies: Project[] = [
   {
     slug: "e-learn-nepal",
     title: "E-Learn Nepal",
-    featuredOrder: 2,
+    featuredOrder: 3,
     categories: ["Web", "Research"],
     role: "Web Development",
     status: "Education",
@@ -116,7 +167,7 @@ export const caseStudies: Project[] = [
   {
     slug: "web-usability",
     title: "Web usability",
-    featuredOrder: 4,
+    featuredOrder: 5,
     categories: ["Research", "Web"],
     role: "Research Engineer",
     status: "University study",
@@ -152,7 +203,7 @@ export const caseStudies: Project[] = [
   {
     slug: "protein-structures",
     title: "Protein data",
-    featuredOrder: 5,
+    featuredOrder: 6,
     categories: ["Visualization", "Research"],
     role: "Visual Analytics",
     status: "Project",
@@ -178,42 +229,6 @@ export const caseStudies: Project[] = [
       {
         title: "An illustrated study",
         body: "The dashboards presented structural comparisons from the project. For this portfolio, the accompanying ribbon is an abstract illustration of shape and overlap. It carries no experimental measurements.",
-      },
-    ],
-  },
-  {
-    slug: "image-classification",
-    title: "Image study",
-    featuredOrder: 6,
-    categories: ["Machine learning", "Research"],
-    role: "Machine Learning",
-    status: "Project",
-    timeline: "",
-    summary:
-      "A **computer vision project** on breast cancer image classification, with a focus on interpreting accuracy and loss during model evaluation.",
-    ...artwork(
-      "classifier",
-      "A grid of abstract tiles framed by yellow corner marks",
-      "Two cropped tile patterns shown side by side",
-    ),
-    stack: ["Python", "TensorFlow", "Computer vision"],
-    links: [],
-    sections: [
-      {
-        title: "The classification task",
-        body: "I worked on a machine learning project that classified images in a breast cancer dataset into benign and malignant categories. The scope of the project was model evaluation on a dataset.",
-      },
-      {
-        title: "Model and evaluation",
-        body: "I worked with Python and TensorFlow to prepare images, train a convolutional neural network and evaluate its predictions. I tracked accuracy and loss while refining the model.",
-      },
-      {
-        title: "Reading two measures",
-        body: "Accuracy summarizes how often the predicted label matches the dataset label. Loss can change even when that label stays the same. Looking at both measures helped me compare runs more carefully.",
-      },
-      {
-        title: "Scope",
-        body: "The result was an image classification project. The images shown here are abstract illustrations, and no clinical performance claim is made.",
       },
     ],
   },

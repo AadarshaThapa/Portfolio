@@ -43,6 +43,12 @@ test("project filtering, direct case studies and next-project links follow the d
   }
   await rows.first().click();
   await expect(page.locator(".case-study h1")).toHaveText(projects[0].title);
+  for (const link of projects[0].links) {
+    await expect(page.locator(".case-study").getByRole("link", { name: link.label })).toHaveAttribute(
+      "href",
+      link.href,
+    );
+  }
   await page.reload();
   await expect(page.locator(".inside-chapters section")).toHaveCount(projects[0].sections.length);
   const next = page.locator(".case-next");

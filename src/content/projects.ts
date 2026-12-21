@@ -10,6 +10,7 @@ export interface Project {
   status: string;
   summary: string;
   cover: Artwork;
+  socialImage?: string;
   gallery: Artwork[];
   stack: string[];
   links: Resource[];

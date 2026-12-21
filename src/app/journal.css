@@ -299,6 +299,15 @@
   text-transform: none;
   letter-spacing: 0.06em;
 }
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.footer-credit svg {
+  color: var(--ink);
+}
 .footer-bottom a {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -329,7 +338,7 @@
     flex-direction: column;
     gap: 8px;
   }
-  .footer-bottom p {
+  .footer-hint {
     display: none;
   }
   .footer-top button {
@@ -362,6 +371,9 @@
   }
   .contact-row .caps {
     padding-inline: 6px;
+  }
+  .footer-bottom {
+    padding-right: 72px;
   }
   .footer-bottom > div {
     gap: 10px;

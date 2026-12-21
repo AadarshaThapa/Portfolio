@@ -25,7 +25,7 @@ export const headings = {
     muted: "studies.",
     summary: demoMode
       ? "Six concept projects exploring everyday tools and interactions."
-      : "From live reporting at Procit B.V. to an online classroom for students in Nepal. Each case study covers what I built, how it worked and the decisions behind it.",
+      : "Explore LectureIQ’s semantic search, live reporting at Procit B.V. and an online classroom for students in Nepal. Each case study covers my role and the decisions behind the work.",
   },
   creations: {
     label: "Creations",

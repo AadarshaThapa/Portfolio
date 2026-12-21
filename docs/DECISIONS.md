@@ -26,17 +26,17 @@ The brief wins on privacy, disabled motion, data safety, original content and th
 
 The newer CV supplies contact details, education and employment dates, the Research Engineer title and the base for the downloadable résumé. The older CV adds E-Learn Nepal, the research methods, undergraduate coursework and tools. The two versions disagree on the research title, the final month of the bachelor’s degree and reported improvements in usability. The website uses Research Engineer and May 2023, and leaves out conflicting percentages. Neither CV names a current employer.
 
-Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged. The public copy retains the earlier portfolio link.
+Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged.
 
 The default catalog has six case studies. Four describe projects, one covers the work at Procit B.V. and one covers the usability research at Kathmandu University. The illustrations are original interpretations. The portrait remains a placeholder. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The three articles and the first-person narrative are drafts to review before publication. The separate demo catalog retains the sample viewer with multiple pages.
 
 ## Full-stack applications
 
-The published heading stays on Full Stack Engineer. The first screen links directly to projects, the résumé, GitHub and grouped technical skills so readers can skip the pinned showcase. The ink and spark effects stay on the drawing surfaces. Links and buttons use the native pointer. Dynamic forms and E-Learn Nepal lead both the showcase and project index.
+The published heading stays on Full Stack Engineer. The first screen links directly to projects, the résumé, GitHub and grouped technical skills so readers can skip the pinned showcase. The ink and spark effects stay on the drawing surfaces. Links and buttons use the native pointer. LectureIQ leads the showcase and project index, followed by Dynamic forms and E-Learn Nepal. It replaces Image study and links to the team’s public source. Its illustrations use a sample transcript.
 
 The technology list comes from Aadarsha's update. Ansible and SQL are separate entries. The homepage features a shorter selection, and the local search opens the matching category on About. Project and job descriptions only attribute tools supported by the supplied work history. Academic records use CGPA.
 
-The new [LaTeX source](../resume/Aadarsha-Thapa-CV.tex) places each rule below a complete heading with explicit vertical space on both sides. The one-page US Letter PDF is generated locally. The printed contact links still use the existing public destinations.
+The [LaTeX source](../resume/Aadarsha-Thapa-CV.tex) places each rule below a complete heading with explicit vertical space on both sides. The one-page US Letter PDF uses clickable LinkedIn and GitHub labels so the portfolio address and email fit on the same line and remain readable in print.
 
 ## Motion and layout calibration
 

@@ -84,7 +84,7 @@ export const profile: Profile = {
     ? example.bio
     : [
         `I’m a **full-stack engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built a progressive web app for dynamic forms. I developed the APIs that connected it to the database and the D3.js dashboards that showed incoming responses.`,
-        "I work with **Java, Spring Boot, React and AWS**. My research at Kathmandu University taught me to look closely at what happens after a click. Did the form save? Can the person reading the report see what changed?",
+        "I work with **Java, Spring Boot, React and AWS**. My primary research interests lie at the intersection of human-computer interaction and data visualization. At Kathmandu University, I studied the usability of web applications. When I later built dashboards at Procit, I began asking how often a chart should update to help readers distinguish trends from short-term fluctuations.",
       ],
   journey: demoMode
     ? example.journey

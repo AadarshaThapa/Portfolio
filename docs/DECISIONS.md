@@ -21,3 +21,30 @@ The supplied repository is a GitHub profile with a README, assets and workflow d
 | Initial effect | small disturbance | Ink covers a substantial central area, especially on phone. Paper is the initial theme |
 
 The brief wins on privacy, disabled motion, data safety, original content and the dedicated projects filter. This site has no consent banner, tracking, external chatbot or form backend. Empty profile links are omitted. The mobile home reference has filters, deliberately kept on the projects index here. Sticky CSS positioning with ScrollTrigger progress uses native scrolling. No separate smooth-scroll engine is required.
+
+## Content from the two CVs
+
+The newer CV supplies contact details, education and employment dates, the Research Engineer title and the downloadable résumé. The older CV adds E-Learn Nepal, the research methods, coursework and tools. The two versions disagree on the research title, the final month of the bachelor’s degree and reported improvements in usability. The website uses Research Engineer and May 2023, and leaves out conflicting percentages. The original PDF is unchanged and still links to the earlier portfolio. Neither CV names a current employer.
+
+The default catalog has six case studies. Four describe projects, one covers the work at Procit B.V. and one covers the usability research at Kathmandu University. The illustrations are original interpretations. The portrait remains a placeholder. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The three articles and the first-person narrative are drafts to review before publication. The separate demo catalog retains the sample viewer with multiple pages.
+
+## Motion and layout calibration
+
+| Area | Observation and implementation |
+| --- | --- |
+| Header | The roll takes 450 ms with an 18 ms stagger and cubic-bezier(.16,1,.3,1). The mobile menu opens in 620 ms with cubic-bezier(.32,.72,0,1). Links take 520 ms and start at 180 ms with a 55 ms stagger. Escape closes immediately. The scrolled desktop button opens a full-screen menu here, per the brief. The reference expanded inline in the desktop run. |
+| Hero | The reference occasionally shows scrambled letters during a role change. Local roles move behind a mask every 6.2 s. The accessible name stays fixed. The initial ink footprint was reduced after comparing the desktop and phone stills. A 3 px stationary texture at opacity .027 approximates the paper grain. |
+| Ink | A velocity field, pressure projection, vorticity and a higher resolution pigment buffer share the GSAP ticker. The observed reference responded in roughly 25–75 ms after sustained movement. A click stayed dark for roughly 1.5 s and faded over about 3 s. The local shader targets a similar lifetime. The initial disturbance lasts longer. The footer uses 28% opacity. |
+| Read-in | At 1348 × 936 the sticky text runs from scrollY 936 to 1778. The minimum observed word opacity was .14. The first word leads, followed by the remaining words. Higher contrast and forced colors leave all words visible. The intro size caps at 48 px. |
+| Work | At 1348 × 936 the section begins near 2714 and spans 12402 px. After an initial quarter viewport, each item gets two viewports of travel. A selector targets 57% of its item. The first and third reference destinations were 4015 and 7759 px. The project copy enters over 780 ms with delays of 160, 250 and 340 ms. The first progress rule starts half full. Exact transition thresholds varied with scroll settling. |
+| Images | The project ripple runs on demand and settles in roughly 1.36 s. The image beneath remains available if WebGL is blocked. The portrait develops with a grayscale contrast and opacity animation, then responds to pointer movement with a local wash. The portrait effect runs without a second simulation. |
+| Lower sections | The skills strip measured about 39 CSS px/s with WebGL disabled. Each track uses its measured width to maintain that speed. On wide screens the portrait caps at 440 px and the about and experience content spans at most 1320 px. The featured title caps at 92 px. |
+| Credentials | At 1348 px the heading starts at y231.25, the filters at y526.97 and the first preview at y665.97. The heading size is 86.272 px and the card title is 20 px at weight 500. The two academic categories require fewer filter rows on mobile. A single preview omits paging controls. |
+
+## Verification and limits
+
+The local captures use the same Chromium dimensions as the public comparison. Round zero holds the reference. The first three rounds focus on the individual homepage phases. Round four includes the full demo flow. Round five starts the CV comparisons. Later captures check corrections to the ink, typography, motion, viewer and wide layout. See the ignored `audit/round-N/report.md` files, the viewport WebM files and `audit/timings.md` for the raw comparisons and pre-correction motion measurements.
+
+The tests cover seven widths, keyboard interaction, focus return, preferences, MDX, filters, direct routes, PDF access, search, a missing route and WebGL fallback. The isolated tests also exercise absent sections and zero, one and very long project titles. The clipboard is intercepted in the browser tests. No outbound inquiry was sent.
+
+These are Chromium measurements including software WebGL and touch emulation. Physical phones, native Safari, Firefox, production hosting, container startup and a real email client remain unverified. A live role transition, the number and length of records, and differences in scroll settling affect the pixel comparisons. In particular the mobile reference sometimes stopped above the requested lower section. A broad selector also found unrelated offscreen dialog and grain elements. The reports retain these raw readings. The later reports add opaque sRGB ΔE76 and checks for matched timing groups. Blended pixels, every animation frame, GPU behavior and exact easing during scroll remain visual estimates. Some stages exceed tolerance.

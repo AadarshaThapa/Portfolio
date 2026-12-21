@@ -1,4 +1,4 @@
-import { type Artwork, visible } from "./profile";
+import { type Artwork, demoMode, visible } from "./profile";
 
 export interface Creation {
   id: string;
@@ -55,4 +55,43 @@ const records: Creation[] = [
   },
 ];
 
-export const creations = records.filter(visible).sort((a, b) => b.date.localeCompare(a.date));
+// Original graphic studies for this site, separate from project screenshots.
+const studies: Creation[] = [
+  {
+    id: "contours",
+    title: "A contour in motion",
+    date: "2026-12-21",
+    cover: {
+      src: "/art/cv-forms-detail.webp",
+      alt: "A vertical guide crosses the colored bands of an enlarged chart",
+    },
+    description: "A vertical guide picks out a single moment in a stack of colored curves.",
+    tools: ["Data illustration"],
+    href: "/projects/dynamic-forms",
+  },
+  {
+    id: "pointer",
+    title: "After the click",
+    date: "2026-12-21",
+    cover: {
+      src: "/art/cv-ux-detail.webp",
+      alt: "A sequence of illustrated controls shows the stages of a click",
+    },
+    description: "A sequence of control states breaks a single click into a series of visible changes.",
+    tools: ["Interaction design"],
+    href: "/projects/web-usability",
+  },
+  {
+    id: "ribbon",
+    title: "Interwoven lines",
+    date: "2026-12-21",
+    cover: { src: "/art/cv-structure-detail.webp", alt: "Interwoven fine lines in a close view of a ribbon" },
+    description:
+      "A study of depth and overlap for the protein structure project, made with fine lines and a limited palette.",
+    tools: ["Abstract illustration"],
+    href: "/projects/protein-structures",
+  },
+];
+export const creations = (demoMode ? records : studies)
+  .filter(visible)
+  .sort((a, b) => b.date.localeCompare(a.date));

@@ -1,0 +1,8 @@
+**/node_modules
+.next
+.git
+audit
+tests
+.env*
+*.tsbuildinfo
+Aadarsha_Thapa_CV*.pdf

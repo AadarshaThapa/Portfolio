@@ -16,15 +16,20 @@ export default function CreationsPage() {
             <article key={entry.id}>
               <Picture image={entry.cover} />
               <h2>{entry.title}</h2>
-              <div className="inside-meta">
-                {[formatDate(entry.date), ...entry.tools].join(" · ")}
-              </div>
+              <div className="inside-meta">{[formatDate(entry.date), ...entry.tools].join(" · ")}</div>
               <p>{entry.description}</p>
-              {entry.href && <Action href={entry.href} text={entry.href.startsWith("/projects/") ? inside.caseStudy : entry.title} />}
+              {entry.href && (
+                <Action
+                  href={entry.href}
+                  text={entry.href.startsWith("/projects/") ? inside.caseStudy : entry.title}
+                />
+              )}
             </article>
           ))}
         </div>
-      ) : <Empty />}
+      ) : (
+        <Empty />
+      )}
     </Page>
   );
 }

@@ -14,15 +14,14 @@ export function duration(start: string, end?: string) {
   const last = end ? new Date(end) : new Date();
   const months = Math.max(
     0,
-    (last.getUTCFullYear() - first.getUTCFullYear()) * 12 +
-      last.getUTCMonth() -
-      first.getUTCMonth() +
-      1,
+    (last.getUTCFullYear() - first.getUTCFullYear()) * 12 + last.getUTCMonth() - first.getUTCMonth() + 1,
   );
   const years = Math.floor(months / 12);
   const remainder = months % 12;
   return [
     years ? `${years} yr${years === 1 ? "" : "s"}` : "",
     remainder ? `${remainder} mo${remainder === 1 ? "" : "s"}` : "",
-  ].filter(Boolean).join(" ");
+  ]
+    .filter(Boolean)
+    .join(" ");
 }

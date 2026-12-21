@@ -1,3 +1,4 @@
+import { demoMode } from "./profile";
 // Page headings and interface copy. Personal details and records live in their own files.
 export type PageTitle = {
   label: string;
@@ -11,14 +12,20 @@ export const headings = {
   about: { label: "About", title: "About", muted: "me." },
   journey: { label: "My journey", title: "The path", secondLine: "that led", muted: "here." },
   experience: {
-    label: "Experiences", title: "Work", muted: "history.",
-    summary: "Roles and responsibilities, the tools used along the way and the studies behind the work.",
+    label: "Experiences",
+    title: "Work",
+    muted: "history.",
+    summary: demoMode
+      ? "Example roles and studies for the portfolio preview."
+      : "Software development at Procit B.V., usability research at Kathmandu University and graduate study at Wright State University.",
   },
   projects: {
     label: "Project index",
     title: "Projects &",
     muted: "studies.",
-    summary: "Open a project to see how it works, which choices shaped the design and what changed between the first sketch and the final build.",
+    summary: demoMode
+      ? "Six concept projects exploring everyday tools and interactions."
+      : "Web applications, data visualizations and research projects. Each case study pairs the work with an original illustration.",
   },
   creations: {
     label: "Creations",
@@ -27,16 +34,19 @@ export const headings = {
   },
   certifications: {
     label: "Certifications",
-    title: "Credentials",
-    secondLine: "&",
-    muted: "awards.",
-    summary: "A collection of certificates and awards, grouped by subject. Filter the list or select a preview to read the full document.",
+    title: demoMode ? "Credentials" : "Academic",
+    secondLine: demoMode ? "&" : "",
+    muted: demoMode ? "awards." : "credentials.",
+    summary: !demoMode
+      ? "My degrees in computer science and computer engineering. Each preview is a personal summary of the program, with the university, date and GPA."
+      : "A collection of certificates and awards, grouped by subject. Filter the list or select a preview to read the full document.",
   },
   blogs: {
     label: "Blogs",
     title: "Engineering",
     muted: "notes.",
-    summary: "Short pieces about the decisions behind software, from sketching a new interaction to testing it with a keyboard.",
+    summary:
+      "Short notes on reading charts, evaluating interfaces and designing better feedback for people using the web.",
   },
   contact: {
     label: "Contact",
@@ -77,7 +87,7 @@ export const inside = {
   sample: "Sample",
   preview: "Preview",
   certificate: "Certificate",
-  view: "View certificate",
+  view: demoMode ? "View certificate" : "View summary",
   zoom: "Zoom",
   fit: "Fit",
   verify: "Verify",
@@ -113,7 +123,8 @@ export const inquiry = {
   namePlaceholder: "Full name",
   emailPlaceholder: "you@example.com",
   messagePlaceholder: "What do you have in mind?",
-  draft: "This form opens a draft in your email app. Review the message and send it there, or copy it to use elsewhere.",
+  draft:
+    "This form opens a draft in your email app. Review the message and send it there, or copy it to use elsewhere.",
   example: "This is a demo address. Messages sent here won’t reach me.",
   unavailable: "Email inquiries are currently unavailable.",
   name: "Your name",

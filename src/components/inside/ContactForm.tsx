@@ -34,40 +34,75 @@ export function ContactForm({ email }: { email: string }) {
       encType="text/plain"
       onInput={(event) => {
         const target = event.target;
-        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) target.setCustomValidity("");
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement)
+          target.setCustomValidity("");
       }}
       onSubmit={(event) => {
         event.preventDefault();
         const body = draft(event.currentTarget);
-        if (body) window.location.href = `mailto:${email}?subject=${encodeURIComponent(inquiry.subject)}&body=${encodeURIComponent(body)}`;
+        if (body)
+          window.location.href = `mailto:${email}?subject=${encodeURIComponent(inquiry.subject)}&body=${encodeURIComponent(body)}`;
       }}
     >
-      <label>{inquiry.name}
-        <input required autoComplete="name" name="name" maxLength={100} placeholder={inquiry.namePlaceholder} />
+      <label>
+        {inquiry.name}
+        <input
+          required
+          autoComplete="name"
+          name="name"
+          maxLength={100}
+          placeholder={inquiry.namePlaceholder}
+        />
       </label>
-      <label>{inquiry.email}
-        <input required type="email" autoComplete="email" name="email" maxLength={254} placeholder={inquiry.emailPlaceholder} />
+      <label>
+        {inquiry.email}
+        <input
+          required
+          type="email"
+          autoComplete="email"
+          name="email"
+          maxLength={254}
+          placeholder={inquiry.emailPlaceholder}
+        />
       </label>
-      <label>{inquiry.type}
+      <label>
+        {inquiry.type}
         <select name="type" defaultValue="">
           <option value="">{inquiry.optional}</option>
-          {inquiry.projectTypes.map((type) => <option key={type}>{type}</option>)}
+          {inquiry.projectTypes.map((type) => (
+            <option key={type}>{type}</option>
+          ))}
         </select>
       </label>
-      <label>{inquiry.budget}
+      <label>
+        {inquiry.budget}
         <input name="budget" maxLength={100} placeholder={inquiry.optional} />
       </label>
-      <label>{inquiry.message}
-        <textarea required name="message" maxLength={3000} rows={5} placeholder={inquiry.messagePlaceholder} />
+      <label>
+        {inquiry.message}
+        <textarea
+          required
+          name="message"
+          maxLength={3000}
+          rows={5}
+          placeholder={inquiry.messagePlaceholder}
+        />
       </label>
       <div>
         <div className="inside-links">
-          <button type="submit" className="action"><Roll text={inquiry.open} /><Arrow direction="up-right" /></button>
-          <button type="button" className="action" onClick={(event) => {
-            const form = event.currentTarget.form;
-            const body = form && draft(form);
-            if (body) void copy(body);
-          }}>
+          <button type="submit" className="action">
+            <Roll text={inquiry.open} />
+            <Arrow direction="up-right" />
+          </button>
+          <button
+            type="button"
+            className="action"
+            onClick={(event) => {
+              const form = event.currentTarget.form;
+              const body = form && draft(form);
+              if (body) void copy(body);
+            }}
+          >
             <Roll text={copied ? inside.copied : inquiry.copy} />
           </button>
         </div>

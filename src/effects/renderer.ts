@@ -17,8 +17,12 @@ export type Scene = {
 export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
   const host = canvas.parentElement;
   const gl = canvas.getContext("webgl2", {
-    alpha: true, antialias: false, depth: false, stencil: false,
-    premultipliedAlpha: true, powerPreference: "low-power",
+    alpha: true,
+    antialias: false,
+    depth: false,
+    stencil: false,
+    premultipliedAlpha: true,
+    powerPreference: "low-power",
   });
   if (!host || !gl) return;
   gsap.ticker.lagSmoothing(0);
@@ -69,7 +73,8 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     // pass at ~1.1 MP saves fill rate on wide displays without scaling text.
     const fillLimit = kind === "ink" ? Math.sqrt(1_100_000 / (width * height)) : 1.5;
     const ratio = Math.min(window.devicePixelRatio, 1.5, fillLimit, 1920 / Math.max(width, height));
-    const w = Math.round(width * ratio), h = Math.round(height * ratio);
+    const w = Math.round(width * ratio),
+      h = Math.round(height * ratio);
     if (canvas.width === w && canvas.height === h) return;
     canvas.width = w;
     canvas.height = h;
@@ -84,8 +89,8 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     if (!gl || gl.isContextLost()) return;
     gpu = new GPU(gl);
     try {
-      scene = kind === "ink" ? ink(gpu)
-        : kind === "champagne" ? champagne(gpu) : ripple(gpu, canvas, src!, wake);
+      scene =
+        kind === "ink" ? ink(gpu) : kind === "champagne" ? champagne(gpu) : ripple(gpu, canvas, src!, wake);
       canvas.width = 1;
       resize();
     } catch {
@@ -100,8 +105,8 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     if (!scene || !visible || !event.isPrimary) return;
     const rect = canvas.getBoundingClientRect();
     const point = {
-      x: (event.clientX - rect.left) * canvas.clientWidth / rect.width,
-      y: (rect.bottom - event.clientY) * canvas.clientHeight / rect.height,
+      x: ((event.clientX - rect.left) * canvas.clientWidth) / rect.width,
+      y: ((rect.bottom - event.clientY) * canvas.clientHeight) / rect.height,
     };
     const click = event.type === "pointerdown";
     const from = !click && event.timeStamp - lastMove < 120 ? previous : undefined;
@@ -110,7 +115,9 @@ export function attach(canvas: HTMLCanvasElement, kind: Effect, src?: string) {
     previous = point;
     wake();
   }
-  const leave = () => { previous = undefined; };
+  const leave = () => {
+    previous = undefined;
+  };
   const inView = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     visibility();

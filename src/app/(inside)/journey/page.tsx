@@ -16,10 +16,10 @@ export default function JourneyPage() {
     { label: inside.projectCount, value: projects.length },
     { label: inside.articleCount, value: getPosts().length },
     { label: inside.credentials, value: certifications.length },
-  ].filter(({value}) => value);
+  ].filter(({ value }) => value);
   return (
     <Page
-      heading={{...heading, summary: profile.pitch}}
+      heading={{ ...heading, summary: profile.pitch }}
       actions={
         <>
           {profile.journey.length > 0 && <Action href="#story" text={inside.story} />}
@@ -31,11 +31,20 @@ export default function JourneyPage() {
       {profile.journey.length ? (
         <>
           <dl className="inside-facts journey-facts">
-            {totals.map(({label, value}) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+            {totals.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
           </dl>
-          <div id="story"><Chapters items={profile.journey} /></div>
+          <div id="story">
+            <Chapters items={profile.journey} />
+          </div>
         </>
-      ) : <Empty />}
+      ) : (
+        <Empty />
+      )}
     </Page>
   );
 }

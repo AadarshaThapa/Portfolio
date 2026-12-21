@@ -15,7 +15,10 @@ export default function ExperiencePage() {
   const links = [
     { href: profile.journey.length ? "/journey" : "", text: inside.fullStory },
     { href: profile.resume, text: inside.resume, download: true },
-    { href: certifications.length ? "/certifications" : "", text: `${inside.credentials} (${certifications.length})` },
+    {
+      href: certifications.length ? "/certifications" : "",
+      text: `${inside.credentials} (${certifications.length})`,
+    },
   ].filter(({ href }) => href);
   return (
     <Page

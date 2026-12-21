@@ -1,4 +1,4 @@
-import { visible } from "./profile";
+import { demoMode, visible } from "./profile";
 
 export interface Experience {
   id: string;
@@ -12,7 +12,39 @@ export interface Experience {
   demo?: boolean;
 }
 
-// TODO: replace these fictional briefs with real roles. Omit end for a current role.
+// Add new roles here. Omit the end date for a current position.
+const history: Experience[] = [
+  {
+    id: "procit",
+    role: "Software Engineer",
+    organization: "Procit B.V.",
+    start: "2023-06",
+    end: "2024-08",
+    highlights: [
+      "Built a progressive web app for managing dynamic forms and displaying the responses in custom reports and dashboards.",
+      "Created interactive D3.js visualizations for exploring real-time biological data.",
+      "Developed and optimized APIs connecting the front end to the database.",
+    ],
+    tools: ["JavaScript", "D3.js", "REST APIs"],
+    href: "/projects/dynamic-forms",
+  },
+  {
+    id: "ku-research",
+    role: "Research Engineer",
+    organization: "Kathmandu University",
+    start: "2022-03",
+    end: "2022-06",
+    highlights: [
+      "Studied how Norman’s usability principles apply to web applications and redesigned interfaces to make actions and feedback clearer.",
+      "Led heuristic evaluations, cognitive walkthroughs and a five-point usability survey.",
+      "Documented the design process and findings in a research report.",
+    ],
+    tools: ["Human-computer interaction", "Usability testing"],
+    href: "/projects/web-usability",
+  },
+];
+
+// Demo records are kept separate from professional history.
 const records: Experience[] = [
   {
     id: "trails",
@@ -85,4 +117,6 @@ const records: Experience[] = [
   },
 ];
 
-export const experience = records.filter(visible).sort((a, b) => b.start.localeCompare(a.start));
+export const experience = (demoMode ? records : history)
+  .filter(visible)
+  .sort((a, b) => b.start.localeCompare(a.start));

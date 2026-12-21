@@ -6,5 +6,9 @@ const heading = headings.privacy;
 export const metadata = pageMeta(heading.label, "/privacy");
 
 export default function PrivacyPage() {
-  return <Page heading={heading} variant="privacy-page"><Chapters items={privacy} /></Page>;
+  return (
+    <Page heading={heading} variant="privacy-page">
+      <Chapters items={privacy} />
+    </Page>
+  );
 }

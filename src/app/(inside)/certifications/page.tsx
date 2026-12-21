@@ -9,7 +9,10 @@ export const metadata = pageMeta(heading.label, "/certifications", heading.summa
 
 export default function CertificationsPage() {
   return (
-    <Page variant="credentials" heading={{ ...heading, summary: certifications.length ? heading.summary : "" }}>
+    <Page
+      variant="credentials"
+      heading={{ ...heading, summary: certifications.length ? heading.summary : "" }}
+    >
       {certifications.length ? <Credentials records={certifications} /> : <Empty />}
     </Page>
   );

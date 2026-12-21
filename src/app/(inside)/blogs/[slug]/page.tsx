@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import { notFound } from "next/navigation";
 import { compileMDX } from "next-mdx-remote/rsc";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -13,7 +14,7 @@ import { pageMeta } from "@/lib/meta";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return getPosts().map(({slug}) => ({slug}));
+  return getPosts().map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -67,12 +68,17 @@ export default async function ArticlePage({ params }: Props) {
       }}
       actions={<Action text={inside.index} href="/blogs" />}
     >
+      <Schema post={post} />
       <div className="article-layout">
         <aside>
           {contents.length > 0 && (
             <nav aria-label={inside.contents}>
               <h2 className="eyebrow">{inside.contents}</h2>
-              {contents.map(({id,label}) => <a key={id} href={`#${id}`}>{label}</a>)}
+              {contents.map(({ id, label }) => (
+                <a key={id} href={`#${id}`}>
+                  {label}
+                </a>
+              ))}
             </nav>
           )}
           <ArticleControls title={post.title} />

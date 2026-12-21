@@ -1,3 +1,4 @@
+import { Schema } from "@/components/Schema";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Action, Chapters, Page, Picture } from "@/components/inside/Page";
@@ -9,7 +10,7 @@ import { pageMeta } from "@/lib/meta";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return projects.map(({slug}) => ({slug}));
+  return projects.map(({ slug }) => ({ slug }));
 }
 
 async function current({ params }: Props) {
@@ -19,7 +20,12 @@ async function current({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const project = await current(props);
-  return pageMeta(project.title, `/projects/${project.slug}`, project.summary.replaceAll("**", ""), project.cover.src);
+  return pageMeta(
+    project.title,
+    `/projects/${project.slug}`,
+    project.summary.replaceAll("**", ""),
+    project.cover.src,
+  );
 }
 
 export default async function ProjectPage(props: Props) {
@@ -35,14 +41,17 @@ export default async function ProjectPage(props: Props) {
   return (
     <Page
       variant="case-study"
-      heading={{label: inside.caseStudy, title: project.title, summary: project.summary}}
+      heading={{ label: inside.caseStudy, title: project.title, summary: project.summary }}
       actions={
         <>
           <Action href="/projects" text={inside.allProjects} />
-          {project.links.map(({href, label}) => <Action key={label} href={href} text={label} />)}
+          {project.links.map(({ href, label }) => (
+            <Action key={label} href={href} text={label} />
+          ))}
         </>
       }
     >
+      <Schema project={project} />
       {details.length > 0 && (
         <dl className="inside-facts">
           {details.map(([label, value]) => (
@@ -55,11 +64,16 @@ export default async function ProjectPage(props: Props) {
       )}
       <Picture image={project.cover} eager />
       <Chapters items={project.sections} />
-      {project.gallery.map((image) => <Picture key={image.src} image={image} />)}
+      {project.gallery.map((image) => (
+        <Picture key={image.src} image={image} />
+      ))}
       {projects.length > 1 && (
         <Link className="case-next" href={`/projects/${next.slug}`}>
           <span className="eyebrow">{inside.nextProject}</span>
-          <span>{next.title}<Arrow /></span>
+          <span>
+            {next.title}
+            <Arrow />
+          </span>
         </Link>
       )}
     </Page>

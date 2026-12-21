@@ -44,7 +44,9 @@ export function ripple(gpu: GPU, canvas: HTMLCanvasElement, src: string, wake: (
   const image = preview ?? new Image();
   const waves = new Float32Array(count * 4);
   let width: number, height: number;
-  let cursor = 0, delay = 0, ready = false;
+  let cursor = 0,
+    delay = 0,
+    ready = false;
   let sample: Point | undefined;
 
   function upload() {
@@ -95,7 +97,7 @@ export function ripple(gpu: GPU, canvas: HTMLCanvasElement, src: string, wake: (
         gpu.clear();
         return false;
       }
-      const ratio = (width / height) / (image.naturalWidth / image.naturalHeight);
+      const ratio = width / height / (image.naturalWidth / image.naturalHeight);
       shader.use();
       shader.sample("photo", texture);
       gl.uniform2f(shader.uniform("size"), width, height);

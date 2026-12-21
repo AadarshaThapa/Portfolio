@@ -13,13 +13,19 @@ export function PostList({ entries, featureFirst = false }: { entries: Post[]; f
         <Link className="post-feature" href={`/blogs/${first.slug}`}>
           <div>
             <span className="eyebrow">{inside.featured}</span>
-            <p className="inside-meta"><time dateTime={first.date}>{formatDate(first.date, true)}</time> · {first.minutes} {inside.minRead}</p>
+            <p className="inside-meta">
+              <time dateTime={first.date}>{formatDate(first.date, true)}</time> · {first.minutes}{" "}
+              {inside.minRead}
+            </p>
             <p className="inside-meta">{first.tags.join(" · ")}</p>
           </div>
           <div>
             <h2>{first.title}</h2>
             <p>{first.excerpt}</p>
-            <span className="line-link"><Roll text={inside.read} /><Arrow /></span>
+            <span className="line-link">
+              <Roll text={inside.read} />
+              <Arrow />
+            </span>
           </div>
         </Link>
       )}
@@ -28,11 +34,16 @@ export function PostList({ entries, featureFirst = false }: { entries: Post[]; f
           <Link key={post.slug} href={`/blogs/${post.slug}`}>
             <div className="inside-meta">
               <time dateTime={post.date}>{formatDate(post.date, true)}</time>
-              <span>{post.minutes} {inside.minRead}</span>
+              <span>
+                {post.minutes} {inside.minRead}
+              </span>
             </div>
             <h2>{post.title}</h2>
             <p>{post.excerpt}</p>
-            <span className="line-link"><Roll text={inside.read} /><Arrow /></span>
+            <span className="line-link">
+              <Roll text={inside.read} />
+              <Arrow />
+            </span>
           </Link>
         ))}
       </div>

@@ -24,7 +24,9 @@ vec2 backtrace() {
 }
 `;
 
-const advection = field + `
+const advection =
+  field +
+  `
 void main() {
   vec2 velocity = texture(flow, backtrace()).xy * exp(-dt * 0.78);
   if (radius > 0.) {
@@ -36,7 +38,9 @@ void main() {
   result = clamp(velocity, vec2(-540.), vec2(540.));
 }`;
 
-const differences = field + `
+const differences =
+  field +
+  `
 void main() {
   vec2 dx = textureOffset(flow, uv, ivec2(1,0)).xy -
             textureOffset(flow, uv, ivec2(-1,0)).xy;
@@ -57,7 +61,9 @@ void main() {
   pressure = (sum * decay - texture(divergence, uv).x) * 0.25;
 }`;
 
-const projection = field + `
+const projection =
+  field +
+  `
 uniform sampler2D p;
 uniform sampler2D curl;
 void main() {
@@ -71,7 +77,9 @@ void main() {
   result = texture(flow, uv).xy - gradient + spin * (dt * 4.5);
 }`;
 
-const pigment = field + `
+const pigment =
+  field +
+  `
 uniform sampler2D dye;
 uniform vec4 bloom;
 uniform float life;
@@ -89,7 +97,7 @@ void main() {
 
   if (radius > 0.) {
     vec2 p = relative(uv * size) / radius;
-    if (size.x < 520. && life > 4.) p.x *= 0.78;
+    if (size.x < 520. && life > 4.) p.x *= 0.94;
     float angle = atan(p.y, p.x) + phase;
     float edge = 1.0 + 0.18 * sin(3. * angle) + 0.12 * cos(5. * angle + phase)
                       + 0.07 * sin(8. * angle);
@@ -115,17 +123,24 @@ void main() {
 function buffers(gpu: GPU, width: number, height: number) {
   const length = Math.max(width, height);
   const scale = Math.min(0.24, 208 / length);
-  const w = Math.max(2, Math.round(width * scale)), h = Math.max(2, Math.round(height * scale));
+  const w = Math.max(2, Math.round(width * scale)),
+    h = Math.max(2, Math.round(height * scale));
   const flow = gpu.pair(w, h, 2);
   const pressure = gpu.pair(w, h, 1);
   const derivatives = gpu.target(w, h, 2);
   const dye = gpu.pair(w * 3, h * 3, 2);
-  return { flow, pressure, derivatives, dye, dispose() {
-    flow.dispose();
-    pressure.dispose();
-    derivatives.dispose();
-    dye.dispose();
-  } };
+  return {
+    flow,
+    pressure,
+    derivatives,
+    dye,
+    dispose() {
+      flow.dispose();
+      pressure.dispose();
+      derivatives.dispose();
+      dye.dispose();
+    },
+  };
 }
 
 type Drop = { start: Point; end: Point; radius: number; life: number; force: Point };
@@ -143,18 +158,25 @@ export function ink(gpu: GPU): Scene {
   let width: number, height: number;
   let drop: Drop | undefined;
   let center: Point;
-  let radius = 0, rate = 0, phase = 0, idle = 0;
+  let radius = 0,
+    rate = 0,
+    phase = 0,
+    idle = 0;
 
   function burst(at: Point, kind: "load" | "click" | "idle") {
     center = at;
-    const small = kind === "idle", first = kind === "load";
+    const small = kind === "idle",
+      first = kind === "load";
     const scale = Math.min(1.2, Math.max(0.78, height / 936));
-    const r = (small ? 29 : 56) * scale;
-    radius = (small ? 128 : first ? 435 : 324) * scale;
-    rate = small ? 2.85 : first ? 3.45 : 4.78;
+    const r = (small ? 29 : first ? 48 : 56) * scale;
+    radius = (small ? 128 : first ? 310 : 372) * scale;
+    rate = small ? 2.85 : first ? 3.05 : 4.95;
     phase = first ? (width < 520 ? 0.94 : 2.54) : Math.random() * Math.PI * 2;
     drop = {
-      start: at, end: at, radius: r, life: small ? 2.4 : first ? 4.9 : 3.15,
+      start: at,
+      end: at,
+      radius: r,
+      life: small ? 2.4 : first ? 4.9 : 3.15,
       force: { x: -18 * Math.sin(phase), y: 14 * Math.cos(phase) },
     };
     idle = first ? 4.45 : small ? 2.15 : 2.75;
@@ -184,12 +206,16 @@ export function ink(gpu: GPU): Scene {
       if (click) return burst(end, "click");
       if (drop && drop.life > 2.5) return;
       const start = drop?.start ?? previous;
-      const dx = end.x - start.x, dy = end.y - start.y;
+      const dx = end.x - start.x,
+        dy = end.y - start.y;
       const distance = Math.hypot(dx, dy);
       if (distance < 0.5) return;
       const factor = Math.min(3.55, 115 / distance);
       drop = {
-        start, end, radius: 28 + Math.min(distance, 35) * 0.58, life: 2.15,
+        start,
+        end,
+        radius: 28 + Math.min(distance, 35) * 0.58,
+        life: 2.15,
         force: { x: dx * factor, y: dy * factor },
       };
     },

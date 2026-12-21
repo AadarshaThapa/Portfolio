@@ -45,8 +45,13 @@ export function ArticleControls({ title }: { title: string }) {
     <>
       <progress ref={progress} className="article-progress" value={0} max={1} aria-label={inside.reading} />
       <div className="inside-links">
-        <button className="action" onClick={() => copy(url())}><Roll text={copied ? inside.copied : inside.copyLink} /></button>
-        <button className="action" onClick={share}><Roll text={inside.share} /><Arrow direction="up-right" /></button>
+        <button className="action" onClick={() => copy(url())}>
+          <Roll text={copied ? inside.copied : inside.copyLink} />
+        </button>
+        <button className="action" onClick={share}>
+          <Roll text={inside.share} />
+          <Arrow direction="up-right" />
+        </button>
       </div>
       {feedback}
     </>

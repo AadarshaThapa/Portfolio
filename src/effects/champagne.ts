@@ -22,7 +22,11 @@ void main() {
 }`;
 
 type Particle = Point & {
-  dx: number; dy: number; size: number; phase: number; life: number;
+  dx: number;
+  dy: number;
+  size: number;
+  phase: number;
+  life: number;
 };
 
 export function champagne(gpu: GPU): Scene {
@@ -39,7 +43,9 @@ export function champagne(gpu: GPU): Scene {
   const max = 650;
   const data = new Float32Array(4 * max);
   const particles: Particle[] = [];
-  let width: number, height: number, time = 0;
+  let width: number,
+    height: number,
+    time = 0;
   gl.bindVertexArray(vao);
   gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
   gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
@@ -51,8 +57,12 @@ export function champagne(gpu: GPU): Scene {
   function spawn(x: number, y: number, speed: number) {
     const phase = Math.random() * Math.PI * 2;
     particles.push({
-      x, y, phase, size: 2 + Math.random() * 6,
-      dx: Math.cos(phase) * speed, dy: Math.sin(phase) * speed,
+      x,
+      y,
+      phase,
+      size: 2 + Math.random() * 6,
+      dx: Math.cos(phase) * speed,
+      dy: Math.sin(phase) * speed,
       life: speed > 0 ? 0.6 + Math.random() : Infinity,
     });
   }
@@ -62,12 +72,13 @@ export function champagne(gpu: GPU): Scene {
       width = w;
       height = h;
       particles.length = 0;
-      const density = Math.min(max / 2, w * h / 5300);
+      const density = Math.min(max / 2, (w * h) / 5300);
       for (let i = 0; i < density; i++) spawn(Math.random() * w, Math.random() * h, 0);
     },
     stir({ x, y }, from, pressed) {
       for (const p of particles) {
-        const dx = p.x - x, dy = p.y - y;
+        const dx = p.x - x,
+          dy = p.y - y;
         const force = Math.exp(-(dx * dx + dy * dy) / 7500) * (pressed ? 4 : 0.13);
         p.dx += (dx + x - from.x) * force;
         p.dy += (dy + y - from.y) * force;

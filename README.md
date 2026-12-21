@@ -1,0 +1,93 @@
+# Aadarsha Thapa
+
+A portfolio for software engineering, data visualization and usability research. It uses the Next.js App Router, React, strict TypeScript, Tailwind, DM Sans through next/font, local MDX and original WebGL2 shaders. The app has no analytics, account system, external search API or delivery backend.
+
+Start with [profile.ts](src/content/profile.ts), then follow the [content guide](CONTENT-GUIDE.md). The CV portfolio is the default. Set `demoMode` to true for a separate example catalog.
+
+## Run locally
+
+Use Node 24 LTS or a compatible newer Node version and npm. On Windows, use `npm.cmd` and `npx.cmd` if PowerShell blocks the .ps1 wrappers.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the local homepage](http://localhost:3000). To run the production server, stop the development server first and use the following commands.
+
+```sh
+npm run build
+npm start -- -H 127.0.0.1 -p 3000
+```
+
+The development and production builds use webpack. Fonts, the PDF and artwork are local. Rebuild after changing data, flags or MDX because the pages and social preview are generated at build time. Dates use UTC calendar months. Ongoing durations and the copyright year refresh on rebuild.
+
+## Check a change
+
+```sh
+npx playwright install chromium
+npm run lint
+npm run typecheck
+npm run test:content
+npm run build
+npm test
+```
+
+The browser tests reuse a server on port 3000 or start a development server. Run `npm start` in a second terminal before `npm test` to test a specific production build. Set `TEST_ORIGIN` when testing a different local port. Test clipboard writes are intercepted inside Chromium. The tests never send an email.
+
+- The isolated tests render both content modes, missing information and zero, one and long-title projects. They also check search and structured data.
+- Browser tests cover keyboard use, desktop and mobile navigation, the project stage, content routes, filters, the viewer, the résumé, MDX, draft validation, themes, reduced motion and a WebGL-disabled browser.
+- The width checks cover 360, 390, 768, 1024, 1348, 1440 and 1920 CSS pixels. Mobile emulation uses a touch-enabled 390 × 844 context at device scale 2.
+
+## How the interaction works
+
+The initial document has usable text and links. A short head script reads local theme and motion preferences before paint. On a first visit, Paper is selected and the operating system controls reduced motion. The menu and search use modal dialogs. The orb matches terms against a local index of page titles, summaries, technology names and tags.
+
+The home page uses native scroll, CSS sticky positioning and GSAP ScrollTrigger. Disabling motion replaces the desktop stage with the same stacked list used on phones. WebGL loads after paint and renders on the GSAP ticker. Canvas visibility gates the renderer. Context loss, blocked WebGL and reduced motion leave the text and the underlying project images available. No Lenis instance or second rendering clock is needed.
+
+## Visual comparison
+
+The [decision log](docs/DECISIONS.md) records the measured layout, intentional differences and limits. Captures are local, ignored by Git, Vercel and Docker. Pass the public comparison origin at runtime. Keep its screenshots and metrics outside the deployed app.
+
+```sh
+npm run audit:visual -- "https://YOUR-REFERENCE-ORIGIN" 0 1234
+npm run audit:visual -- "http://127.0.0.1:3000" 1 1234
+```
+
+The second argument is a new round number. The third selects one or more groups, with 1 for the shell, 2 for work, 3 for lower sections and 4 for the inner page checks. A fourth argument such as `1348,390` narrows the viewports. Use the same widths in both runs. The harness captures Chromium videos, screenshots, DOM metrics and pixel differences under `audit/round-N`. A report needs a reference run in round 0. Inspect the unmasked captures to review animation, text changes and artwork.
+
+## Before going live
+
+1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. The PDF retains its original portfolio link. Replace that file if the link should point to the new domain.
+2. Keep `demoMode` false and set `profile.siteUrl` to the intended HTTPS origin. Until both conditions hold, robots disallows crawling, metadata requests no indexing, the sitemap is empty and JSON-LD is suppressed.
+3. Test the final URL, social previews, keyboard controls, copy actions, direct links and 404. The form prepares a message for the visitor’s own email app. Only the visitor can send it.
+
+## Vercel
+
+Push the reviewed source to your own Git repository. Import it as a [Next.js project on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs), select the project root, use npm and the build command `npm run build`, and keep the framework’s output directory. No keys are required. Check the preview before assigning your domain. Update `profile.siteUrl` and rebuild for the final hostname.
+
+## AWS
+
+A [Dockerfile](Dockerfile) is included for a Node deployment on Amazon ECS with Fargate. The commands below assume a Linux container runtime and a private ECR repository named `portfolio`. Hosting and registry charges can apply. No resources have been created.
+
+```sh
+docker build --platform linux/amd64 -t portfolio:local .
+docker run --rm -p 3000:3000 portfolio:local
+```
+
+After verifying the container, use your AWS CLI profile and replace the example values in this POSIX shell snippet.
+
+```sh
+REGION=us-east-1
+REGISTRY=YOUR_ACCOUNT_ID.dkr.ecr.$REGION.amazonaws.com
+TAG=$(git rev-parse --short HEAD)
+aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
+docker tag portfolio:local "$REGISTRY/portfolio:$TAG"
+docker push "$REGISTRY/portfolio:$TAG"
+```
+
+Follow the [ECR push instructions](https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html) and [Fargate setup guide](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/getting-started-fargate.html). Create a Linux x86-64 task definition using the tagged image, the task execution role for image pulls, and container port 3000. Create a service behind an HTTPS application load balancer. Use an IP target group with `/` as the health check and allow traffic to port 3000 from the load balancer security group. Point DNS at the load balancer and verify the domain. Roll back by selecting a previous task definition revision.
+
+## Static export
+
+Although the build prerenders pages, this configuration uses Next.js image optimization at request time. Serve it with Next or a compatible platform. For S3 with CloudFront, follow the [static export guide](https://nextjs.org/docs/app/guides/static-exports). Configure `output: "export"`, disable the default image optimizer or provide a static-compatible image loader, and set `dynamicParams = false` on the two slug routes. Keep their `generateStaticParams` functions and the static social image handler. Configure extensionless URL handling and the 404 at the host. Rebuild for each content change and test every direct URL before using that variant.

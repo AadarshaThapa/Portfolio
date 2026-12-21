@@ -17,11 +17,25 @@ export default function ContactPage() {
           <p>{email ? inquiry.draft : inquiry.unavailable}</p>
           {email.endsWith("@example.com") && <p>{inquiry.example}</p>}
           <dl>
-            {email && <div><dt className="inside-meta">{inside.email}</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
-            {location && <div><dt className="inside-meta">{inquiry.location}</dt><dd>{location}</dd></div>}
+            {email && (
+              <div>
+                <dt className="inside-meta">{inside.email}</dt>
+                <dd>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </dd>
+              </div>
+            )}
+            {location && (
+              <div>
+                <dt className="inside-meta">{inquiry.location}</dt>
+                <dd>{location}</dd>
+              </div>
+            )}
           </dl>
           <div className="inside-links">
-            {socials.map(({label,href}) => <Action key={label} href={href} text={label} />)}
+            {socials.map(({ label, href }) => (
+              <Action key={label} href={href} text={label} />
+            ))}
           </div>
         </section>
         {email && <ContactForm email={email} />}

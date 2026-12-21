@@ -19,15 +19,28 @@ export function ProjectList({ records }: { records: Tile[] }) {
           <Link key={project.slug} href={`/projects/${project.slug}`} className="project-row">
             {project.cover.src && (
               <div>
-                <Image src={project.cover.src} alt={project.cover.alt} fill sizes="(max-width: 767px) 92vw, 50vw" loading={index ? "lazy" : "eager"} />
+                <Image
+                  src={project.cover.src}
+                  alt={project.cover.alt}
+                  fill
+                  sizes="(max-width: 767px) 92vw, 50vw"
+                  loading={index ? "lazy" : "eager"}
+                />
               </div>
             )}
             <div>
-              <div className="inside-meta">{pad(records.indexOf(project) + 1)}　{project.categories.join(" · ")}</div>
+              <div className="inside-meta">
+                {pad(records.indexOf(project) + 1)}　{project.categories.join(" · ")}
+              </div>
               <h2>{project.title}</h2>
-              <p><Emphasis text={project.summary} /></p>
+              <p>
+                <Emphasis text={project.summary} />
+              </p>
               {project.stack.length > 0 && <div className="inside-meta">{project.stack.join("　")}</div>}
-              <span className="action"><Roll text={inside.caseStudy} /><Arrow /></span>
+              <span className="action">
+                <Roll text={inside.caseStudy} />
+                <Arrow />
+              </span>
             </div>
           </Link>
         ))}

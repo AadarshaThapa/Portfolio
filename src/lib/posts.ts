@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { type Artwork, visible } from "@/content/profile";
+import { type Artwork, demoMode, visible } from "@/content/profile";
 
 export interface Post {
   slug: string;
@@ -22,8 +22,12 @@ function load(filename: string): Post {
   const { title, date, excerpt, cover, tags = [], demo } = data;
   const published = new Date(date);
   if (
-    !title || !excerpt || !cover?.src || !cover?.alt ||
-    !Array.isArray(tags) || !Number.isFinite(published.getTime())
+    !title ||
+    !excerpt ||
+    !cover?.src ||
+    !cover?.alt ||
+    !Array.isArray(tags) ||
+    !Number.isFinite(published.getTime())
   ) {
     throw new Error(`Check title, date, excerpt, cover (src and alt) and tags in ${filename}`);
   }
@@ -47,6 +51,7 @@ export function getPosts(): Post[] {
     .filter((name) => name.endsWith(".mdx"))
     .map(load)
     .filter(visible)
+    .filter((post) => !demoMode || post.demo)
     .sort((a, b) => b.date.localeCompare(a.date));
 }
 

@@ -1,9 +1,32 @@
 import { type Experience } from "./experience";
-import { visible } from "./profile";
+import { demoMode, visible } from "./profile";
 
 export type Education = Experience;
 
-// TODO: replace with your own studies. Use role for a program or field of study.
+// Only the completion month was supplied for the graduate degree.
+const studies: Education[] = [
+  {
+    id: "wright-state",
+    role: "M.S. in Computer Science",
+    organization: "Wright State University",
+    start: "",
+    end: "2026-12",
+    highlights: ["Cumulative GPA of 4.0 out of 4.0."],
+    tools: [],
+  },
+  {
+    id: "kathmandu-university",
+    role: "B.E. in Computer Engineering",
+    organization: "Kathmandu University",
+    start: "2018-08",
+    end: "2023-05",
+    highlights: [
+      "Cumulative GPA of 3.51 out of 4.0.",
+      "Coursework included human-computer interaction, computer vision, computer graphics, databases and advanced algorithms.",
+    ],
+    tools: [],
+  },
+];
 const records: Education[] = [
   {
     id: "independent-study",
@@ -20,4 +43,6 @@ const records: Education[] = [
   },
 ];
 
-export const education = records.filter(visible).sort((a, b) => b.start.localeCompare(a.start));
+export const education = (demoMode ? records : studies)
+  .filter(visible)
+  .sort((a, b) => (b.end || b.start).localeCompare(a.end || a.start));

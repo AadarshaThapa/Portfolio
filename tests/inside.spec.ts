@@ -2,6 +2,9 @@ import { expect, test } from "@playwright/test";
 import { certifications } from "../src/content/certifications";
 import { projects } from "../src/content/projects";
 import { profile } from "../src/content/profile";
+import { education } from "../src/content/education";
+import { experience } from "../src/content/experience";
+import { creations } from "../src/content/creations";
 import { getPosts } from "../src/lib/posts";
 
 test.use({ reducedMotion: "reduce" });
@@ -11,7 +14,9 @@ test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
       value: {
-        writeText: async (value: string) => { document.body.dataset.testClipboard = value; },
+        writeText: async (value: string) => {
+          document.body.dataset.testClipboard = value;
+        },
       },
     });
   });
@@ -25,12 +30,13 @@ test("project filtering, direct case studies and next-project links follow the d
     await expect(page.locator(".inside-empty")).toBeVisible();
     return;
   }
-  const categories = new Set(projects.flatMap((project) => project.categories));
+  const categories = new Set(projects.flatMap((project) => project.categories).filter(Boolean));
   if (categories.size > 1) {
+    const [firstCategory] = categories;
     const category = page.locator(".inside-filters button").nth(1);
     await category.click();
     await expect(category).toHaveAttribute("aria-pressed", "true");
-    await expect(rows).toHaveCount(projects.filter((p) => p.categories.includes(projects[0].categories[0])).length);
+    await expect(rows).toHaveCount(projects.filter((p) => p.categories.includes(firstCategory)).length);
     await page.locator(".inside-filters button").first().click();
     await expect(rows).toHaveCount(projects.length);
   }
@@ -43,17 +49,73 @@ test("project filtering, direct case studies and next-project links follow the d
   else await expect(next).toHaveAttribute("href", `/projects/${projects[1].slug}`);
 });
 
+test("résumé, work history and education match the configured profile", async ({ page, request }) => {
+  await page.goto("/experience");
+  const rows = page.locator(".history article");
+  const records = [...experience, ...education];
+  await expect(rows).toHaveCount(records.length);
+  for (const [i, record] of records.entries()) {
+    await expect(rows.nth(i)).toContainText(record.role);
+    await expect(rows.nth(i)).toContainText(record.organization);
+  }
+  await expect(page.locator('main a[href="/certifications"]')).toHaveCount(certifications.length ? 1 : 0);
+  const download = page.locator("main a[download]");
+  if (profile.resume) {
+    await expect(download).toHaveAttribute("href", profile.resume);
+    if (profile.resume.startsWith("/") && !profile.resume.startsWith("//")) {
+      const file = await request.get(profile.resume);
+      expect(file.status()).toBe(200);
+      expect(file.headers()["content-type"]).toContain("application/pdf");
+      expect((await file.body()).subarray(0, 5).toString()).toBe("%PDF-");
+    }
+  } else {
+    await expect(download).toHaveCount(0);
+  }
+  await page.goto("/about");
+  const courses = page.locator(".history article");
+  await expect(courses).toHaveCount(education.length);
+  for (const [i, entry] of education.entries())
+    await expect(courses.nth(i)).toContainText(entry.organization);
+});
+
+test("creations index hides absent entries and actions", async ({ page }) => {
+  await page.goto("/creations");
+  const entries = page.locator(".creation-list article");
+  await expect(entries).toHaveCount(creations.length);
+  if (!creations.length) {
+    await expect(page.locator(".inside-empty")).toBeVisible();
+    await expect(page.locator(".creation-list")).toHaveCount(0);
+    return;
+  }
+  for (const [i, item] of creations.entries()) {
+    await expect(entries.nth(i)).toContainText(item.title);
+    const link = entries.nth(i).locator("a");
+    if (item.href) await expect(link).toHaveAttribute("href", item.href);
+    else await expect(link).toHaveCount(0);
+  }
+});
+
 test("credentials filter, keyboard preview, zoom and focus return", async ({ page }) => {
   await page.goto("/certifications");
   const cards = page.locator(".credential-grid article");
   await expect(cards).toHaveCount(certifications.length);
-  if (new Set(certifications.map((record) => record.category)).size > 1) {
+  if (!certifications.length) {
+    await expect(page.locator(".inside-empty")).toBeVisible();
+    await expect(page.locator(".inside-filters, .credential-open, .credential-dialog")).toHaveCount(0);
+    return;
+  }
+  const categories = new Set(certifications.map((record) => record.category).filter(Boolean));
+  if (categories.size > 1) {
+    const [firstCategory] = categories;
     await page.locator(".inside-filters button").nth(1).click();
-    await expect(cards).toHaveCount(certifications.filter((c) => c.category === certifications[0].category).length);
+    await expect(cards).toHaveCount(certifications.filter((c) => c.category === firstCategory).length);
     await page.locator(".inside-filters button").first().click();
   }
-  const first = certifications.find((entry) => entry.previews.length);
-  if (!first) return;
+  const first = certifications.find((entry) => entry.previews[0]?.src);
+  if (!first) {
+    await expect(page.locator(".credential-open")).toHaveCount(0);
+    return;
+  }
   const trigger = page.locator(".credential-open").first();
   await trigger.focus();
   await page.keyboard.press("Enter");
@@ -94,7 +156,10 @@ test("contact validates and copies locally, with no message submission", async (
   await expect(form.locator("[name=message]")).toBeFocused();
   await form.locator("[name=message]").fill("Test draft");
   await copy.click();
-  await expect(page.locator("body")).toHaveAttribute("data-test-clipboard", /Guest <guest@example.com>\s+Test draft/);
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-test-clipboard",
+    /Guest <guest@example.com>\s+Test draft/,
+  );
   await expect(page).toHaveURL(/\/contact$/);
 });
 
@@ -102,14 +167,21 @@ test("MDX links, highlighted code, table of contents, progress and copying", asy
   const posts = getPosts();
   await page.goto("/blogs");
   await expect(page.locator(".post-feature, .post-grid a")).toHaveCount(posts.length);
-  if (!posts.length) return;
-  await page.locator(".post-feature").click();
-  await expect(page.locator(".article-page h1")).toHaveText(posts[0].title);
-  if (posts[0].body.includes("```")) await expect(page.locator("#article pre [style]").first()).toBeVisible();
-  if (/^## /m.test(posts[0].body)) {
+  if (!posts.length) {
+    await expect(page.locator(".inside-empty")).toBeVisible();
+    await expect(page.locator("main article, main progress, .post-grid")).toHaveCount(0);
+    return;
+  }
+  const post = posts.find((p) => p.body.includes("```")) || posts[0];
+  await page.locator(`main a[href="/blogs/${post.slug}"]`).click();
+  await expect(page.locator(".article-page h1")).toHaveText(post.title);
+  if (post.body.includes("```")) await expect(page.locator("#article pre [style]").first()).toBeVisible();
+  if (/^## /m.test(post.body)) {
     await page.locator(".article-layout nav a").first().click();
     await expect(page).toHaveURL(/#section-1$/);
-    await expect.poll(() => page.locator("progress").evaluate((el: HTMLProgressElement) => el.value)).toBeGreaterThan(0);
+    await expect
+      .poll(() => page.locator("progress").evaluate((el: HTMLProgressElement) => el.value))
+      .toBeGreaterThan(0);
   }
   await page.locator(".article-layout button").first().click();
   await expect(page.locator("body")).toHaveAttribute("data-test-clipboard", page.url().split("#")[0]);

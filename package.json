@@ -9,10 +9,13 @@
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
     "audit:visual": "node scripts/audit.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:content": "node tests/content.mjs",
+    "format": "prettier --write src scripts tests playwright.config.ts"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
     "gray-matter": "^4.0.3",
     "gsap": "^3.15.1",
     "next": "^16.5.3",
@@ -33,6 +36,7 @@
     "lighthouse": "^13.9.1",
     "pixelmatch": "^8.0.0",
     "pngjs": "^7.0.0",
+    "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

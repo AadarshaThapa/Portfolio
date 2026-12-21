@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+<title>Computer Science | Academic summary</title>
+<rect width="1600" height="1000" fill="#142e2d"/>
+<defs><clipPath id="window"><rect x="0" y="145" width="1600" height="667"/></clipPath></defs>
+<g clip-path="url(#window)" fill="none" stroke="#c3e17c" stroke-width="3">
+<ellipse cx="1280" cy="440" rx="118" ry="210" transform="rotate(0 1280 440)"/>
+<ellipse cx="1286" cy="440" rx="127" ry="215" transform="rotate(2.6 1280 440)"/>
+<ellipse cx="1292" cy="440" rx="136" ry="220" transform="rotate(5.2 1280 440)"/>
+<ellipse cx="1298" cy="440" rx="145" ry="225" transform="rotate(7.800000000000001 1280 440)"/>
+<ellipse cx="1304" cy="440" rx="154" ry="230" transform="rotate(10.4 1280 440)"/>
+<ellipse cx="1310" cy="440" rx="163" ry="235" transform="rotate(13 1280 440)"/>
+<ellipse cx="1316" cy="440" rx="172" ry="240" transform="rotate(15.600000000000001 1280 440)"/>
+<ellipse cx="1322" cy="440" rx="181" ry="245" transform="rotate(18.2 1280 440)"/>
+<ellipse cx="1328" cy="440" rx="190" ry="250" transform="rotate(20.8 1280 440)"/>
+<ellipse cx="1334" cy="440" rx="199" ry="255" transform="rotate(23.400000000000002 1280 440)"/>
+<ellipse cx="1340" cy="440" rx="208" ry="260" transform="rotate(26 1280 440)"/>
+<ellipse cx="1346" cy="440" rx="217" ry="265" transform="rotate(28.6 1280 440)"/>
+<ellipse cx="1352" cy="440" rx="226" ry="270" transform="rotate(31.200000000000003 1280 440)"/>
+<ellipse cx="1358" cy="440" rx="235" ry="275" transform="rotate(33.800000000000004 1280 440)"/>
+<ellipse cx="1364" cy="440" rx="244" ry="280" transform="rotate(36.4 1280 440)"/>
+<ellipse cx="1370" cy="440" rx="253" ry="285" transform="rotate(39 1280 440)"/>
+<ellipse cx="1376" cy="440" rx="262" ry="290" transform="rotate(41.6 1280 440)"/>
+<ellipse cx="1382" cy="440" rx="271" ry="295" transform="rotate(44.2 1280 440)"/>
+<ellipse cx="1388" cy="440" rx="280" ry="300" transform="rotate(46.800000000000004 1280 440)"/>
+<ellipse cx="1394" cy="440" rx="289" ry="305" transform="rotate(49.4 1280 440)"/>
+<ellipse cx="1400" cy="440" rx="298" ry="310" transform="rotate(52 1280 440)"/>
+<ellipse cx="1406" cy="440" rx="307" ry="315" transform="rotate(54.6 1280 440)"/>
+<ellipse cx="1412" cy="440" rx="316" ry="320" transform="rotate(57.2 1280 440)"/>
+<ellipse cx="1418" cy="440" rx="325" ry="325" transform="rotate(59.800000000000004 1280 440)"/>
+<ellipse cx="1424" cy="440" rx="334" ry="330" transform="rotate(62.400000000000006 1280 440)"/>
+<ellipse cx="1430" cy="440" rx="343" ry="335" transform="rotate(65 1280 440)"/>
+<ellipse cx="1436" cy="440" rx="352" ry="340" transform="rotate(67.60000000000001 1280 440)"/>
+<ellipse cx="1442" cy="440" rx="361" ry="345" transform="rotate(70.2 1280 440)"/>
+<ellipse cx="1448" cy="440" rx="370" ry="350" transform="rotate(72.8 1280 440)"/>
+<ellipse cx="1454" cy="440" rx="379" ry="355" transform="rotate(75.4 1280 440)"/>
+<ellipse cx="1460" cy="440" rx="388" ry="360" transform="rotate(78 1280 440)"/>
+<ellipse cx="1466" cy="440" rx="397" ry="365" transform="rotate(80.60000000000001 1280 440)"/>
+<ellipse cx="1472" cy="440" rx="406" ry="370" transform="rotate(83.2 1280 440)"/>
+<ellipse cx="1478" cy="440" rx="415" ry="375" transform="rotate(85.8 1280 440)"/>
+<ellipse cx="1484" cy="440" rx="424" ry="380" transform="rotate(88.4 1280 440)"/>
+<ellipse cx="1490" cy="440" rx="433" ry="385" transform="rotate(91 1280 440)"/>
+<ellipse cx="1496" cy="440" rx="442" ry="390" transform="rotate(93.60000000000001 1280 440)"/>
+<ellipse cx="1502" cy="440" rx="451" ry="395" transform="rotate(96.2 1280 440)"/>
+</g>
+<g font-family="Arial,sans-serif" fill="#efefda">
+<g font-size="30" letter-spacing="5"><text x="78" y="98">EDUCATION SUMMARY</text><text x="1522" y="98" text-anchor="end">DEC 2026</text></g>
+<path d="M78 143H1522M78 814H1522" stroke="#efefda" stroke-width="2"/>
+<text x="63" y="521" letter-spacing="-14" font-size="298">M.S.</text>
+<text x="78" y="664" letter-spacing="-3.5" font-size="80">Computer Science</text>
+<text x="78" y="920" font-size="45">Wright State University</text><text x="1522" y="920" text-anchor="end" font-size="40">GPA 4.00 / 4.00</text>
+</g></svg>

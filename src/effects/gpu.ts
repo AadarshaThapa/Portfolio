@@ -79,8 +79,7 @@ export class GPU {
       },
       draw(target?: Target) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, target?.framebuffer ?? null);
-        gl.viewport(0, 0, target?.width ?? gl.drawingBufferWidth,
-          target?.height ?? gl.drawingBufferHeight);
+        gl.viewport(0, 0, target?.width ?? gl.drawingBufferWidth, target?.height ?? gl.drawingBufferHeight);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };
@@ -119,10 +118,19 @@ export class GPU {
     let read = this.target(width, height, channels);
     let write = this.target(width, height, channels);
     return {
-      get texture() { return read.texture; },
-      get destination() { return write; },
-      swap() { [read, write] = [write, read]; },
-      dispose() { read.dispose(); write.dispose(); },
+      get texture() {
+        return read.texture;
+      },
+      get destination() {
+        return write;
+      },
+      swap() {
+        [read, write] = [write, read];
+      },
+      dispose() {
+        read.dispose();
+        write.dispose();
+      },
     };
   }
 }

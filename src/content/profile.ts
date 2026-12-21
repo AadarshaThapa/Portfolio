@@ -1,5 +1,5 @@
-// TODO: switch this off after adding your own records. Only items marked demo are hidden.
-export const demoMode: boolean = true;
+// Set true for the fictional design preview. Keep false for the CV portfolio.
+export const demoMode: boolean = false;
 
 export type Artwork = { src: string; alt: string };
 export type Resource = { label: string; href: string };
@@ -65,22 +65,59 @@ export const profile: Profile = {
   get name() {
     return [this.firstName, this.lastName].filter(Boolean).join(" ");
   },
-  roles: [
-    ["Full Stack", "Engineer"],
-    ...(demoMode ? [["Creative", "Developer"] as [string, string]] : []),
-  ],
-  // TODO: fill the empty values after each colon. Switch off demoMode to see them.
-  position: demoMode ? example.position : "",
-  company: "",
-  location: demoMode ? example.location : "",
-  pitch: demoMode ? example.pitch : "",
-  bio: demoMode ? example.bio : [], // **emphasis** is supported in paragraphs.
-  journey: demoMode ? example.journey : [],
-  portrait: demoMode ? example.portrait : { src: "", alt: "" },
-  resume: "",
-  email: demoMode ? example.email : "",
-  socials: [], // e.g. { label: "GitHub", href: "https://github.com/your-username" }
-  siteUrl: "",
+  roles: demoMode
+    ? [
+        ["Full Stack", "Engineer"],
+        ["Creative", "Developer"],
+      ]
+    : [
+        ["Full Stack", "Engineer"],
+        ["Data", "Visualization"],
+        ["Software", "Engineer"],
+      ],
+  position: demoMode ? example.position : "Software engineer · Data visualization",
+  company: "", // Neither CV lists a current employer.
+  location: demoMode ? example.location : "Fairborn, Ohio",
+  pitch: demoMode
+    ? example.pitch
+    : "I build web applications that help people explore data. My work ranges from D3.js dashboards for live reports to interactive maps of the connections between genes.",
+  bio: demoMode
+    ? example.bio
+    : [
+        "I’m a **software engineer** in Fairborn, Ohio. At Procit B.V., I built a web application that turned form responses into custom reports and developed interactive dashboards with D3.js.",
+        "My research at **Kathmandu University** focused on how people use web interfaces. That question still shapes how I design charts, from the labels on a graph to the feedback after a click.",
+      ],
+  journey: demoMode
+    ? example.journey
+    : [
+        {
+          title: "An interface under observation",
+          body: "At Kathmandu University, I studied computer engineering and worked on a research project about usability. We looked at a deceptively simple question. When someone opens a web application, how do they know what they can do next?\n\nI reviewed existing applications, led cognitive walkthroughs and heuristic evaluations, and collected feedback through a survey. In a walkthrough, even a small pause between clicking a button and seeing a response deserves attention. The person using the page has to decide whether to wait or try again.",
+        },
+        {
+          title: "From a form to a report",
+          body: "I joined Procit B.V. as a software engineer in June 2023. I worked on a progressive web app for dynamic forms, reports and dashboards. The job took me through the whole application, from APIs connecting the database to the browser to the D3.js views that displayed incoming data.\n\nA form and a dashboard offer two views of the same information. Someone entering a response needs to know the app received it. Someone reading a report needs to know what that response changed.",
+        },
+        {
+          title: "Making dense data readable",
+          body: "I also built interactive tools for viewing biological data. In a separate project on gene regulatory networks, the challenge was how to show many connections at once without burying the viewer in labels. I built a force-directed graph with color and hover interactions.\n\nThat work brought together two parts of computer engineering that interest me most. One is the performance of software as the data grows. The other is the experience of trying to understand what appears on screen.",
+        },
+        {
+          title: "Computer science in Ohio",
+          body: "My studies continued at Wright State University in Ohio, where my graduate work focused on computer science. My projects have also included an online learning platform for students in Nepal, image classification, and visualizations of protein structures.\n\nAcross those projects, I keep coming back to a practical question. What would help a person understand this result well enough to decide what to do next?",
+        },
+      ],
+  // TODO: replace this original placeholder illustration with your portrait.
+  portrait: example.portrait,
+  resume: demoMode ? "" : "/Aadarsha-Thapa-CV.pdf",
+  email: demoMode ? example.email : "thapaaadarsha73@gmail.com",
+  socials: demoMode
+    ? []
+    : [
+        { label: "LinkedIn", href: "https://www.linkedin.com/in/aadarshathapa/" },
+        { label: "GitHub", href: "https://github.com/AadarshaThapa" },
+      ],
+  siteUrl: "", // TODO: enter the final HTTPS origin before enabling indexing.
 };
 
 export function visible<T extends { demo?: boolean }>(record: T) {

@@ -21,11 +21,17 @@ export default function AboutPage() {
       <div className="inside-bio">
         <Picture image={profile.portrait} portrait />
         <div>
-          {profile.bio.map((text) => <p key={text}><Emphasis text={text} /></p>)}
+          {profile.bio.map((text) => (
+            <p key={text}>
+              <Emphasis text={text} />
+            </p>
+          ))}
           <div className="inside-links">
             {profile.email && <Action href={`mailto:${profile.email}`} text={inside.email} />}
             {profile.journey.length > 0 && <Action href="/journey" text={inside.fullStory} />}
-            {profile.socials.map(({href,label}) => <Action key={label} href={href} text={label} />)}
+            {profile.socials.map(({ href, label }) => (
+              <Action key={label} href={href} text={label} />
+            ))}
           </div>
         </div>
       </div>

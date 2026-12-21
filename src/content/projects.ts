@@ -1,4 +1,5 @@
-import { type Artwork, type Chapter, type Resource, visible } from "./profile";
+import { caseStudies } from "./case-studies";
+import { type Artwork, type Chapter, type Resource, visible, demoMode } from "./profile";
 
 export interface Project {
   slug: string;
@@ -29,9 +30,15 @@ const records: Project[] = [
     status: "Concept",
     summary:
       "A **field guide for day hikes** that puts the climb, the terrain and the last train home on a single page.",
-    cover: { src: "/art/northline.webp", alt: "Orange sun over layered mountain ridges on the Northline trail guide" },
+    cover: {
+      src: "/art/northline.webp",
+      alt: "Orange sun over layered mountain ridges on the Northline trail guide",
+    },
     gallery: [
-      { src: "/art/northline-detail.webp", alt: "Elevation profile with distance and height checkpoints along the ridge" },
+      {
+        src: "/art/northline-detail.webp",
+        alt: "Elevation profile with distance and height checkpoints along the ridge",
+      },
     ],
     stack: ["TypeScript", "React", "SVG"],
     links: [],
@@ -73,9 +80,15 @@ const records: Project[] = [
     status: "Prototype",
     summary:
       "A **listening room for field recordings**. Turn a dial to move from the sound of rain on a roof to a train pulling away.",
-    cover: { src: "/art/bandscan.webp", alt: "Blue Bandscan radio interface with a circular tuning dial and a waveform" },
+    cover: {
+      src: "/art/bandscan.webp",
+      alt: "Blue Bandscan radio interface with a circular tuning dial and a waveform",
+    },
     gallery: [
-      { src: "/art/bandscan-detail.webp", alt: "Audio cue sheet for a set of recordings with marked passages" },
+      {
+        src: "/art/bandscan-detail.webp",
+        alt: "Audio cue sheet for a set of recordings with marked passages",
+      },
     ],
     stack: ["Web Audio", "TypeScript", "Canvas"],
     links: [],
@@ -117,9 +130,15 @@ const records: Project[] = [
     status: "Concept",
     summary:
       "A **portable type specimen** for trying out a paragraph at different widths, weights and sizes before it goes into a layout.",
-    cover: { src: "/art/formbook.webp", alt: "Oversized black letterforms and fine guides on a yellow type specimen" },
+    cover: {
+      src: "/art/formbook.webp",
+      alt: "Oversized black letterforms and fine guides on a yellow type specimen",
+    },
     gallery: [
-      { src: "/art/formbook-detail.webp", alt: "A specimen of uppercase and lowercase letters with adjustable type settings" },
+      {
+        src: "/art/formbook-detail.webp",
+        alt: "A specimen of uppercase and lowercase letters with adjustable type settings",
+      },
     ],
     stack: ["CSS", "TypeScript", "Font Loading API"],
     links: [],
@@ -161,9 +180,15 @@ const records: Project[] = [
     status: "Concept",
     summary:
       "A **garden journal** that keeps sowing dates, handwritten observations and the first signs of growth in one seasonal record.",
-    cover: { src: "/art/seedtime.webp", alt: "Green botanical illustration beside the Seedtime planting calendar" },
+    cover: {
+      src: "/art/seedtime.webp",
+      alt: "Green botanical illustration beside the Seedtime planting calendar",
+    },
     gallery: [
-      { src: "/art/seedtime-detail.webp", alt: "Planting calendar with separate sowing, thinning and harvest windows" },
+      {
+        src: "/art/seedtime-detail.webp",
+        alt: "Planting calendar with separate sowing, thinning and harvest windows",
+      },
     ],
     stack: ["SQLite", "Next.js", "TypeScript"],
     links: [],
@@ -205,9 +230,15 @@ const records: Project[] = [
     status: "Concept",
     summary:
       "A **digital reading shelf** for small print runs, with a close look at the paper, binding and type inside each issue.",
-    cover: { src: "/art/offset.webp", alt: "Coral and cream printed book covers arranged on the Offset reading shelf" },
+    cover: {
+      src: "/art/offset.webp",
+      alt: "Coral and cream printed book covers arranged on the Offset reading shelf",
+    },
     gallery: [
-      { src: "/art/offset-detail.webp", alt: "Two-page zine spread with a geometric print and a column of text" },
+      {
+        src: "/art/offset-detail.webp",
+        alt: "Two-page zine spread with a geometric print and a column of text",
+      },
     ],
     stack: ["React", "MDX", "CSS Grid"],
     links: [],
@@ -286,4 +317,4 @@ const records: Project[] = [
   },
 ];
 
-export const projects = records.filter(visible);
+export const projects = (demoMode ? records : caseStudies).filter(visible);

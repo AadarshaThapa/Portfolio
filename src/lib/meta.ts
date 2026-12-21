@@ -9,7 +9,16 @@ export function pageMeta(
   description = words.description,
   image?: string,
 ): Metadata {
-  const images = [new URL(image || "/social", base).href];
+  const images = image
+    ? [new URL(image, base).href]
+    : [
+        {
+          url: new URL("/social", base).href,
+          width: 1200,
+          height: 630,
+          alt: [profile.name, profile.roles[0]?.join(" ")].filter(Boolean).join(" — "),
+        },
+      ];
   return {
     title,
     description,

@@ -43,6 +43,7 @@ Copy images into `public/art/`. Write paths from the public root, so `public/art
 | Use | Supplied dimensions | Editing advice |
 | --- | --- | --- |
 | Portrait | 895 × 1120 | The homepage and About page share `public/art/dp.webp`. Use a 4∶5 image and update `portrait.src` and `portrait.alt` in the profile. |
+| Default link preview | 1200 × 630 | `src/app/social/route.tsx` pairs the 4∶5 illustration in `src/app/social/portrait.svg` with the name and first role from the profile. Preview it at [`/social`](http://127.0.0.1:3000/social). The browser tab uses `src/app/icon.svg` separately. |
 | Project covers, gallery, creations and posts | 1900 × 1000 | Keep the subject within the central 1600 × 1000 for 16∶10 previews. Project and post covers also serve as social previews. |
 | Credential pages | 1600 × 1000 | Supply a sharp image for zoom. Use the full document in the viewer. Redact private details before saving the file. |
 | Résumé and credential documents | PDF | Edit [the LaTeX source](resume/Aadarsha-Thapa-CV.tex). Run `npm run resume:build` to refresh the public download and a separate copy in `output/pdf/`. Change `profile.resume` if you change the path. |

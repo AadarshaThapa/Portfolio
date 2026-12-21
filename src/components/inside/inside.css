@@ -92,6 +92,7 @@
 }
 .inside-filters button {
   min-height: 40px;
+  min-width: 88px;
   text-transform: inherit;
   font-size: inherit;
   font-weight: 500;

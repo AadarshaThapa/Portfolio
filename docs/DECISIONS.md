@@ -47,4 +47,29 @@ The local captures use the same Chromium dimensions as the public comparison. Ro
 
 The tests cover seven widths, keyboard interaction, focus return, preferences, MDX, filters, direct routes, PDF access, search, a missing route and WebGL fallback. The isolated tests also exercise absent sections and zero, one and very long project titles. The clipboard is intercepted in the browser tests. No outbound inquiry was sent.
 
+### CV build measurements
+
+The full round eight comparison used the original reference with a second phone pass for the portrait, experience, writing, footer and credential grid and viewer. The second pass waited longer after wheel corrections because Chromium had sometimes stopped hundreds of pixels above those sections. The original frames remain in round zero. Round nine repeats the inner-page checks. Each homepage phase has a dedicated earlier round and five shared passes. The inner pages have six comparison runs starting at round four. Some early captures timed out or covered a subset of the interactions.
+
+| Viewport | H1 x, y | H1 width × height | Intro font | Initial masked difference | First work difference | Credentials header difference |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1348 × 936 | 53.91, 376.91 | 1240.19 × 259.66 | 43.136 px | 0.362% | 1.733% | 3.478% |
+| 1920 × 1080 | 56, 411.86 | 1808 × 344 | 48 px | 5.326% | 1.626% | 3.031% |
+| 390 × 844 | 20, 384.88 | 350 × 84.5 | 24 px | 2.467% | 5.897% | 4.905% |
+
+All three H1 and intro boxes matched the reference to the recorded precision. The first work preview differed vertically by 0.01 px at 1348 and 0.02 px at 1920. Its desktop width and height matched both times. On mobile the first preview sits 110 px higher because the filters are on the project index. The mobile degree preview starts 48 px higher because its filters wrap to fewer lines. These differences are intentional. Overall 53 of 65 masked comparisons were below 5%. This count measures pixels only. Real text lengths, menu behavior, theme blending, changing roles and differing numbers of records all affect the result.
+
+After recalibration the first and third selectors landed at 4015 and 7759 px in the desktop check. The skills band moved at 38.6 px/s over a 1.5 s sample with WebGL disabled. The mobile panel and link durations matched their samples. The letter roll matched both duration and stagger. The intro showed 1, 6, 12, 18 and 24 fully opaque words out of 25 at the five scroll samples. The last sample was 1 px short of the end and the final word had reached .986 opacity.
+
+### Test and Lighthouse results
+
+Formatting, ESLint, Next type generation, TypeScript, six content tests, the production build and seventeen Playwright tests passed. Two of the browser tests check that the page can be read before hydration and with increased contrast.
+
+| Local production homepage | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Desktop | 100 | 96 | 100 | 69 |
+| Mobile | 91 | 96 | 100 | 69 |
+
+These are single Lighthouse runs. An earlier build measured 95 for mobile performance. The comparison is sensitive to load. Lighthouse flagged low contrast on the words awaiting their scroll reveal. Increased contrast, forced colors and motion off leave those words fully visible. The SEO failure is crawlability. The preview intentionally blocks indexing until a real public URL is configured with demo mode off. Recheck the deployed origin after configuring it.
+
 These are Chromium measurements including software WebGL and touch emulation. Physical phones, native Safari, Firefox, production hosting, container startup and a real email client remain unverified. A live role transition, the number and length of records, and differences in scroll settling affect the pixel comparisons. In particular the mobile reference sometimes stopped above the requested lower section. A broad selector also found unrelated offscreen dialog and grain elements. The reports retain these raw readings. The later reports add opaque sRGB ΔE76 and checks for matched timing groups. Blended pixels, every animation frame, GPU behavior and exact easing during scroll remain visual estimates. Some stages exceed tolerance.

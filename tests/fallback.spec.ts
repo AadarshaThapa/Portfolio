@@ -1,7 +1,40 @@
 import { test, expect } from "@playwright/test";
 import { words } from "../src/content/labels";
 import { profile } from "../src/content/profile";
+import { projects } from "../src/content/projects";
 test.use({ launchOptions: { args: ["--disable-webgl"] } });
+
+test.describe("before hydration", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the initial document exposes the introduction and working case links", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "off");
+    await expect(page.locator("#top h1")).toBeVisible();
+    if (profile.pitch.trim()) {
+      await expect(page.locator("#intro p")).toHaveText(profile.pitch);
+      await expect(page.locator("#intro span").last()).toHaveCSS("opacity", "1");
+    }
+    const featured = projects.filter((p) => p.featuredOrder != null);
+    await expect(page.locator("#work-mobile article")).toHaveCount(featured.length);
+    if (featured.length) {
+      const first = page.locator("#work-mobile article a").first();
+      const destination = await first.getAttribute("href");
+      await first.click();
+      await expect(page).toHaveURL(destination!);
+    }
+  });
+});
+
+test("increased contrast exposes the full pitch with motion on", async ({ page }) => {
+  test.skip(!profile.pitch.trim());
+  await page.emulateMedia({ contrast: "more", reducedMotion: "no-preference" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
+  const end = page.locator("#intro p span").last();
+  await expect(end).toHaveAttribute("style", /opacity/);
+  await expect(end).toHaveCSS("opacity", "1");
+});
+
 test("keyboard navigation, Escape, scrolled menu and local search", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#top h1")).toBeVisible();

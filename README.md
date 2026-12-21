@@ -56,6 +56,8 @@ npm run audit:visual -- "http://127.0.0.1:3000" 1 1234
 
 The second argument is a new round number. The third selects one or more groups, with 1 for the shell, 2 for work, 3 for lower sections and 4 for the inner page checks. A fourth argument such as `1348,390` narrows the viewports. Use the same widths in both runs. The harness captures Chromium videos, screenshots, DOM metrics and pixel differences under `audit/round-N`. A report needs a reference run in round 0. Inspect the unmasked captures to review animation, text changes and artwork.
 
+Set `REFERENCE_ROUND` to compare against a different saved baseline. Set `PARALLEL_AUDIT=1` to run local viewports concurrently. For timing and Lighthouse measurements, run one browser at a time on an idle machine. The last full comparison is in `audit/round-8/report.md` on the original workstation.
+
 ## Before going live
 
 1. Review [the checklist](CONTENT-GUIDE.md#before-publishing), including the downloadable PDF, email and outbound links. The PDF retains its original portfolio link. Replace that file if the link should point to the new domain.

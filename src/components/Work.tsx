@@ -173,7 +173,8 @@ export default function Work() {
     <>
       <Stage items={selected} />
       <section id="work-mobile">
-        <h2 className="eyebrow">{words.selected}</h2>
+        <div className="eyebrow">{words.selected}</div>
+        <h2>{words.workTitle}</h2>
         {selected.map((p, i) => (
           <article key={p.slug}>
             <Link href={href(p)}>

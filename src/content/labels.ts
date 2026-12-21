@@ -18,6 +18,7 @@ export const words = {
   closeSearch: "Close search",
   scroll: "Scroll",
   selected: "Selected work",
+  workTitle: "Applications & visualizations",
   cases: "View case study",
   projects: "All projects",
   skills: "Capabilities",

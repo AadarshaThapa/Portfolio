@@ -112,10 +112,12 @@ const run = async (width) => {
     }
     await rest(1000);
     // Align the stage after any browser rounding or smooth scrolling.
-    for (let attempt = 0; attempt < 3; attempt++) {
-      if (Math.abs(target - (await p.evaluate(() => scrollY))) <= 2) break;
-      await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), target);
-      await rest(500);
+    for (let attempt = 0; attempt < 4; attempt++) {
+      const remaining = target - (await p.evaluate(() => scrollY));
+      if (Math.abs(remaining) <= 2) break;
+      if (mobile && attempt > 0) await p.mouse.wheel(0, Math.round(remaining));
+      else await p.evaluate((y) => window.scrollTo({ top: y, behavior: "instant" }), target);
+      await rest(mobile ? 1600 : 500);
     }
   }
   async function at(selector, offset = 0) {
@@ -305,4 +307,4 @@ if (local && process.env.PARALLEL_AUDIT === "1") {
   for (const w of sizes.split(",")) await capture(w);
 }
 await browser.close();
-if (local) compare(dir, path.join("audit", "round-0", "reference"));
+if (local) compare(dir, path.join("audit", "round-" + (process.env.REFERENCE_ROUND || "0"), "reference"));

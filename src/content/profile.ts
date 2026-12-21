@@ -80,7 +80,7 @@ export const profile: Profile = {
   location: demoMode ? example.location : "Fairborn, Ohio",
   pitch: demoMode
     ? example.pitch
-    : "I build web applications that help people explore data. My work ranges from D3.js dashboards for live reports to interactive maps of the connections between genes.",
+    : "I build web applications that help people explore data. My work ranges from D3.js dashboards for live reports to interactive maps of gene regulatory networks.",
   bio: demoMode
     ? example.bio
     : [

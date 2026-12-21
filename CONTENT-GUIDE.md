@@ -2,7 +2,7 @@
 
 Start in [src/content/profile.ts](src/content/profile.ts). Search for `export const profile`. The site opens with Aadarsha’s CV material and `demoMode = false`. Set that flag to true to see the fictional preview with six different projects, five example roles, twelve sample credentials and three example posts. Switch back to false and rebuild before publishing.
 
-The profile combines the two supplied CVs. The more recent version supplies the research title, education dates, public email and social links. The older CV adds E-Learn Nepal, research and tools. The [one-page résumé](resume/Aadarsha-Thapa-CV.tex) also includes the updated technical skills, Raleigh-Durham location and selected Wright State coursework. Both source CVs remain unchanged. The portrait is a placeholder illustration.
+The profile combines the two supplied CVs. The more recent version supplies the research title, education dates, public email and social links. The older CV adds E-Learn Nepal, research and tools. The [one-page résumé](resume/Aadarsha-Thapa-CV.tex) also includes the updated technical skills, Raleigh-Durham location and selected Wright State coursework. Both source CVs remain unchanged.
 
 ## First edits
 
@@ -42,7 +42,7 @@ Copy images into `public/art/`. Write paths from the public root, so `public/art
 
 | Use | Supplied dimensions | Editing advice |
 | --- | --- | --- |
-| Portrait | 960 × 1200 | Use a 4∶5 image. Set `portrait.src` and describe the new image in `portrait.alt`. |
+| Portrait | 895 × 1120 | The homepage and About page share `public/art/dp.webp`. Use a 4∶5 image and update `portrait.src` and `portrait.alt` in the profile. |
 | Project covers, gallery, creations and posts | 1900 × 1000 | Keep the subject within the central 1600 × 1000 for 16∶10 previews. Project and post covers also serve as social previews. |
 | Credential pages | 1600 × 1000 | Supply a sharp image for zoom. Use the full document in the viewer. Redact private details before saving the file. |
 | Résumé and credential documents | PDF | Edit [the LaTeX source](resume/Aadarsha-Thapa-CV.tex). Run `npm run resume:build` to refresh the public download and a separate copy in `output/pdf/`. Change `profile.resume` if you change the path. |
@@ -121,7 +121,7 @@ Second-level headings populate the table of contents. Add a language after the o
 
 ## Before publishing
 
-- [ ] Keep `demoMode` false. Replace the illustration with a personal portrait when ready. Review the three newly drafted notes, their dates, all six case studies and the illustrated education summaries. They are new writing and artwork for this portfolio. Demo assets remain in public/art until removed.
+- [ ] Keep `demoMode` false. Review the three newly drafted notes, their dates, all six case studies and the illustrated education summaries. They are new writing and artwork for this portfolio. Demo assets remain in public/art until removed.
 - [ ] Confirm the first role, all names, dates, qualifications, responsibilities and links. Remove any link to a demo case study. Check that private details have been removed from previews, PDFs and file metadata.
 - [ ] Set `siteUrl`, review the site description and inspect social previews, canonical URLs, sitemap and robots output. Both demo mode and a blank site URL turn indexing off.
 - [ ] Verify the recipient in a local draft and test the copy alternative. The form opens an email app. The visitor sends the draft there. No delivery service is configured.

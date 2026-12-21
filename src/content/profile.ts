@@ -106,8 +106,12 @@ export const profile: Profile = {
           body: "At Wright State University in Ohio, I studied AI, data science and information retrieval as part of my master’s in computer science. My coursework in algorithms for biological data connects closely to my work on gene networks and protein structures.\n\nWhen I build a visualization, I keep coming back to a practical question. What would help someone understand the result well enough to decide what to do next?",
         },
       ],
-  // TODO: replace this original placeholder illustration with your portrait.
-  portrait: example.portrait,
+  portrait: demoMode
+    ? example.portrait
+    : {
+        src: "/art/dp.webp",
+        alt: "Illustration of Aadarsha Thapa in profile, facing right against a pale circle",
+      },
   resume: demoMode ? "" : "/Aadarsha-Thapa-CV.pdf",
   email: demoMode ? example.email : "thapaaadarsha73@gmail.com",
   socials: demoMode

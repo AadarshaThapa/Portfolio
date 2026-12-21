@@ -13,7 +13,7 @@ const studies: Education[] = [
     end: "2026-12",
     highlights: [
       "CGPA 4.0/4.0.",
-      "Selected coursework included AI, Data Science, Information Retrieval, Distributed Computing, Algorithm Design and Analysis, and Algorithms for Biological Data.",
+      "Coursework: AI, Data Science, Information Retrieval, Distributed Computing, Algorithm Design and Analysis, and Algorithms for Biological Data.",
     ],
     tools: [],
   },
@@ -25,7 +25,7 @@ const studies: Education[] = [
     end: "2023-05",
     highlights: [
       "CGPA 3.51/4.0.",
-      "Coursework included human-computer interaction, computer vision, computer graphics, databases and advanced algorithms.",
+      "Coursework: Human-Computer Interaction (HCI), Computer Vision, Computer Graphics, Databases, and Advanced Algorithms.",
     ],
     tools: [],
   },

@@ -39,7 +39,7 @@ const history: Experience[] = [
       "Led heuristic evaluations, cognitive walkthroughs and a five-point usability survey.",
       "Documented the design process and findings in a research report.",
     ],
-    tools: ["Human-computer interaction", "Usability testing"],
+    tools: ["Human-Computer Interaction (HCI)", "Usability testing"],
     href: "/projects/web-usability",
   },
 ];

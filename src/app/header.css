@@ -84,8 +84,8 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  background: #050507;
-  color: white;
+  background: var(--ink);
+  color: var(--bg);
   border-radius: 50%;
   overflow: hidden;
   box-shadow:
@@ -93,26 +93,8 @@
     0 6px 18px #0003;
   transition: scale 0.3s;
 }
-.orb svg {
-  overflow: visible;
-  fill: none;
-  animation: shimmer 3.8s ease-in-out infinite alternate;
-  filter: drop-shadow(0 0 1px white);
-}
 .orb:hover {
   scale: 1.07;
-}
-@keyframes shimmer {
-  0%,
-  100% {
-    transform: scale(1.3, 0.6) rotate(-4deg);
-  }
-  45% {
-    transform: scale(1.05, 1.3) rotate(5deg);
-  }
-  75% {
-    transform: scale(1.4, 0.55) rotate(-3deg);
-  }
 }
 .hamburger {
   display: none;
@@ -317,12 +299,17 @@
   }
 }
 @media (max-width: 767px) {
-  .orb {
-    width: 36px;
-    height: 36px;
+  .orb,
+  .nav-tools .hamburger {
+    width: 44px;
+    height: 44px;
   }
   .fixed-toggle {
     bottom: max(64px, env(safe-area-inset-bottom));
+  }
+  /* Inner pages keep theme controls in the menu, clear of the article text. */
+  body:has(main .inside) .fixed-toggle {
+    display: none;
   }
 }
 .site-nav .mark,

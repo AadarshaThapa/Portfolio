@@ -6,6 +6,14 @@ import { results, summary, vector_only } from "../benchmarks/lectureiq/results.j
 test("LectureIQ exposes a playable walkthrough, original screens and source commits", async ({ page }) => {
   test.skip(!projects.some(({ slug }) => slug === lecture.slug));
   await page.goto("/projects/lectureiq");
+  const actions = page.locator("main .inside-heading .inside-links a");
+  await expect(actions).toHaveCount(4);
+  await expect(actions.nth(0)).toHaveAttribute("href", "#demo");
+  await expect(actions.nth(1)).toHaveAttribute("href", "#contributions");
+  await expect(actions.nth(2)).toHaveAccessibleName(/team repository/i);
+  await expect(actions.nth(3)).toHaveAttribute("href", "#retrieval");
+  await actions.nth(1).click();
+  await expect(page.locator("#contributions h2")).toBeInViewport();
   await page.locator('main a[href="#demo"]').click();
   const video = page.locator("main video");
   await expect(video).toBeInViewport();

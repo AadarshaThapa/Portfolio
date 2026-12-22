@@ -80,10 +80,10 @@ export const profile: Profile = {
   location: demoMode ? example.location : currentLocation,
   statement: demoMode
     ? ""
-    : "I build full-stack applications, design backend systems, and explore how artificial intelligence can improve the way people interact with information.",
+    : "I built REST APIs for live dashboards at Procit and worked on semantic search for LectureIQ. I’m interested in applied AI and distributed systems.",
   pitch: demoMode
     ? example.pitch
-    : "I built REST APIs for live dashboards at Procit and worked on transcription and semantic search for LectureIQ.",
+    : "I studied human-computer interaction at Kathmandu University and information retrieval at Wright State. Both shape how I design search and visualization tools.",
   bio: demoMode
     ? example.bio
     : [

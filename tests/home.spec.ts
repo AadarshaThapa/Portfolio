@@ -19,7 +19,7 @@ test("Paper and motion defaults, changes, reload and reduced motion", async ({ p
   await expect(page.locator("#top canvas")).toHaveAttribute("data-effect", "champagne");
   await page.locator("header .motion-toggle").click();
   await expect(page.locator("canvas")).toHaveCount(0);
-  if (profile.pitch) await expect(page.locator("#intro>div")).not.toHaveCSS("position", "sticky");
+  if (profile.pitch) await expect(page.locator("#intro p")).not.toHaveCSS("position", "sticky");
   await page.reload();
   await expect(root).toHaveAttribute("data-theme", "champagne");
   await expect(root).toHaveAttribute("data-motion", "off");
@@ -56,6 +56,8 @@ test("home reflects the active profile, roles, links and latest writing", async 
   for (const [i, job] of experience.entries()) {
     await expect(timeline.nth(i)).toContainText(job.role);
     await expect(timeline.nth(i)).toContainText(job.organization);
+    await expect(timeline.nth(i)).toContainText(job.highlights[0]);
+    if (job.href) await expect(timeline.nth(i).locator("a")).toHaveAttribute("href", job.href);
   }
   const posts = getPosts().slice(0, 3);
   const writing = page.locator(".writing-row");
@@ -78,14 +80,26 @@ test("home reflects the active profile, roles, links and latest writing", async 
   for (const social of profile.socials) if (social.href) expect(links).toContain(social.href);
 });
 
-test("homepage shortcuts expose the work, résumé, GitHub and skill groups", async ({ page }) => {
+test("homepage shortcuts expose projects, résumé preview and download, GitHub, contact and skills", async ({
+  page,
+}) => {
   await page.goto("/");
   const links = page.locator(".hero-links a");
   const github = profile.socials.find(({ label }) => label.toLowerCase() === "github");
-  const targets = [projects.length ? "/projects" : "", profile.resume, github?.href].filter(Boolean);
+  const targets = [
+    projects.length ? "/projects" : "",
+    profile.resume,
+    profile.resume,
+    github?.href,
+    profile.email ? "/contact" : "",
+  ].filter(Boolean);
   expect(await links.evaluateAll((items) => items.map((link) => link.getAttribute("href")))).toEqual(targets);
-  if (profile.resume)
+  if (profile.resume) {
+    const preview = page.locator(".hero-links").getByRole("link", { name: words.viewResume });
+    await expect(preview).toHaveAttribute("target", "_blank");
+    await expect(preview).toHaveAttribute("href", profile.resume);
     await expect(page.locator(".hero-links a[download]")).toHaveAttribute("href", profile.resume);
+  }
   if (skills.length && (profile.position || profile.company)) {
     const stack = page.locator(".hero-stack");
     await stack.hover();
@@ -113,7 +127,10 @@ test("selection follows scroll, keys, links, reverse scroll and last-stage relea
     );
     if (experience.length) {
       const firstJob = page.locator(".timeline-row").first();
-      expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top / innerHeight)).toBeLessThan(7);
+      expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top / innerHeight)).toBeLessThan(2);
+      expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(
+        await stage.evaluate((el) => el.getBoundingClientRect().top),
+      );
     }
   }
   await stage.evaluate((e) => window.scrollTo(0, e.getBoundingClientRect().top + scrollY + 80));
@@ -158,6 +175,18 @@ test("direct mobile links, focus containment, return and navigation", async ({ b
   });
   const page = await context.newPage();
   await page.goto("/");
+  for (const link of await page.locator(".hero-links a").all()) {
+    await expect(link).toBeInViewport({ ratio: 1 });
+    expect(await link.evaluate((a) => a.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+    expect(await link.evaluate((a) => parseFloat(getComputedStyle(a).fontSize))).toBeGreaterThanOrEqual(13);
+  }
+  if (experience.length && work.length) {
+    const firstJob = page.locator(".timeline-row").first();
+    expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top / innerHeight)).toBeLessThan(2);
+    expect(await firstJob.evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(
+      await page.locator("#work-mobile").evaluate((el) => el.getBoundingClientRect().top),
+    );
+  }
   const trigger = page.locator("header .hamburger");
   await trigger.tap();
   const dialog = page.locator(".menu-dialog");

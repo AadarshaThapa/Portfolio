@@ -67,7 +67,7 @@ export function Action({ href, text, download = false }: { href: string; text: s
         <Arrow direction="down" />
       </a>
     );
-  if (download || !href.startsWith("/")) {
+  if (download || !href.startsWith("/") || href.endsWith(".html") || href.endsWith(".zip")) {
     return (
       <a className="action" href={href} download={download || undefined}>
         <Roll text={text} />

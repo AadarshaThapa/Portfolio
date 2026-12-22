@@ -132,7 +132,7 @@ Second-level headings populate the table of contents. Add a language after the o
 
 ## Before publishing
 
-- [ ] Keep `demoMode` false. Review the three notes, their dates, all five case studies and the illustrated education summaries. Demo assets remain in public/art until removed.
+- [ ] Keep `demoMode` false. Review the published notes, their dates, all six case studies and the illustrated education summaries. Demo assets remain in public/art until removed.
 - [ ] Confirm the first role, all names, dates, qualifications, responsibilities and links. Remove any link to a demo case study. Check that private details have been removed from previews, PDFs and file metadata.
 - [ ] Set `siteUrl`, review the site description and inspect social previews, canonical URLs, sitemap and robots output. Both demo mode and a blank site URL turn indexing off.
 - [ ] Verify the recipient in a local draft and test the copy alternative. The form opens an email app. The visitor sends the draft there. No delivery service is configured.

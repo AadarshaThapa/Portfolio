@@ -56,7 +56,11 @@ The browser tests reuse a server on port 3000 or start a development server. Run
 
 ## Homepage and navigation
 
-The hero pairs the role with a short professional statement and links to projects, the résumé, GitHub and skills. A brief introduction leads into three featured projects, then skills, About, Experience and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has all five case studies, category filters and the Creations gallery.
+The hero links to projects, résumé viewing and download, contact, GitHub and skills. A short introduction leads into Experience, three featured projects, skills, About and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has six case studies, category filters and the Creations gallery.
+
+## FormFlow
+
+The [case study](src/content/case-studies.ts) describes an independent Java and React project. The [source archive](public/formflow/source.zip) includes the Spring Boot API, PostgreSQL migrations, browser client, tests, deployment workflow and reproduction instructions. Extract it and follow its README to run the full application. The separate browser demo in `public/formflow/` uses synthetic data and local storage. Rebuild it with `npm ci` and `npm run build:demo` in the extracted `frontend` directory. Copy that build's `dist` contents to `public/formflow` and keep the source ZIP in sync.
 
 Desktop and mobile menus link directly to About, Experience, Projects, [Research](https://aadarshathapa.github.io/research/), Blog and Contact. About links to Journey. Both About and Experience link to Education & Credentials. Existing addresses for `/blogs`, `/journey`, `/certifications` and `/creations` still work.
 

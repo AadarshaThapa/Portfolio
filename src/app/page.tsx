@@ -12,8 +12,9 @@ export default function Home() {
       <Schema />
       <Hero hasProjects={projects.length > 0} hasSkills={skills.length > 0} />
       <Intro />
-      <Work />
-      <Journal />
+      <Journal>
+        <Work />
+      </Journal>
     </>
   );
 }

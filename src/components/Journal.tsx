@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { words } from "@/content/labels";
 import { headings } from "@/content/inside-labels";
 import { Marquee } from "./Marquee";
@@ -53,14 +54,14 @@ function About() {
 function Experience() {
   if (!experience.length) return null;
   return (
-    <div>
+    <section className="home-index home-experience">
       <div className="index-head">
         <div>
           <span className="eyebrow">{words.experience}</span>
           <h2>{words.history}</h2>
         </div>
         <div className="index-actions">
-          <Action href="/experience" label={words.resume} />
+          <Action href="/experience" label={words.workHistory} />
           {certifications.length > 0 && (
             <Action href="/certifications" label={headings.certifications.label} />
           )}
@@ -73,44 +74,51 @@ function Experience() {
               {formatDate(role.start)} – {role.end ? formatDate(role.end) : words.now} ·{" "}
               {duration(role.start, role.end)}
             </span>
-            <span>{role.role}</span>
-            <span>{role.organization}</span>
+            <div className="timeline-title">
+              {role.href ? (
+                <Link href={role.href}>
+                  {role.role}
+                  <Arrow direction="up-right" />
+                </Link>
+              ) : (
+                role.role
+              )}
+              <span>{role.organization}</span>
+            </div>
+            <p>{role.highlights[0]}</p>
           </li>
         ))}
       </ul>
-    </div>
+    </section>
   );
 }
 
-export default function Journal() {
+export default function Journal({ children }: { children?: ReactNode }) {
   const posts = getPosts().slice(0, 3);
   return (
     <>
+      <Experience />
+      {children}
       <Marquee />
       <About />
-      {(experience.length > 0 || posts.length > 0) && (
+      {posts.length > 0 && (
         <section className="home-index">
-          <Experience />
-          {posts.length > 0 && (
+          <div className="index-head">
             <div>
-              <div className="index-head">
-                <div>
-                  <span className="eyebrow">{words.writing}</span>
-                  <h2>{words.posts}</h2>
-                </div>
-                <Action href="/blogs" label={words.all} />
-              </div>
-              {posts.map((post) => (
-                <Link key={post.slug} className="writing-row" href={"/blogs/" + post.slug}>
-                  <span>
-                    {formatDate(post.date, true)} · {post.minutes} {words.read}
-                  </span>
-                  <span>{post.title}</span>
-                  <Arrow />
-                </Link>
-              ))}
+              <span className="eyebrow">{words.writing}</span>
+              <h2>{words.posts}</h2>
             </div>
-          )}
+            <Action href="/blogs" label={words.all} />
+          </div>
+          {posts.map((post) => (
+            <Link key={post.slug} className="writing-row" href={"/blogs/" + post.slug}>
+              <span>
+                {formatDate(post.date, true)} · {post.minutes} {words.read}
+              </span>
+              <span>{post.title}</span>
+              <Arrow />
+            </Link>
+          ))}
         </section>
       )}
     </>

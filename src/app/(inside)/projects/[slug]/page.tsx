@@ -49,11 +49,20 @@ export default async function ProjectPage(props: Props) {
       heading={{ label: inside.caseStudy, title: project.title, summary: project.summary }}
       actions={
         <>
-          {isLecture && <Action href="#demo" text={lecture.watch} />}
-          <Action href="/projects" text={inside.allProjects} />
+          {isLecture && (
+            <>
+              <Action href="#demo" text={lecture.watch} />
+              <Action href="#contributions" text={lecture.contributionsTitle} />
+            </>
+          )}
           {project.links.map(({ href, label }) => (
             <Action key={label} href={href} text={label} />
           ))}
+          {isLecture ? (
+            <Action href="#retrieval" text="Retrieval results" />
+          ) : (
+            <Action href="/projects" text={inside.allProjects} />
+          )}
         </>
       }
     >
@@ -73,12 +82,32 @@ export default async function ProjectPage(props: Props) {
       ) : (
         <>
           <Picture image={project.cover} eager />
+          {project.slug === "dynamic-forms" && (
+            <figure className="report-flow">
+              <figcaption className="eyebrow">How a response reaches a report</figcaption>
+              <ol>
+                <li>
+                  <strong>Dynamic form</strong>Capture answers in the JavaScript interface.
+                </li>
+                <li>
+                  <strong>Submission API</strong>Send the response to the server for storage.
+                </li>
+                <li>
+                  <strong>Database</strong>Keep submitted answers available for review.
+                </li>
+                <li>
+                  <strong>Reporting API</strong>Retrieve responses for dashboards and custom reports.
+                </li>
+              </ol>
+            </figure>
+          )}
           <Chapters items={project.sections} />
         </>
       )}
       {project.gallery.map((image) => (
         <Picture key={image.src} image={image} />
       ))}
+      {isLecture && <Action href="/projects" text={inside.allProjects} />}
       {projects.length > 1 && (
         <Link className="case-next" href={`/projects/${next.slug}`}>
           <span className="eyebrow">{inside.nextProject}</span>

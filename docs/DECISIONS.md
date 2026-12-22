@@ -4,7 +4,7 @@
 
 The hero keeps the Full Stack Engineer heading and adds one sentence about full-stack applications, backend systems and AI. The first ink drop is smaller and offset from the title. Automatic drops use lower density, especially on phones. Pointer input retains full-strength ink. The first screen links directly to projects, the résumé, GitHub and grouped skills.
 
-The introduction names work at Procit and on LectureIQ. Its words appear as the section enters the viewport. Selected Work features LectureIQ, Dynamic forms and GRN Visualizer. The shorter desktop stage leaves less scrolling before the employment history. Short screens, phones and reduced motion use a stacked list. Projects lists five case studies and the Creations gallery.
+The hero names work at Procit and on LectureIQ. A fully visible introduction and employment history precede Selected Work, which features LectureIQ, Dynamic forms and GRN Visualizer. Short screens, phones and reduced motion use a stacked list. Projects lists six case studies and the Creations gallery.
 
 GRN Visualizer occupies the fifth slot at `/projects/gene-networks/`. The retired `/projects/protein-structures/` route forwards old bookmarks with an HTTP redirect on Next.js and an immediate HTML refresh on GitHub Pages. The exported page also includes a canonical link, a noindex directive and a manual link. Only the current project record feeds the list, search, sitemap and next-project navigation.
 
@@ -54,7 +54,7 @@ The newer CV supplies contact details, education and employment dates, the Resea
 
 Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged.
 
-The default catalog has five case studies. Three describe projects, one covers work at Procit B.V. and one covers usability research at Kathmandu University. About uses the supplied illustrated portrait. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The separate demo catalog retains the sample viewer with multiple pages.
+The default catalog has six case studies. Four describe projects, one covers work at Procit B.V. and one covers usability research at Kathmandu University. FormFlow is an independent implementation with synthetic data. Its browser demo uses local storage, while the downloadable app uses Spring Boot and PostgreSQL. About uses the supplied illustrated portrait. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The separate demo catalog retains the sample viewer with multiple pages.
 
 ## Skills and résumé
 

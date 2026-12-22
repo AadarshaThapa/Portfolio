@@ -63,7 +63,7 @@ const published: SkillGroup[] = [
   {
     id: "testing",
     title: "Testing",
-    items: ["JUnit", "Mockito"],
+    items: ["JUnit", "Mockito", "Testcontainers", "Playwright"],
   },
   {
     id: "generative-ai",
@@ -88,15 +88,10 @@ const featured = [
   "Spring Boot",
   "React",
   "AWS",
-  "Apache Kafka",
   "TypeScript",
-  "Angular",
   "PostgreSQL",
   "Docker",
-  "Kubernetes",
-  "Terraform",
   "Python",
-  "OpenAI APIs",
   "D3.js",
 ];
 

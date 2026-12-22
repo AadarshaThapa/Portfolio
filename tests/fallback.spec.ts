@@ -12,7 +12,7 @@ test.describe("before hydration", () => {
     await expect(page.locator("#top h1")).toBeVisible();
     if (profile.pitch.trim()) {
       await expect(page.locator("#intro p")).toHaveText(profile.pitch);
-      await expect(page.locator("#intro span").last()).toHaveCSS("opacity", "1");
+      await expect(page.locator("#intro p")).toHaveCSS("opacity", "1");
     }
     const featured = projects.filter((p) => p.featuredOrder != null);
     await expect(page.locator("#work-mobile article")).toHaveCount(featured.length);
@@ -30,9 +30,10 @@ test("increased contrast exposes the full pitch with motion on", async ({ page }
   await page.emulateMedia({ contrast: "more", reducedMotion: "no-preference" });
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-motion", "on");
-  const end = page.locator("#intro p span").last();
-  await expect(end).toHaveAttribute("style", /opacity/);
-  await expect(end).toHaveCSS("opacity", "1");
+  const pitch = page.locator("#intro p");
+  await expect(pitch).toHaveText(profile.pitch);
+  await expect(pitch).toHaveCSS("opacity", "1");
+  await expect(pitch.locator("span[style*=opacity]")).toHaveCount(0);
 });
 
 test("keyboard navigation, Escape, scrolled menu and local search", async ({ page }) => {
@@ -51,6 +52,7 @@ test("keyboard navigation, Escape, scrolled menu and local search", async ({ pag
     await expect(links.nth(i)).toHaveAttribute("href", href);
   }
   const orb = page.locator("header .orb");
+  await expect(orb).toHaveAccessibleName(words.search);
   await orb.click();
   const input = page.getByRole("searchbox");
   await expect(input).toBeFocused();

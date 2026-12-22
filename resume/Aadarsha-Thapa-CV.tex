@@ -61,34 +61,30 @@ Raleigh-Durham, NC\sep
 \link{https://github.com/AadarshaThapa}{GitHub}\sep
 \link{https://aadarshathapa.github.io/}{aadarshathapa.github.io}\par}
 \vspace{7pt}
-Full-stack engineer focused on Java, Spring Boot, React and AWS. Built REST APIs and a progressive web app at Procit~B.V. that turned form responses into live dashboards and custom reports.
+Full-stack engineer focused on Java, Spring Boot, React and AWS. Built REST APIs for live reporting at Procit~B.V. and developed a versioned form builder with PostgreSQL.
 
 \cvsection{Experience}
 \entry{Software Engineer}{Procit B.V., Nepal}{Jun 2023 -- Aug 2024}
-\point{Built dynamic forms in JavaScript so users could collect data and review responses in custom reports.}
-\point{Developed and optimized REST APIs that connected the form and dashboard views to the database.}
-\point{Created interactive D3.js charts that let users explore biological data as it arrived in real time.}
+\point{Built a JavaScript progressive web app for creating forms, tracking incoming responses on live dashboards and generating custom reports.}
+\point{Developed REST APIs to store form submissions and optimized the endpoints used by reports and dashboards.}
+\point{Built interactive D3.js charts to explore biological data as it arrived in real time.}
 
 \entry{Research Engineer}{Kathmandu University, Nepal}{Mar 2022 -- Jun 2022}
 \point{Led cognitive walkthroughs and heuristic evaluations to identify unclear controls in web applications.}
 \point{Redesigned interfaces using Norman's usability principles and evaluated the changes with a five-point survey. Documented the findings and design decisions in a research report.}
 
 \cvsection{Selected Projects}
-\project{\link{https://github.com/Deepak878/LectureIQ/tree/main}{LectureIQ}}{Built a lecture player and semantic search with faster-whisper, Sentence Transformers and Qdrant so students can find an explanation by meaning and jump to its timestamp.}
-\project{E-Learn Nepal}{Built an online classroom with live polls, discussion forums and interactive activities. Used participation data and student usability sessions to refine the interface.}
-\project{Gene Network Explorer}{Converted gene expression data to JSON and built a force-directed graph with interactive labels. Optimized graph handling for larger networks.}
-\project{Protein Structure Visualization}{Built Tableau and Matplotlib dashboards that let users compare protein structures and explore the results of a Biopython analysis.}
+\project{\link{https://aadarshathapa.github.io/projects/formflow/}{FormFlow}}{Built a Spring Boot and React form builder that preserves historical answers across field edits. Used PostgreSQL transactions to reject stale writes and tested concurrent edits with JUnit. Measured 21.86~ms p95 latency over 300 local API reads with one client and 100 synthetic responses.}
+\project{\link{https://aadarshathapa.github.io/projects/lectureiq/\#contributions}{LectureIQ}}{Built the transcription pipeline, semantic search and timestamped player for a team project using Python, faster-whisper and Qdrant. Compared vector search with reranking on 24 questions from a synthetic lecture.}
+\project{\link{https://aadarshathapa.github.io/projects/gene-networks/}{GRN Visualizer}}{Built a D3.js and Node.js graph explorer to trace paths and compare network versions. Verified spreadsheet imports against GraphML and SIF to catch reversed connections.}
 
 \cvsection{Technical Skills}
-\skill{Languages}{Java, TypeScript, JavaScript, Python, SQL, R, C/C++, MATLAB}
-\skill{Backend}{Spring Boot, Spring MVC, Spring Security, Spring Cloud, Spring Data JPA, Hibernate, Spring~Batch, Spring WebFlux, Node.js, REST APIs}
-\skill{Web \& testing}{React, Angular, D3.js, JUnit, Mockito}
-\skill{Cloud}{AWS (EC2, Lambda, S3, RDS, EKS, IAM, CloudWatch), Microsoft Azure}
-\skill{DevOps}{Docker, Kubernetes, Terraform, Ansible, Jenkins, Linux}
-\skill{Messaging}{Apache Kafka, Kafka Streams, RabbitMQ, ActiveMQ, Amazon SQS, Amazon SNS}
-\skill{Data stores}{PostgreSQL, MySQL, Oracle, MongoDB, DynamoDB, Redis, Elasticsearch}
-\skill{Generative AI}{OpenAI APIs, LangChain, Amazon Bedrock, vector databases, prompt engineering}
-\skill{ML \& analytics}{TensorFlow, PyTorch, scikit-learn, Tableau, Matplotlib, Biopython}
+\skill{Languages}{Java, TypeScript, JavaScript, Python, SQL}
+\skill{Backend}{Spring Boot, Spring Security, Spring Data JPA, Hibernate, Node.js, REST APIs, Kafka}
+\skill{Frontend}{React, Angular, D3.js}
+\skill{Data \& AI}{PostgreSQL, MySQL, MongoDB, Redis, Qdrant, Sentence Transformers}
+\skill{Cloud \& CI}{AWS (EC2, S3, RDS, EKS, Lambda, CloudWatch), Docker, Kubernetes, Jenkins, Terraform}
+\skill{Testing}{JUnit, Mockito, Testcontainers, Playwright}
 
 \cvsection{Education}
 \entry{M.S. in Computer Science}{Wright State University}{Dec 2026 \sep CGPA 4.0/4.0}

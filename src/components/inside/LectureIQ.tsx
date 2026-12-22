@@ -107,7 +107,10 @@ function RetrievalTest() {
       <div>
         <h2>{lecture.evaluationTitle}</h2>
         <p>{lecture.method}</p>
-        <Action href={lecture.evaluationHref} text={lecture.evaluationLink} />
+        <div className="inside-links">
+          <Action text="Read the experiment" href="/blogs/lectureiq-reranking" />
+          <Action href={lecture.evaluationHref} text={lecture.evaluationLink} />
+        </div>
       </div>
       <div>
         <table aria-label={lecture.evaluationTitle}>

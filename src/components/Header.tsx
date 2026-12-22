@@ -13,11 +13,18 @@ import { MotionSwitch, ThemeSwitch } from "./Preferences";
 
 function Orb({ open }: { open: () => void }) {
   return (
-    <button type="button" aria-label={words.ask} className="orb" onClick={open}>
-      <svg viewBox="0 0 40 40" aria-hidden="true">
-        <path stroke="#00a4ff" strokeWidth="3" d="M-3 19 C14 29 13 8 27 18 S38 19 46 21" />
-        <path stroke="#ff9927" strokeWidth="3" d="M-2 21 Q14 27 19 21 T42 22" />
-        <path fill="white" d="M-4 19 Q9 23 16 17 T43 22 Q31 18 21 23 T-4 19" />
+    <button type="button" aria-label={words.search} title={words.search} className="orb" onClick={open}>
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="10.25" cy="10.25" r="6.75" />
+        <path d="m15.5 15.5 5 5" strokeLinecap="round" />
       </svg>
     </button>
   );
@@ -134,7 +141,7 @@ export default function Header({ entries }: { entries: Entry[] }) {
       <dialog className="menu-dialog" ref={menu} aria-label={words.menu}>
         <Menu close={close} active={active} />
       </dialog>
-      <dialog ref={search} className="search-dialog" aria-label={words.ask}>
+      <dialog ref={search} className="search-dialog" aria-label={words.search}>
         <Search entries={entries} close={() => search.current?.close()} />
       </dialog>
     </>

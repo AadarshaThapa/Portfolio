@@ -63,13 +63,17 @@ export function Search({ entries, close }: { entries: Entry[]; close: () => void
       />
       <div aria-live="polite">
         {results.length ? (
-          results.map((result) => (
-            <Link className="search-result" href={result.path} key={result.path} onClick={close}>
-              <span>{result.title}</span>
-              <Arrow />
-              <small>{result.detail}</small>
-            </Link>
-          ))
+          results.map((result) => {
+            // Native fragment navigation also opens the enclosing skills disclosure.
+            const ResultLink = result.path.startsWith("/about#skills-") ? "a" : Link;
+            return (
+              <ResultLink className="search-result" href={result.path} key={result.path} onClick={close}>
+                <span>{result.title}</span>
+                <Arrow />
+                <small>{result.detail}</small>
+              </ResultLink>
+            );
+          })
         ) : (
           <p>{words.none}</p>
         )}

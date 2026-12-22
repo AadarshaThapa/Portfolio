@@ -40,11 +40,57 @@ export const caseStudies: Project[] = [
       "Groq API",
       "Llama 3.3 70B",
     ],
-    links: [{ label: "Source on GitHub", href: "https://github.com/Deepak878/LectureIQ/tree/main" }],
+    links: [{ label: "Team repository", href: "https://github.com/Deepak878/LectureIQ/tree/main" }],
     sections: [
       {
         title: "Why keep the timestamp?",
         body: "A student might remember a professor discussing duplicate charges without remembering the term “idempotency.” Searching by meaning can find that explanation. Keeping the timestamp with each passage lets the student hear the example that led up to it and check the answer in context.",
+      },
+    ],
+  },
+  {
+    slug: "formflow",
+    title: "FormFlow",
+    role: "Full-stack developer",
+    status: "Independent project",
+    categories: ["Web", "Backend"],
+    timeline: "Dec 2026",
+    summary:
+      "I built a **versioned form builder** with Spring Boot and React. When someone edits a question, earlier responses still show exactly what the person was asked.",
+    cover: {
+      src: "/art/formflow.png",
+      alt: "FormFlow workspace with a versioned workshop registration form and historical responses",
+      screenshot: true,
+    },
+    gallery: [],
+    stack: ["Java", "Spring Boot", "PostgreSQL", "React", "TypeScript", "Docker"],
+    keywords: ["Spring Security", "Flyway", "JUnit", "Testcontainers", "REST APIs", "concurrency"],
+    links: [
+      { label: "Try browser demo", href: "/formflow/index.html" },
+      { label: "Source on GitHub", href: "https://github.com/AadarshaThapa/FormFlow" },
+      { label: "Design notes", href: "/blogs/versioned-forms" },
+      { label: "Source ZIP", href: "/formflow/source.zip" },
+    ],
+    sections: [
+      {
+        title: "Read the question as it was",
+        body: "Imagine a registration form asks for a full name. A week later, the organizer changes the label to “Attendee name.” The person booking a place may be someone else entirely. An old report should still say “Full name.”",
+      },
+      {
+        title: "Publish a new version",
+        body: "Each publish creates a new definition in PostgreSQL. A submission records its version and answers keyed by field ID. The reporting view uses that version to find the original labels, even after a field disappears from the latest form.",
+      },
+      {
+        title: "Handle two editors",
+        body: "Each edit carries the version it started from. If another editor publishes first, the API returns HTTP 409 so the second edit cannot silently overwrite the first. The same check keeps a stale form from accepting answers against a newer set of questions.",
+      },
+      {
+        title: "Testing the read path",
+        body: "With 100 synthetic submissions, I timed 300 authenticated requests for the full workspace after 50 warmups. The median was 8.62 ms and the 95th percentile was 21.86 ms. This was one local run against PostgreSQL with one client. It doesn’t predict performance under production traffic.",
+      },
+      {
+        title: "Try the change",
+        body: "The browser demo stores sample data on this device. Rename a field, publish a version and inspect the earlier response. The full application serves the React interface and REST API from Spring Boot, with Spring Security and PostgreSQL. I built this independently using synthetic data.",
       },
     ],
   },
@@ -64,19 +110,23 @@ export const caseStudies: Project[] = [
       "A vertical guide crosses the colored bands of an enlarged chart",
     ),
     stack: ["JavaScript", "REST APIs", "D3.js", "Progressive web app"],
-    links: [],
+    links: [{ label: "Independent example", href: "/projects/formflow" }],
     sections: [
       {
         title: "The reporting problem",
-        body: "A fixed form gives a report a predictable set of columns. At Procit, users could change the fields on a form. A report needed to keep each answer tied to the question it came from, even when two forms collected different information.",
+        body: "At Procit B.V., I worked on a progressive web app where users chose the questions on each form. A reporting screen couldn’t assume that the second answer always belonged to the same question. It needed the context of the form that collected it.",
       },
       {
         title: "From browser to database",
-        body: "I built the form interface in JavaScript and developed the REST APIs that connected it to the database. The app used those APIs to save submissions and retrieve the data for reports. I also optimized the endpoints used by the front end.",
+        body: "I built the JavaScript form interface and the REST endpoints that saved responses to the database. I also worked on the read path, retrieving submissions for custom reports and optimizing the endpoints that supplied the dashboard. The diagram shows the two paths at a high level.",
       },
       {
         title: "Two ways to read the data",
-        body: "I built dashboards for monitoring incoming responses and custom reports for reviewing collected data. At Procit I also used D3.js to build interactive charts that let users explore biological data as it arrived.",
+        body: "A dashboard showed incoming responses as they arrived. A custom report let someone return to the collected answers and review them together. I also built real-time D3.js charts at Procit for a separate task, exploring biological data.",
+      },
+      {
+        title: "What if a question changes?",
+        body: "A harder version of this problem comes up when someone renames or removes a question after collecting answers. What should appear on last month’s report? I built FormFlow as an independent example with synthetic data to show how I’d handle that case. Its versioning design and Java implementation are my own.",
       },
     ],
   },

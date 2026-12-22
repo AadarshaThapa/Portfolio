@@ -4,7 +4,8 @@ import { Emphasis } from "@/components/Type";
 import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { headings, inside } from "@/content/inside-labels";
-import { profile } from "@/content/profile";
+import { demoMode, profile } from "@/content/profile";
+import Link from "next/link";
 import { skillGroups, skills } from "@/content/skills";
 import { pageMeta } from "@/lib/meta";
 
@@ -42,16 +43,35 @@ export default function AboutPage() {
       {skills.length > 0 && (
         <section id="skills" className="inside-skills">
           <h2 className="eyebrow">{inside.skills}</h2>
-          {skillGroups.map(({ id, title, items }) => (
-            <div key={id}>
-              <h3 id={`skills-${id}`}>{title}</h3>
-              <ul aria-labelledby={`skills-${id}`}>
-                {items.map((skill) => (
-                  <li key={skill}>{skill}</li>
-                ))}
-              </ul>
+          {!demoMode && (
+            <div className="skill-evidence">
+              <Link href="/projects/formflow">
+                FormFlow ↗<span>Java · Spring Boot · PostgreSQL · React</span>
+              </Link>
+              <Link href="/projects/lectureiq">
+                LectureIQ ↗<span>Python · Flask · Semantic search · Qdrant</span>
+              </Link>
+              <Link href="/projects/dynamic-forms">
+                Procit B.V. ↗<span>REST APIs · JavaScript · D3.js</span>
+              </Link>
+              <a href="https://github.com/AadarshaThapa/Portfolio">
+                Portfolio source ↗<span>Next.js · TypeScript · Playwright</span>
+              </a>
             </div>
-          ))}
+          )}
+          <details open={demoMode}>
+            <summary>All skills by category</summary>
+            {skillGroups.map(({ id, title, items }) => (
+              <div className="skill-row" key={id}>
+                <h3 id={`skills-${id}`}>{title}</h3>
+                <ul aria-labelledby={`skills-${id}`}>
+                  {items.map((skill) => (
+                    <li key={skill}>{skill}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </details>
         </section>
       )}
       <History title={inside.education} records={education} />

@@ -69,11 +69,12 @@ for (const [device, width, height] of [
       await expect(page.locator("main h1")).toHaveText(title);
     });
 
-    test("the fifth card and case study share one GRN capture and wrap to LectureIQ", async ({ page }) => {
+    test("the final card and case study share one GRN capture and wrap to LectureIQ", async ({ page }) => {
       await page.goto("/projects/");
       const cards = page.locator(".project-row");
       await expect(cards.locator("h2")).toHaveText([
         "LectureIQ",
+        "FormFlow",
         "Dynamic forms",
         "E-Learn Nepal",
         "Web usability",
@@ -82,7 +83,7 @@ for (const [device, width, height] of [
       await expect(page.locator('main a[href*="protein-structures"]')).toHaveCount(0);
       const card = cards.filter({ hasText: title });
       await expect(card).toHaveAttribute("href", canonical);
-      await expect(card).toContainText("05");
+      await expect(card).toContainText("06");
       await expect(card.locator("p")).toHaveText(summary);
       await expect(card.locator("strong")).toHaveText("gene regulatory network explorer");
       await expect(card).toContainText(tools.join(" "));

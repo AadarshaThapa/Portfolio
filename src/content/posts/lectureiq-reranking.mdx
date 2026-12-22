@@ -1,0 +1,46 @@
+---
+title: "When reranking made my semantic search worse"
+date: "2026-12-21T19:00:00Z"
+excerpt: "I tested the same 24 questions with and without a cross-encoder in LectureIQ. The simpler search returned more of the passages I was looking for."
+cover:
+  src: "/art/cv-lecture-detail.svg"
+  alt: "A highlighted passage at 12:48 in an illustrated LectureIQ transcript"
+tags: ["Information retrieval", "Python", "Machine learning"]
+---
+
+“How do we avoid charging a customer twice?” is the kind of question I wanted LectureIQ to handle. A student might remember the checkout example without remembering the word *idempotency*.
+
+In a short sample lecture, the explanation begins at 01:00. Vector search put it first. When I added a second model to reorder the results, the passage fell to second place. Ahead of it was a different explanation, at 02:00, about saving order events.
+
+## Same passages, different ranking
+
+I made a synthetic lecture with 24 timestamped passages about checkout systems and wrote one question for each. I assigned each question a target timestamp before running either method.
+
+Both runs used the same MiniLM embeddings and Qdrant index. The first sorted passages by cosine similarity. In the second, a cross-encoder scored the question together with each candidate passage and reordered the candidates. I kept the first five results from each run.
+
+I cared most about the first three results. If students had time to open just three clips, how often would one contain the explanation?
+
+## Four missing answers
+
+Vector search put the target in the first three for **24 of 24 questions**. With reranking, that fell to **20 of 24**. The top result alone was correct 16 times with vector search and eight times with reranking.
+
+The duplicate charge example still counted as a hit in the first three. Other changes were harder to recover from. When I asked when another buyer could get an item left in an abandoned cart, the correct passage went from first place to outside the five results the player displayed.
+
+This is the check I used to separate questions that lost their target from those that simply changed order. It runs on the rows in the [saved results](https://github.com/AadarshaThapa/Portfolio/blob/main/benchmarks/lectureiq/results.json).
+
+```python
+for row in results:
+    target = row["target_start"]
+    before = row["cosine_only_starts"][:3]
+    after = row["returned_starts"][:3]
+    if target in before and target not in after:
+        print(row["query"])
+```
+
+## What I would test next
+
+I wrote the questions and chose the expected answers myself. One short, clean transcript gives the search system an unusually small set of alternatives. A student might also accept more than one relevant passage. This test tells me where to look for failures, but it cannot establish which method works better across real lectures.
+
+Before keeping the extra model, I’d collect questions from students, have a second reader mark acceptable timestamps and compare the time it takes to reach a useful clip. I’d also repeat the test on machine transcripts to separate ranking mistakes from transcription errors.
+
+[Reproduce the comparison](https://github.com/AadarshaThapa/Portfolio/tree/main/benchmarks/lectureiq) or [see my contributions to LectureIQ](/projects/lectureiq/#contributions).

@@ -5,6 +5,7 @@
 }
 .lecture > section,
 .lecture-demo {
+  scroll-margin-top: 80px;
   padding-block: clamp(44px, 5vw, 72px);
   border-top: var(--rule);
 }
@@ -123,8 +124,9 @@
 .lecture-evaluation > div:last-child {
   grid-column: span 2;
 }
-.lecture-evaluation .action {
-  margin-top: 24px;
+.lecture-evaluation .inside-links {
+  margin-top: 16px;
+  gap: 4px 20px;
 }
 .lecture-evaluation table {
   width: 100%;

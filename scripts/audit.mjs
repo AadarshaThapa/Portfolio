@@ -199,7 +199,7 @@ const run = async (width) => {
       }
       if (/[12]/.test(phases)) {
         await wheel(height * (mobile ? 1.24 : 1.42));
-        await shot("03-intro", { intro: "#intro p", word: "#intro p span", section: "#intro" });
+        await shot("03-intro", { intro: "#intro p", eyebrow: "#intro .eyebrow", section: "#intro" });
         if (!mobile && phases.includes("1"))
           await exercise("menu", async () => {
             await p.locator('button[aria-label^="Open menu"]:visible').last().click();

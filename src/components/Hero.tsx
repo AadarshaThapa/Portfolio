@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState, useRef } from "react";
 import { profile } from "@/content/profile";
 import { hints, words } from "@/content/labels";
+import { inside } from "@/content/inside-labels";
 import { usePreferences } from "./Preferences";
 import { Arrow, Roll } from "./Type";
 import { Surface } from "@/effects";
@@ -43,15 +44,15 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
     <section id="top" className="hero surface">
       <Surface />
       <div aria-hidden />
-      <div className="difference display-wrap">
-        <h1 ref={wrap} className="display" aria-label={[profile.name, ...roles[0]].join(" ")}>
+      <div className="display-wrap">
+        <h1 ref={wrap} className="display difference" aria-label={[profile.name, ...roles[0]].join(" ")}>
           {roles[index].map((line, i) => (
             <span aria-hidden key={i} className="display-line">
               <span key={index}>{line}</span>
             </span>
           ))}
         </h1>
-        {profile.statement && <p className="hero-statement">{profile.statement}</p>}
+        {profile.statement && <p className="hero-statement difference">{profile.statement}</p>}
       </div>
       <div className="hero-baseline difference">
         <div className="hero-meta caps">
@@ -69,7 +70,7 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
           {profile.location && <span>{profile.location}</span>}
         </div>
         <div className="hero-center">
-          {(hasProjects || profile.resume || github?.href) && (
+          {(hasProjects || profile.resume || github?.href || profile.email) && (
             <nav className="hero-links caps" aria-label={words.shortcuts}>
               {hasProjects && (
                 <Link href="/projects">
@@ -78,16 +79,37 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
                 </Link>
               )}
               {profile.resume && (
-                <a href={profile.resume} download>
-                  <Roll text={words.pdf} />
-                  <Arrow direction="down" />
-                </a>
+                <div className="resume-actions">
+                  <a href={profile.resume} target="_blank" rel="noopener noreferrer">
+                    <Roll text={words.viewResume} />
+                    <Arrow direction="up-right" />
+                  </a>
+                  <a href={profile.resume} download aria-label={inside.resume} title={inside.resume}>
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 20 20"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.6"
+                      aria-hidden="true"
+                    >
+                      <path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4" />
+                    </svg>
+                  </a>
+                </div>
               )}
               {github?.href && (
                 <a href={github.href}>
                   <Roll text={github.label} />
                   <Arrow direction="up-right" />
                 </a>
+              )}
+              {profile.email && (
+                <Link href="/contact">
+                  <Roll text={words.contact} />
+                  <Arrow />
+                </Link>
               )}
             </nav>
           )}

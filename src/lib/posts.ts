@@ -35,7 +35,7 @@ function load(filename: string): Post {
   return {
     slug: filename.slice(0, -4),
     title,
-    date: published.toISOString().slice(0, 10),
+    date: published.toISOString(),
     excerpt,
     cover,
     tags,

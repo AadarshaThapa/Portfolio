@@ -1,0 +1,43 @@
+---
+title: "What happens to old answers when a form changes?"
+date: "2026-12-21T18:00:00Z"
+excerpt: "How I used immutable form versions and a PostgreSQL transaction to keep historical reports readable when two editors publish at once."
+cover:
+  src: "/art/formflow.png"
+  alt: "FormFlow showing a workshop registration and a response from an earlier version"
+  screenshot: true
+tags: ["Java", "Spring Boot", "PostgreSQL"]
+---
+
+Suppose you book two places in a workshop for your colleagues. You enter your own name under “Full name.” The organizer later changes the label to “Attendee name.” If the report always uses the newest labels, it now lists you as an attendee.
+
+I used that small example to test [FormFlow](/projects/formflow/), an independent project built with synthetic registration data.
+
+## Keep the question with the answer
+
+I gave each field a stable key. In the example, the key is `contact`. This lets me move the field or change its label without tying the answer to a row number. The key alone still leaves me with a question. Which label did the person actually see?
+
+Each publish inserts a definition into `form_version`. A submission contains its version and a map of field keys to answers. When I read an old response, I look up the fields for that version. I can now remove a question from the active form without erasing the context of earlier submissions.
+
+## Two tabs and one publish
+
+I opened version one in two tabs. If both editors could publish version two, one set of edits might silently disappear. I needed the version check and the write to happen together.
+
+The Spring service starts a transaction and locks the row that points to the current definition.
+
+```sql
+SELECT version
+FROM form_head
+WHERE id = 1
+FOR UPDATE;
+```
+
+The first editor publishes and advances the pointer. The second waits for the lock, then finds that the current version has changed. The API returns HTTP 409 so the client can ask the editor to reload. For submissions I use a shared lock. Multiple people can submit against the same version while a publish waits for those writes to finish.
+
+## The regression I care about
+
+My most useful check starts with an existing response. Publish a new label, submit another response, then read both. The earlier answer should still appear under “Full name” and the newer one under “Attendee name.” I also test concurrent publishers against PostgreSQL, where the locking behavior actually matters.
+
+This project has a single workspace and reads its history together. With a much larger dataset I’d page the responses, fetch just the definitions that page uses and measure report latency as the number of versions grows.
+
+[Try the browser demo](/formflow/index.html). The demo saves the example locally. The transaction and concurrency tests run against the separate Spring Boot and PostgreSQL application.

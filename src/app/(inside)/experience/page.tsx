@@ -4,6 +4,7 @@ import { certifications } from "@/content/certifications";
 import { education } from "@/content/education";
 import { experience } from "@/content/experience";
 import { headings, inside } from "@/content/inside-labels";
+import { words } from "@/content/labels";
 import { profile } from "@/content/profile";
 import { skills } from "@/content/skills";
 import { pageMeta } from "@/lib/meta";
@@ -21,7 +22,20 @@ export default function ExperiencePage() {
   return (
     <Page
       heading={{ ...heading, summary: hasRecords ? heading.summary : "" }}
-      actions={links.length ? links.map((link) => <Action key={link.href} {...link} />) : null}
+      actions={
+        links.length ? (
+          <>
+            {profile.resume && (
+              <a className="action" href={profile.resume} target="_blank" rel="noopener noreferrer">
+                {words.viewResume}
+              </a>
+            )}
+            {links.map((link) => (
+              <Action key={link.href} {...link} />
+            ))}
+          </>
+        ) : null
+      }
     >
       {!hasRecords && <Empty />}
       <History records={experience} />

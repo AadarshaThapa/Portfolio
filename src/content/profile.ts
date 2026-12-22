@@ -83,7 +83,7 @@ export const profile: Profile = {
     : "I built REST APIs for live dashboards at Procit and worked on semantic search for LectureIQ. I’m interested in applied AI and distributed systems.",
   pitch: demoMode
     ? example.pitch
-    : "I studied human-computer interaction at Kathmandu University and information retrieval at Wright State. Both shape how I design search and visualization tools.",
+    : "My primary interests lie at the intersection of artificial intelligence, information retrieval and human–computer interaction. I’m particularly interested in how people discover, interpret and interact with complex information.",
   bio: demoMode
     ? example.bio
     : [

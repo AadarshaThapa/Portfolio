@@ -231,7 +231,7 @@ export const caseStudies: Project[] = [
       "graph query",
       "network comparison",
     ],
-    links: [{ label: "Source on GitHub", href: "https://github.com/AadarshaThapa/GRNSlight" }],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AadarshaThapa/grn-visualizer" }],
     sections: [
       {
         title: "Following one gene",

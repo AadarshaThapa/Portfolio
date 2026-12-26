@@ -82,7 +82,7 @@ export const profile: Profile = {
   openToWork: !demoMode,
   statement: demoMode
     ? ""
-    : "I built inspection-report APIs at Procit, versioned forms in FormFlow, and semantic search for LectureIQ. M.S. CS grad (4.0 GPA) open to remote, hybrid, or relocation in the US.",
+    : "Full-stack engineer working across Java, Spring Boot, React and AWS. I care about scalable distributed systems, reliable APIs and AI applications using RAG, LangChain and LangGraph that make complex information easier to use.",
   pitch: demoMode
     ? example.pitch
     : "My primary interests are AI algorithms, full-stack development, distributed systems and biological data analysis. I’m particularly interested in how people discover, interpret and interact with complex information.",

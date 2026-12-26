@@ -68,7 +68,15 @@ const published: SkillGroup[] = [
   {
     id: "generative-ai",
     title: "Generative AI",
-    items: ["OpenAI APIs", "LangChain", "Amazon Bedrock", "Vector databases", "Prompt engineering"],
+    items: [
+      "OpenAI APIs",
+      "LangChain",
+      "LangGraph",
+      "RAG",
+      "Amazon Bedrock",
+      "Vector databases",
+      "Prompt engineering",
+    ],
   },
   {
     id: "machine-learning",

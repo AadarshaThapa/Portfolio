@@ -63,7 +63,7 @@ for (const [device, width, height] of [
       }
       const link = desktop ? work.locator(".work-art") : third.getByRole("link").first();
       const source = (desktop ? work.locator(".work-links") : third).getByRole("link", { name: "GitHub" });
-      await expect(source).toHaveAttribute("href", "https://github.com/AadarshaThapa/GRNSlight");
+      await expect(source).toHaveAttribute("href", "https://github.com/AadarshaThapa/grn-visualizer");
       await expect(link).toHaveAttribute("href", canonical);
       await checkCapture(link, desktop);
       await link.click();

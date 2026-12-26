@@ -14,25 +14,28 @@ export function Portrait() {
     if (!motion || !wrap.current) return;
     const root = wrap.current;
     gsap.registerPlugin(ScrollTrigger);
+    const media = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      const distance = () =>
-        Math.min(
-          window.innerWidth * 0.07,
-          parseFloat(getComputedStyle(root.parentElement!).paddingInlineStart) - 4,
+      media.add("(min-width: 768px)", () => {
+        const distance = () =>
+          Math.min(
+            window.innerWidth * 0.045,
+            Math.max(12, parseFloat(getComputedStyle(root.parentElement!).paddingInlineStart) - 4),
+          );
+        const scrub = {
+          trigger: root,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+          invalidateOnRefresh: true,
+        };
+        gsap.fromTo(".hello", { x: distance }, { x: () => -distance(), ease: "none", scrollTrigger: scrub });
+        gsap.fromTo(
+          ".given-name",
+          { x: () => -distance() },
+          { x: distance, ease: "none", scrollTrigger: { ...scrub } },
         );
-      const scrub = {
-        trigger: root,
-        start: "top bottom",
-        end: "bottom top",
-        scrub: true,
-        invalidateOnRefresh: true,
-      };
-      gsap.fromTo(".hello", { x: distance }, { x: () => -distance(), ease: "none", scrollTrigger: scrub });
-      gsap.fromTo(
-        ".given-name",
-        { x: () => -distance() },
-        { x: distance, ease: "none", scrollTrigger: { ...scrub } },
-      );
+      });
       gsap.fromTo(
         ".portrait-photo img",
         { filter: "grayscale(1) contrast(.35) brightness(1.36)", opacity: 0.45 },
@@ -62,6 +65,7 @@ export function Portrait() {
     return () => {
       photo.removeEventListener("pointermove", develop);
       gsap.killTweensOf(wash);
+      media.revert();
       ctx.revert();
     };
   }, [motion]);

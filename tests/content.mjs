@@ -95,10 +95,12 @@ const longProject = {
 test("the homepage highlights three projects and the index keeps all six case studies in order", () => {
   const load = scenario();
   const projects = load("content/projects").projects;
-  const featured = projects.filter((project) => project.featuredOrder != null);
+  const featured = projects
+    .filter((project) => project.featuredOrder != null)
+    .sort((a, b) => a.featuredOrder - b.featuredOrder);
   assert.deepEqual(
     featured.map((project) => project.slug),
-    ["lectureiq", "dynamic-forms", "gene-networks"],
+    ["formflow", "lectureiq", "gene-networks"],
   );
   assert.deepEqual(
     projects.map((project) => project.slug),

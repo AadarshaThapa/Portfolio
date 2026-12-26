@@ -45,6 +45,23 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
       <Surface />
       <div aria-hidden />
       <div className="display-wrap">
+        {profile.openToWork && profile.email && (
+          <Link
+            href="/contact"
+            className="hero-availability caps"
+            aria-label={`${words.availability} — ${words.availabilityNote} — ${words.contact} ${profile.firstName}`}
+          >
+            <span className="difference">
+              <span className="availability-lead">
+                <Roll text={words.availability} />
+              </span>
+              <span className="availability-note" aria-hidden="true">
+                {words.availabilityNote}
+              </span>
+              <Arrow />
+            </span>
+          </Link>
+        )}
         <h1 ref={wrap} className="display difference" aria-label={[profile.name, ...roles[0]].join(" ")}>
           {roles[index].map((line, i) => (
             <span aria-hidden key={i} className="display-line">

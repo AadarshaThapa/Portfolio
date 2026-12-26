@@ -58,13 +58,15 @@ export function Preferences({ children }: { children: ReactNode }) {
 }
 export function ThemeSwitch({ inMenu = false }: { inMenu?: boolean }) {
   const { theme, toggleTheme } = usePreferences();
+  const label = words.switchTo + " " + (theme === "paper" ? words.champagne : words.paper);
   return (
     <button
       className={inMenu ? "theme-toggle" : "theme-toggle fixed-toggle"}
       role="switch"
       aria-checked={theme === "champagne"}
       onClick={toggleTheme}
-      aria-label={words.switchTo + " " + (theme === "paper" ? words.champagne : words.paper)}
+      aria-label={label}
+      title={label}
     >
       <span />
     </button>

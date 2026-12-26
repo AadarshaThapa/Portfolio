@@ -26,6 +26,15 @@ const all = (
   </Link>
 );
 
+function quickLinks(item: Project) {
+  const demo = item.links.find((l) => /demo/i.test(l.label) || l.href.startsWith("/formflow/"));
+  const repo = item.links.find((l) => /github\.com/i.test(l.href));
+  return [
+    demo && { href: demo.href, label: words.liveDemo },
+    repo && { href: repo.href, label: words.sourceCode },
+  ].filter((link): link is { href: string; label: string } => Boolean(link));
+}
+
 function Copy({ item }: { item: Project }) {
   const longest = Math.max(...item.title.split(/\s+/).map((w) => w.length));
   const shrink = Math.min(1, 9 / longest, 24 / item.title.length);
@@ -47,6 +56,12 @@ function Copy({ item }: { item: Project }) {
             <Roll text={words.cases} />
             <Arrow />
           </Link>
+          {quickLinks(item).map((link) => (
+            <a key={link.href} href={link.href} className="line-link">
+              <Roll text={link.label} />
+              <Arrow direction="up-right" />
+            </a>
+          ))}
           {all}
         </div>
       </div>
@@ -132,6 +147,7 @@ function Stage({ items }: { items: Project[] }) {
                     sizes="54vw"
                     alt={i === current ? p.cover.alt : ""}
                     src={p.cover.src}
+                    loading={i === 0 ? "eager" : undefined}
                     unoptimized={p.cover.screenshot}
                     data-screenshot={p.cover.screenshot}
                     data-active={current === i}
@@ -191,6 +207,7 @@ export default function Work() {
                     sizes="(max-width: 860px) 92vw, 720px"
                     src={p.cover.src}
                     alt={p.cover.alt}
+                    loading={i === 0 ? "eager" : undefined}
                     unoptimized={p.cover.screenshot}
                   />
                 </div>
@@ -203,6 +220,16 @@ export default function Work() {
                 <Arrow />
               </span>
             </Link>
+            {quickLinks(p).length > 0 && (
+              <div className="work-mobile-links">
+                {quickLinks(p).map((link) => (
+                  <a key={link.href} href={link.href} className="line-link">
+                    <Roll text={link.label} />
+                    <Arrow direction="up-right" />
+                  </a>
+                ))}
+              </div>
+            )}
           </article>
         ))}
         {all}

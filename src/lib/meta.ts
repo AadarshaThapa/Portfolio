@@ -27,21 +27,23 @@ export function pageMeta(
           alt: [profile.name, profile.roles[0]?.join(" ")].filter(Boolean).join(" — "),
         },
       ];
+  const fullTitle =
+    path === "/" || !profile.name || title.includes(profile.name) ? title : `${title} | ${profile.name}`;
   const canonical = pageUrl(path);
   return {
-    title,
+    title: fullTitle,
     description,
     metadataBase: base,
     alternates: { canonical },
     robots: demoMode || !profile.siteUrl ? { index: false, follow: false } : undefined,
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       url: canonical,
       siteName: profile.name,
       images,
       type: path.startsWith("/blogs/") ? "article" : "website",
     },
-    twitter: { card: "summary_large_image", title, description, images },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images },
   };
 }

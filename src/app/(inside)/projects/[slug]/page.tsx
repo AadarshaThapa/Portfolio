@@ -84,19 +84,19 @@ export default async function ProjectPage(props: Props) {
           <Picture image={project.cover} eager />
           {project.slug === "dynamic-forms" && (
             <figure className="report-flow">
-              <figcaption className="eyebrow">How a response reaches a report</figcaption>
+              <figcaption className="eyebrow">From inspection to report</figcaption>
               <ol>
                 <li>
-                  <strong>Dynamic form</strong>Capture answers in the JavaScript interface.
+                  <strong>Checklist</strong>A technician records a finding on site.
                 </li>
                 <li>
-                  <strong>Submission API</strong>Send the response to the server for storage.
+                  <strong>Submission API</strong>The form sends the answers to the server.
                 </li>
                 <li>
-                  <strong>Database</strong>Keep submitted answers available for review.
+                  <strong>Database</strong>The server saves the inspection record.
                 </li>
                 <li>
-                  <strong>Reporting API</strong>Retrieve responses for dashboards and custom reports.
+                  <strong>Reporting API</strong>Dashboards and reports draw on the same record.
                 </li>
               </ol>
             </figure>

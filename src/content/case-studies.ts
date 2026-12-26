@@ -12,7 +12,7 @@ export const caseStudies: Project[] = [
   {
     slug: "lectureiq",
     title: "LectureIQ",
-    featuredOrder: 1,
+    featuredOrder: 2,
     categories: ["Web", "Machine learning"],
     role: "Full-stack development",
     status: "Team project",
@@ -51,6 +51,7 @@ export const caseStudies: Project[] = [
   {
     slug: "formflow",
     title: "FormFlow",
+    featuredOrder: 1,
     role: "Full-stack developer",
     status: "Independent project",
     categories: ["Web", "Backend"],
@@ -96,37 +97,37 @@ export const caseStudies: Project[] = [
   },
   {
     slug: "dynamic-forms",
-    title: "Dynamic forms",
-    featuredOrder: 2,
+    title: "Dynamic forms & field operations",
     categories: ["Web", "Visualization"],
     role: "Software Engineer",
     status: "Procit B.V.",
     timeline: "Jun 2023 – Aug 2024",
     summary:
-      "At Procit, I built a **progressive web app and REST APIs** for collecting form responses and displaying them in live dashboards and custom reports.",
+      "At Procit, I built **JavaScript forms and REST APIs** for field inspections. Teams recorded findings on site and reused them in client reports.",
     ...artwork(
       "forms",
       "Colored waves layered across an illustrated reporting dashboard",
       "A vertical guide crosses the colored bands of an enlarged chart",
     ),
     stack: ["JavaScript", "REST APIs", "D3.js", "Progressive web app"],
+    keywords: ["dynamic forms", "field inspections", "checklists", "dashboards", "custom reports", "Procit"],
     links: [{ label: "Independent example", href: "/projects/formflow" }],
     sections: [
       {
-        title: "The reporting problem",
-        body: "At Procit B.V., I worked on a progressive web app where users chose the questions on each form. A reporting screen couldn’t assume that the second answer always belonged to the same question. It needed the context of the form that collected it.",
+        title: "When a check needs a photo",
+        body: "During a crane inspection, for example, a technician checks the hoist rope for wear. A rating of “Poor” can trigger a request for a photo and flag the issue for follow-up.",
       },
       {
-        title: "From browser to database",
-        body: "I built the JavaScript form interface and the REST endpoints that saved responses to the database. I also worked on the read path, retrieving submissions for custom reports and optimizing the endpoints that supplied the dashboard. The diagram shows the two paths at a high level.",
+        title: "My contribution",
+        body: "I built the JavaScript interface that teams used to manage inspection forms in the progressive web app. I wrote the REST endpoints that saved responses to the database and optimized the ones that retrieved them for dashboards and reports.",
       },
       {
-        title: "Two ways to read the data",
-        body: "A dashboard showed incoming responses as they arrived. A custom report let someone return to the collected answers and review them together. I also built real-time D3.js charts at Procit for a separate task, exploring biological data.",
+        title: "From the field to the office",
+        body: "I built D3.js dashboards so teams could follow inspections as responses came in. When a client needed a report, the team could use the same entries and organize them around that client’s checklist.",
       },
       {
         title: "What if a question changes?",
-        body: "A harder version of this problem comes up when someone renames or removes a question after collecting answers. What should appear on last month’s report? I built FormFlow as an independent example with synthetic data to show how I’d handle that case. Its versioning design and Java implementation are my own.",
+        body: "If a team renames a field today, which label should appear on last month’s report? I explored that question in FormFlow, an independent project. I used sample registrations to test whether an older response still showed the question as it was originally asked.",
       },
     ],
   },
@@ -230,7 +231,7 @@ export const caseStudies: Project[] = [
       "graph query",
       "network comparison",
     ],
-    links: [],
+    links: [{ label: "Source on GitHub", href: "https://github.com/AadarshaThapa/GRNSlight" }],
     sections: [
       {
         title: "Following one gene",

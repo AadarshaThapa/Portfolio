@@ -22,6 +22,43 @@
   min-width: 0;
   pointer-events: none;
 }
+.hero-availability,
+.hero-availability > span,
+.availability-lead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hero-availability {
+  pointer-events: auto;
+  width: fit-content;
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+.hero-availability > span {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.availability-note {
+  opacity: 0.72;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.availability-note::before {
+  content: "·";
+  margin-right: 8px;
+}
+@media (max-width: 600px) {
+  .hero-availability > span {
+    align-items: center;
+  }
+  .availability-lead {
+    width: 100%;
+  }
+  .availability-note::before {
+    content: none;
+  }
+}
 .hero-statement {
   max-width: 48ch;
   margin-top: clamp(24px, 4vw, 40px);
@@ -37,12 +74,12 @@
   }
   .display-wrap .display {
     display: grid;
-    grid-area: 1 / 1 / 3 / 2;
+    grid-area: 2 / 1 / 4 / 2;
     grid-template-rows: subgrid;
     align-items: center;
   }
   .hero-statement {
-    grid-area: 2 / 1;
+    grid-area: 3 / 1;
     align-self: center;
     width: 35vw;
     margin-top: 0;
@@ -91,7 +128,7 @@
 }
 .hero-meta span {
   display: block;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 .hero-stack,
 .hero-links a {
@@ -141,7 +178,7 @@
   font-size: 12px;
   line-height: 18px;
   text-align: center;
-  opacity: 0.65;
+  opacity: 0.78;
   letter-spacing: 0.02em;
 }
 .hero-baseline button.caps {
@@ -310,6 +347,10 @@
   align-items: center;
   gap: 8px;
 }
+.hero-availability::before {
+  content: none;
+}
+.availability-lead::before,
 .work-meta span:before,
 .current-role:before {
   display: inline-block;
@@ -368,6 +409,10 @@
 }
 .work-art img[data-active="true"] {
   opacity: 1;
+}
+.work-art:has(img[data-screenshot="true"][data-active="true"]),
+#work-mobile article > a > div[data-screenshot="true"] {
+  background: #fcfcfd;
 }
 .work-hint.caps {
   position: absolute;
@@ -432,6 +477,17 @@
 #work-mobile article .line-link {
   margin-top: 18px;
 }
+.work-mobile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 12px;
+}
+.work-mobile-links .line-link {
+  margin-top: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
 #work-mobile h3 {
   display: flex;
   gap: 14px;
@@ -445,8 +501,9 @@
 }
 #work-mobile h3 span {
   color: var(--muted);
+  white-space: nowrap;
 }
-#work-mobile article div {
+#work-mobile article > a > div {
   position: relative;
   aspect-ratio: 16/10;
   border-radius: 8px;
@@ -457,7 +514,7 @@
 #work-mobile article img {
   object-fit: cover;
 }
-#work-mobile article div[data-screenshot="true"] {
+#work-mobile article > a > div[data-screenshot="true"] {
   box-sizing: content-box;
 }
 .work-art img[data-screenshot="true"],

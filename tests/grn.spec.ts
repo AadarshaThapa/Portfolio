@@ -61,7 +61,9 @@ for (const [device, width, height] of [
         await third.click();
         await expect(third).toHaveAttribute("aria-pressed", "true");
       }
-      const link = desktop ? work.locator(".work-art") : third.getByRole("link");
+      const link = desktop ? work.locator(".work-art") : third.getByRole("link").first();
+      const source = (desktop ? work.locator(".work-links") : third).getByRole("link", { name: "GitHub" });
+      await expect(source).toHaveAttribute("href", "https://github.com/AadarshaThapa/GRNSlight");
       await expect(link).toHaveAttribute("href", canonical);
       await checkCapture(link, desktop);
       await link.click();
@@ -75,7 +77,7 @@ for (const [device, width, height] of [
       await expect(cards.locator("h2")).toHaveText([
         "LectureIQ",
         "FormFlow",
-        "Dynamic forms",
+        "Dynamic forms & field operations",
         "E-Learn Nepal",
         "Web usability",
         title,

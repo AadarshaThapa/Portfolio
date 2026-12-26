@@ -5,7 +5,9 @@ import { headings } from "@/content/inside-labels";
 import { Marquee } from "./Marquee";
 import { profile } from "@/content/profile";
 import { experience } from "@/content/experience";
+import { education } from "@/content/education";
 import { certifications } from "@/content/certifications";
+import { inside } from "@/content/inside-labels";
 import { formatDate, duration } from "@/content/dates";
 import { getPosts } from "@/lib/posts";
 import { Arrow, Emphasis, Roll } from "./Type";
@@ -89,6 +91,26 @@ function Experience() {
           </li>
         ))}
       </ul>
+      {education.length > 0 && (
+        <div className="education-strip" aria-label={inside.education}>
+          <span className="eyebrow">{inside.education}</span>
+          <ul>
+            {education.map((degree) => {
+              const gpa = degree.highlights.find((h) => /cgpa|gpa/i.test(h))?.replace(/\.$/, "");
+              return (
+                <li key={degree.id}>
+                  <span className="education-date">{degree.end ? formatDate(degree.end) : ""}</span>
+                  <strong>{degree.role}</strong>
+                  <span className="education-org">
+                    {degree.organization}
+                    {gpa ? ` · ${gpa}` : ""}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </section>
   );
 }

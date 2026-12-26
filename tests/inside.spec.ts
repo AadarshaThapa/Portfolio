@@ -211,6 +211,44 @@ test("credentials filter, keyboard preview, zoom and focus return", async ({ pag
   await expect(trigger).toBeFocused();
 });
 
+test("the hiring link leads to contact details and a local job inquiry draft", async ({ page }) => {
+  await page.goto("/");
+  const availability = page.locator(".hero-availability");
+  if (!profile.openToWork || !profile.email) {
+    await expect(availability).toHaveCount(0);
+    return;
+  }
+  await expect(availability).toBeInViewport({ ratio: 1 });
+  await availability.click();
+  const heading = page.locator(".inside-heading");
+  await expect(heading).toContainText("full-stack engineering roles");
+  await expect(heading.getByRole("link", { name: /email me/i })).toHaveAttribute(
+    "href",
+    `mailto:${profile.email}`,
+  );
+  if (profile.resume) {
+    await expect(heading.getByRole("link", { name: /view résumé/i })).toHaveAttribute("href", profile.resume);
+  }
+  const details = page.locator(".contact-columns section");
+  await expect(details).toContainText("offer, opportunity, or introduction");
+  await expect(details.getByRole("link", { name: profile.email })).toHaveAttribute(
+    "href",
+    `mailto:${profile.email}`,
+  );
+  await expect(details).toContainText("good match for my schedule and interests");
+  const form = page.locator(".inquiry-form");
+  await form.getByLabel("Your name").fill("Taylor");
+  await form.getByLabel("Email address").fill("taylor@example.com");
+  await form.getByLabel("Topic").selectOption("Job opportunity");
+  await form.getByLabel("Company").fill("Example");
+  await form.getByLabel("Message").fill("Full-stack role");
+  await form.getByRole("button", { name: /copy message/i }).click();
+  await expect(page.locator("body")).toHaveAttribute(
+    "data-test-clipboard",
+    /Topic — Job opportunity\s+Company — Example\s+Full-stack role/,
+  );
+});
+
 test("contact validates and copies locally, with no message submission", async ({ page }) => {
   await page.goto("/contact");
   const form = page.locator(".inquiry-form");

@@ -122,8 +122,8 @@
 .menu-pill {
   gap: 12px;
   padding: 8px 14px 8px 22px;
-  background: color-mix(in srgb, var(--bg) 66%, white 11%);
-  border: 1px solid #fff6;
+  background: color-mix(in srgb, var(--bg) 82%, white 6%);
+  border: 1px solid var(--line);
   border-radius: 999px;
   backdrop-filter: blur(18px);
   box-shadow: 0 10px 30px #0002;
@@ -243,6 +243,10 @@
   right: max(var(--gutter), env(safe-area-inset-right));
   z-index: 25;
 }
+/* Inner pages keep theme controls in the menu, clear of article text and headings. */
+body:has(main .inside) .fixed-toggle {
+  display: none;
+}
 .theme-toggle span {
   display: block;
   position: relative;
@@ -305,11 +309,7 @@
     height: 44px;
   }
   .fixed-toggle {
-    bottom: max(64px, env(safe-area-inset-bottom));
-  }
-  /* Inner pages keep theme controls in the menu, clear of the article text. */
-  body:has(main .inside) .fixed-toggle {
-    display: none;
+    bottom: max(18px, env(safe-area-inset-bottom));
   }
 }
 .site-nav .mark,

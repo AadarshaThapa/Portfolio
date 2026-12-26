@@ -21,8 +21,8 @@ const history: Experience[] = [
     start: "2023-06",
     end: "2024-08",
     highlights: [
-      "Built a progressive web app for creating dynamic forms and reviewing responses in custom reports and dashboards.",
-      "Developed and optimized REST APIs that connected form submissions and reporting views to the database.",
+      "Built dynamic inspection forms in JavaScript so field teams could record findings on site and reuse them in custom reports.",
+      "Developed REST APIs to save inspection responses and optimized the endpoints behind live D3.js dashboards.",
       "Created interactive D3.js charts for exploring biological data in real time.",
     ],
     tools: ["JavaScript", "D3.js", "REST APIs"],

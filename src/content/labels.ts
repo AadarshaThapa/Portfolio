@@ -21,6 +21,8 @@ export const words = {
   shortcuts: "Portfolio shortcuts",
   viewProjects: "Projects",
   viewResume: "View résumé",
+  availability: "Open to work",
+  availabilityNote: "US · Remote, hybrid or relocation",
   contact: "Contact",
   background: "Background",
   workHistory: "Full experience",
@@ -28,6 +30,8 @@ export const words = {
   selected: "Selected work",
   workTitle: "Web applications & data tools",
   cases: "View case study",
+  liveDemo: "Live demo",
+  sourceCode: "GitHub",
   projects: "All projects",
   skills: "Capabilities",
   about: "About",
@@ -67,7 +71,7 @@ export const words = {
   projectNav: "Choose a project",
   description: demoMode
     ? profile.pitch
-    : `${profile.name} is a full-stack software engineer${profile.location ? " in " + profile.location : ""} with interests in AI and distributed systems. Explore LectureIQ and other projects.`,
+    : `${profile.name} is a full-stack software engineer${profile.location ? " in " + profile.location : ""} (Java, Spring Boot, React, AWS). ${profile.openToWork ? "Open to remote, hybrid, and relocation roles across the US." : "Explore FormFlow, LectureIQ, and other projects."}`,
 };
 export const hints = {
   paper: {

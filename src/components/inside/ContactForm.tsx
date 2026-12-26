@@ -21,7 +21,7 @@ export function ContactForm({ email }: { email: string }) {
     const lines = [
       `${read("name")} <${read("email")}>`,
       read("type") && `${inquiry.type} — ${read("type")}`,
-      read("budget") && `${inquiry.budget} — ${read("budget")}`,
+      read(inquiry.detail.name) && `${inquiry.detail.label} — ${read(inquiry.detail.name)}`,
     ];
     return `${lines.filter(Boolean).join("\n")}\n\n${read("message")}`;
   }
@@ -69,14 +69,19 @@ export function ContactForm({ email }: { email: string }) {
         {inquiry.type}
         <select name="type" defaultValue="">
           <option value="">{inquiry.optional}</option>
-          {inquiry.projectTypes.map((type) => (
+          {inquiry.topics.map((type) => (
             <option key={type}>{type}</option>
           ))}
         </select>
       </label>
       <label>
-        {inquiry.budget}
-        <input name="budget" maxLength={100} placeholder={inquiry.optional} />
+        {inquiry.detail.label}
+        <input
+          name={inquiry.detail.name}
+          autoComplete={inquiry.detail.name === "company" ? "organization" : undefined}
+          maxLength={100}
+          placeholder={inquiry.optional}
+        />
       </label>
       <label>
         {inquiry.message}

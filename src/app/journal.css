@@ -59,6 +59,7 @@
 .portrait-scene {
   position: relative;
   margin-top: clamp(36px, 4.5vw, 68px);
+  padding-bottom: clamp(92px, 10vw, 152px);
 }
 .portrait-photo {
   width: clamp(260px, 32vw, 440px);
@@ -86,11 +87,11 @@
   pointer-events: none;
 }
 .hello {
-  top: 10%;
+  top: 6%;
   left: 0;
 }
 .given-name {
-  bottom: 3%;
+  bottom: 0;
   right: 0;
 }
 .portrait-hint.caps {
@@ -209,6 +210,36 @@
 .timeline-row p {
   font-size: 15px;
   line-height: 1.55;
+}
+.education-strip {
+  padding-top: 24px;
+  display: grid;
+  gap: 14px;
+}
+.education-strip ul {
+  display: grid;
+  gap: 10px;
+}
+.education-strip li {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: baseline;
+  gap: 24px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.education-date {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.education-strip strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.education-org {
+  color: var(--muted);
 }
 .writing-row {
   grid-template-columns: 3fr 8fr 0.85fr;
@@ -345,9 +376,10 @@
     max-width: 60ch;
   }
   .timeline-row,
-  .writing-row {
+  .writing-row,
+  .education-strip li {
     grid-template-columns: 1fr;
-    gap: 8px;
+    gap: 6px;
   }
   .timeline-title a {
     min-height: 36px;
@@ -368,17 +400,29 @@
   }
 }
 @media (max-width: 767px) {
+  .portrait-scene {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-bottom: 0;
+  }
   .portrait-scene .display {
-    --display: 13.4vw;
+    position: static;
+    --display: 13vw;
+  }
+  .portrait-photo {
+    width: min(76vw, 340px);
+    max-width: 100%;
   }
   .hello {
-    top: 6%;
+    order: -1;
+    align-self: flex-start;
   }
   .given-name {
-    bottom: -6%;
+    align-self: flex-end;
   }
   .portrait-hint.caps {
-    margin-top: 34px;
+    margin-top: 20px;
   }
   .site-footer {
     gap: 54px;
@@ -395,7 +439,7 @@
     padding-inline: 6px;
   }
   .footer-bottom {
-    padding-right: 72px;
+    padding-right: 84px;
   }
   .footer-bottom > div {
     gap: 10px;

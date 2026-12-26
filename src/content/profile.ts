@@ -16,6 +16,7 @@ export interface Profile {
   position: string;
   company: string;
   location: string;
+  openToWork: boolean;
   statement: string;
   pitch: string;
   bio: string[];
@@ -78,16 +79,17 @@ export const profile: Profile = {
   position: demoMode ? example.position : "Java · Spring Boot · React · AWS",
   company: "", // Neither CV lists a current employer.
   location: demoMode ? example.location : currentLocation,
+  openToWork: !demoMode,
   statement: demoMode
     ? ""
-    : "I built REST APIs for live dashboards at Procit and worked on semantic search for LectureIQ. I’m interested in applied AI and distributed systems.",
+    : "I built inspection-report APIs at Procit, versioned forms in FormFlow, and semantic search for LectureIQ. M.S. CS grad (4.0 GPA) open to remote, hybrid, or relocation in the US.",
   pitch: demoMode
     ? example.pitch
-    : "My primary interests lie at the intersection of artificial intelligence, information retrieval and human–computer interaction. I’m particularly interested in how people discover, interpret and interact with complex information.",
+    : "My primary interests are AI algorithms, full-stack development, distributed systems and biological data analysis. I’m particularly interested in how people discover, interpret and interact with complex information.",
   bio: demoMode
     ? example.bio
     : [
-        `I’m a **full-stack software engineer**${currentLocation ? " based in " + currentLocation : ""}. I work with **Java, Spring Boot, React and AWS**. At Procit B.V., I built a progressive web app that collected form responses and displayed them on live D3.js dashboards.`,
+        `I’m a **full-stack software engineer**${currentLocation ? " based in " + currentLocation : ""}. I work with **Java, Spring Boot, React and AWS**. At Procit B.V., I built inspection forms and live D3.js dashboards for a progressive web app.`,
         "I’m interested in **AI and distributed systems**. My data science coursework at Wright State University and research in human-computer interaction (HCI) at Kathmandu University shape how I design search and visualization tools.",
       ],
   journey: demoMode
@@ -98,8 +100,8 @@ export const profile: Profile = {
           body: "At Kathmandu University, I studied computer engineering and worked on a research project about usability. We looked at a deceptively simple question. When someone opens a web application, how do they know what they can do next?\n\nI reviewed existing applications, led cognitive walkthroughs and heuristic evaluations, and collected feedback through a survey. In a walkthrough, even a small pause between clicking a button and seeing a response deserves attention. The person using the page has to decide whether to wait or try again.",
         },
         {
-          title: "From a form to a report",
-          body: "I joined Procit B.V. as a software engineer in June 2023. I worked on a progressive web app for dynamic forms, reports and dashboards. The job took me through the whole application, from APIs connecting the database to the browser to the D3.js views that displayed incoming data.\n\nA form and a dashboard offer two views of the same information. Someone entering a response needs to know the app received it. Someone reading a report needs to know what that response changed.",
+          title: "From an inspection to a report",
+          body: "I joined Procit B.V. as a software engineer in June 2023. I worked on a progressive web app that field teams used to complete inspections. I built the JavaScript form interface, the REST APIs that stored and retrieved responses, and D3.js dashboards.\n\nOne detail mattered on both sides of the application. A rating like “poor” only makes sense if the person reading the report can tell which part the technician inspected. Different clients used different checklists, so the report needed to keep each answer with its question.",
         },
         {
           title: "Making dense data readable",

@@ -1,6 +1,8 @@
 import { ContactForm } from "@/components/inside/ContactForm";
 import { Action, Page } from "@/components/inside/Page";
+import { Emphasis } from "@/components/Type";
 import { headings, inquiry, inside } from "@/content/inside-labels";
+import { words } from "@/content/labels";
 import { profile } from "@/content/profile";
 import { pageMeta } from "@/lib/meta";
 
@@ -9,15 +11,43 @@ export const metadata = pageMeta(heading.label, "/contact", heading.summary);
 
 export default function ContactPage() {
   const { email, location, socials } = profile;
+  const showInvitation = profile.openToWork && !!email;
   return (
-    <Page heading={{ ...heading, summary: email ? heading.summary : "" }}>
+    <Page
+      heading={{ ...heading, summary: email ? heading.summary : "" }}
+      actions={
+        showInvitation && (
+          <>
+            <Action href={`mailto:${email}`} text={inquiry.emailMe} />
+            {profile.resume && (
+              <a className="action" href={profile.resume} target="_blank" rel="noopener noreferrer">
+                {words.viewResume}
+              </a>
+            )}
+          </>
+        )
+      }
+    >
       <div className="contact-columns">
         <section>
           <h2 className="eyebrow">{inquiry.direct}</h2>
-          <p>{email ? inquiry.draft : inquiry.unavailable}</p>
+          {showInvitation && (
+            <>
+              <p>
+                <Emphasis text={inquiry.invitation} />{" "}
+                <a className="contact-email" href={`mailto:${email}`}>
+                  <strong>{email}</strong>
+                </a>
+              </p>
+              <p>
+                <Emphasis text={inquiry.response} />
+              </p>
+            </>
+          )}
+          {!email && <p>{inquiry.unavailable}</p>}
           {email.endsWith("@example.com") && <p>{inquiry.example}</p>}
           <dl>
-            {email && (
+            {email && !showInvitation && (
               <div>
                 <dt className="inside-meta">{inside.email}</dt>
                 <dd>

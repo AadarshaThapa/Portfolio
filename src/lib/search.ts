@@ -55,7 +55,17 @@ export function searchIndex(): Entry[] {
       path: "/contact",
       title: info("/contact"),
       detail: profile.email || profile.location,
-      keywords: words.email + " " + profile.location + " " + profile.socials.map((s) => s.label).join(" "),
+      keywords: [
+        words.email,
+        profile.location,
+        ...profile.socials.map((s) => s.label),
+        ...(profile.openToWork
+          ? [
+              words.availability,
+              "hire hiring jobs job offer opportunity introduction recruiting availability",
+            ]
+          : []),
+      ].join(" "),
     },
     {
       path: "/certifications",

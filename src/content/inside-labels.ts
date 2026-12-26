@@ -1,4 +1,4 @@
-import { demoMode } from "./profile";
+import { demoMode, profile } from "./profile";
 // Page headings and interface copy. Personal details and records live in their own files.
 export type PageTitle = {
   label: string;
@@ -17,7 +17,7 @@ export const headings = {
     muted: "history.",
     summary: demoMode
       ? "Example roles and studies for the portfolio preview."
-      : "I built REST APIs, web applications and D3.js dashboards at Procit B.V. My research at Kathmandu University focused on how people use web applications.",
+      : "At Procit B.V., I built inspection forms, REST APIs and D3.js dashboards. My research at Kathmandu University focused on how people use web applications.",
   },
   projects: {
     label: "Project index",
@@ -25,7 +25,7 @@ export const headings = {
     muted: "studies.",
     summary: demoMode
       ? "Six concept projects exploring everyday tools and interactions."
-      : "Explore semantic search in LectureIQ, versioned forms in Spring Boot and live reporting at Procit B.V. Each case study covers my role and the decisions behind the work.",
+      : "Explore semantic search in LectureIQ, versioned forms in Spring Boot and field inspection software at Procit B.V. Each case study covers my role and the decisions behind the work.",
   },
   creations: {
     label: "Creations",
@@ -61,7 +61,9 @@ export const headings = {
     label: "Contact",
     title: "Get in",
     muted: "touch.",
-    summary: "Tell me what you’re working on, the kind of help you need and when you’d like to start.",
+    summary: profile.openToWork
+      ? "I’m open to full-stack engineering roles — remote, hybrid, or relocation across the US."
+      : "Tell me what you’re working on, the kind of help you need and when you’d like to start.",
   },
   privacy: { label: "Privacy", title: "How this site uses", muted: "data." },
   missing: {
@@ -127,21 +129,29 @@ export const inside = {
 
 export const inquiry = {
   direct: "Contact details",
+  invitation:
+    "If you have an **offer, opportunity, or introduction** that might make my life more interesting, feel free to email me at",
+  response: "I’ll definitely respond to proposals that are a **good match for my schedule and interests.**",
+  emailMe: "Email me",
   location: "Location",
   namePlaceholder: "Full name",
   emailPlaceholder: "you@example.com",
   messagePlaceholder: "What do you have in mind?",
-  draft:
-    "This form opens a draft in your email app. Review the message and send it there, or copy it to use elsewhere.",
   example: "This is a demo address. Messages sent here won’t reach me.",
   unavailable: "Email inquiries are currently unavailable.",
   name: "Your name",
   email: "Email address",
   message: "Message",
-  type: "Project type",
-  budget: "Budget",
+  type: profile.openToWork ? "Topic" : "Project type",
+  detail: profile.openToWork ? { name: "company", label: "Company" } : { name: "budget", label: "Budget" },
   optional: "Optional",
-  projectTypes: ["Website", "Application", "Consulting", "Other"],
+  topics: [
+    ...(profile.openToWork ? ["Job opportunity", "Introduction", "Research"] : []),
+    "Website",
+    "Application",
+    "Consulting",
+    "Other",
+  ],
   subject: "Portfolio inquiry",
   open: "Open email app",
   copy: "Copy message",

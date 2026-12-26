@@ -65,6 +65,15 @@
   font-size: clamp(16px, 1.35vw, 20px);
   line-height: 1.45;
   text-wrap: pretty;
+  /* Paper behind the summary keeps ink and sparks from covering it. */
+  position: relative;
+  color: var(--ink);
+  background: var(--bg);
+  box-shadow: 0 0 14px 12px var(--bg);
+}
+/* The title stays above the soft edge of that paper. */
+.hero .display {
+  z-index: 1;
 }
 /* Use the open space beside the second line of the title on wide screens. */
 @media (min-width: 1100px) {
@@ -130,15 +139,10 @@
   display: block;
   opacity: 0.85;
 }
-.hero-stack,
 .hero-links a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-.hero-stack:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 .hero-links {
   display: flex;
@@ -307,7 +311,7 @@
   display: flex;
   align-items: center;
   gap: 32px;
-  top: 4vh;
+  top: calc(61px + 3vh);
   color: var(--muted);
 }
 .work-count {

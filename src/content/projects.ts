@@ -18,6 +18,7 @@ export interface Project {
   timeline: string;
   sections: Chapter[];
   demo?: boolean;
+  hidden?: boolean; // Keep the record but leave it off the site.
 }
 
 // TODO: use a new slug for each case study and omit demo on real projects.
@@ -320,4 +321,6 @@ const records: Project[] = [
 ];
 
 // File order determines the full project index and next-project links.
-export const projects = (demoMode ? records : caseStudies).filter(visible);
+export const projects = (demoMode ? records : caseStudies).filter(
+  (project) => visible(project) && !project.hidden,
+);

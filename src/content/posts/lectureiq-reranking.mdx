@@ -1,7 +1,7 @@
 ---
 title: "When reranking made my semantic search worse"
 date: "2026-12-21T19:00:00Z"
-excerpt: "I tested the same 24 questions with and without a cross-encoder in LectureIQ. The simpler search returned more of the passages I was looking for."
+excerpt: "I tested the same 24 questions with and without a cross-encoder in LectureIQ. The simpler search found more of the right passages, so I removed the extra model from my copy."
 cover:
   src: "/art/cv-lecture-detail.svg"
   alt: "A highlighted passage at 12:48 in an illustrated LectureIQ transcript"
@@ -37,10 +37,18 @@ for row in results:
         print(row["query"])
 ```
 
+## Why I removed it
+
+The reranker added a second model to load and another scoring step to every search. In return, it found fewer of the right passages. I took it out of my own copy of LectureIQ and ran the same 24 questions through the simpler code. The rankings matched the vector search results above.
+
+The question-answering feature used the same reranker to choose passages for the language model, so I removed it there too. The team repository still includes it.
+
+This test only measured search. I haven’t measured whether the answers changed.
+
 ## What I would test next
 
 I wrote the questions and chose the expected answers myself. One short, clean transcript gives the search system an unusually small set of alternatives. A student might also accept more than one relevant passage. This test tells me where to look for failures, but it cannot establish which method works better across real lectures.
 
-Before keeping the extra model, I’d collect questions from students, have a second reader mark acceptable timestamps and compare the time it takes to reach a useful clip. I’d also repeat the test on machine transcripts to separate ranking mistakes from transcription errors.
+Before adding a reranker back, I’d collect questions from students, have a second reader mark acceptable timestamps and compare the time it takes to reach a useful clip. I’d also repeat the test on machine transcripts to separate ranking mistakes from transcription errors.
 
 [Reproduce the comparison](https://github.com/AadarshaThapa/Portfolio/tree/main/benchmarks/lectureiq) or [see my contributions to LectureIQ](/projects/lectureiq/#contributions).

@@ -133,6 +133,7 @@ export const caseStudies: Project[] = [
   },
   {
     slug: "e-learn-nepal",
+    hidden: true,
     title: "E-Learn Nepal",
     categories: ["Web", "Research"],
     role: "Web Development",

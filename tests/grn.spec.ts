@@ -78,14 +78,13 @@ for (const [device, width, height] of [
         "LectureIQ",
         "FormFlow",
         "Dynamic forms & field operations",
-        "E-Learn Nepal",
         "Web usability",
         title,
       ]);
       await expect(page.locator('main a[href*="protein-structures"]')).toHaveCount(0);
       const card = cards.filter({ hasText: title });
       await expect(card).toHaveAttribute("href", canonical);
-      await expect(card).toContainText("06");
+      await expect(card).toContainText("05");
       await expect(card.locator("p")).toHaveText(summary);
       await expect(card.locator("strong")).toHaveText("gene regulatory network explorer");
       await expect(card).toContainText(tools.join(" "));

@@ -82,6 +82,9 @@ const studies: Creation[] = [
     href: "/projects/web-usability",
   },
 ];
-export const creations = (demoMode ? records : studies)
+// Set to true to show the gallery on Projects again.
+const showStudies: boolean = false;
+
+export const creations = (demoMode ? records : showStudies ? studies : [])
   .filter(visible)
   .sort((a, b) => b.date.localeCompare(a.date));

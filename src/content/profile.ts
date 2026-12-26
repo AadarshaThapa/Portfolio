@@ -13,8 +13,6 @@ export interface Profile {
   lastName: string;
   readonly name: string;
   roles: [string, string][];
-  position: string;
-  company: string;
   location: string;
   openToWork: boolean;
   statement: string;
@@ -31,7 +29,6 @@ export interface Profile {
 
 // Sample copy for the preview. Edit your own details in profile below.
 const example = {
-  position: "Independent projects",
   location: "Portfolio demo",
   email: "aadarsha@example.com",
   portrait: {
@@ -76,8 +73,6 @@ export const profile: Profile = {
         ["Creative", "Developer"],
       ]
     : [["Full Stack", "Engineer"]],
-  position: demoMode ? example.position : "Java · Spring Boot · React · AWS",
-  company: "", // Neither CV lists a current employer.
   location: demoMode ? example.location : currentLocation,
   openToWork: !demoMode,
   statement: demoMode
@@ -85,11 +80,11 @@ export const profile: Profile = {
     : "Full-stack engineer working across Java, Spring Boot, React and AWS. I care about scalable distributed systems, reliable APIs and AI applications using RAG, LangChain and LangGraph that make complex information easier to use.",
   pitch: demoMode
     ? example.pitch
-    : "My primary interests are AI algorithms, full-stack development, distributed systems and biological data analysis. I’m particularly interested in how people discover, interpret and interact with complex information.",
+    : "I’m looking for a full-stack or backend role on a team building AI-powered or data-heavy products, where I can own features from the database to the interface.",
   bio: demoMode
     ? example.bio
     : [
-        `I’m a **full-stack software engineer**${currentLocation ? " based in " + currentLocation : ""}. I work with **Java, Spring Boot, React and AWS**. At Procit B.V., I built inspection forms and live D3.js dashboards for a progressive web app.`,
+        `I’m a **full-stack software engineer**${currentLocation ? " based in " + currentLocation : ""}. At Procit B.V., I built inspection forms, REST APIs and live D3.js dashboards for a progressive web app.`,
         "I’m interested in **AI and distributed systems**. My data science coursework at Wright State University and research in human-computer interaction (HCI) at Kathmandu University shape how I design search and visualization tools.",
       ],
   journey: demoMode

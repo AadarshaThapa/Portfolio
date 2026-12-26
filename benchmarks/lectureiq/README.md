@@ -5,7 +5,7 @@
 | Web app with reranking | 8/24 | 20/24 | 21/24 |
 | Vector search alone | 16/24 | 24/24 | 24/24 |
 
-For “How do we avoid charging a customer twice?” vector search placed the passage on idempotency at 01:00 first. Reranking moved it below a passage on the transactional outbox at 02:00. Across this test, reranking moved four expected passages out of the first three. Testing with more lectures and questions from students would help determine whether this pattern holds.
+For “How do we avoid charging a customer twice?” vector search placed the passage on idempotency at 01:00 first. Reranking moved it below a passage on the transactional outbox at 02:00. Across this test, reranking moved four expected passages out of the first three. Testing with more lectures and questions from students would help determine whether this pattern holds. After this check I removed the reranker from my own copy of LectureIQ. The team repository still includes it.
 
 ## Test design
 

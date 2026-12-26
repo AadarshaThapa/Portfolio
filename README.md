@@ -56,7 +56,7 @@ The browser tests reuse a server on port 3000 or start a development server. Run
 
 ## Homepage and navigation
 
-The hero links to projects, résumé viewing and download, contact, GitHub and skills. A short introduction leads into Experience, three featured projects, skills, About and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has six case studies, category filters and the Creations gallery.
+The hero links to projects, résumé viewing and download, contact and GitHub. A short introduction leads into Experience, three featured projects, skills, About and recent writing. [Projects](https://aadarshathapa.github.io/projects/) has five case studies and category filters.
 
 ## FormFlow
 

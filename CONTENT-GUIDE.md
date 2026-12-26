@@ -8,7 +8,7 @@ The profile combines the two supplied CVs. The more recent version supplies the 
 
 1. Check `firstName`, `lastName` and `roles`. A single pair of lines such as `["Full Stack", "Engineer"]` keeps the headline steady. If you add more pairs, the first still supplies the accessible heading. The `position` line highlights core technologies and links to the full skills list. Projects, résumé and GitHub shortcuts appear when their data is present.
 2. Set `currentLocation` at the top of the file. It feeds the biography, homepage, contact page, footer, search and site description. Edit the values on the right of each `demoMode ? example.field : value` expression. The final value is the one shown on the CV site. Keep optional fields empty when they do not apply. Update the PDF separately when changing your location or coursework.
-3. Use `statement` for one sentence beneath the hero title. Follow it with a short `pitch` naming concrete work. These two fields use plain text. Review the two `bio` paragraphs and optional `journey` chapters. Use `**double asterisks**` for emphasis in biography paragraphs and project summaries.
+3. Use `statement` for one sentence beneath the hero title. Follow it with a short `pitch` describing the role you want. These two fields use plain text. Review the two `bio` paragraphs and optional `journey` chapters. Use `**double asterisks**` for emphasis in biography paragraphs and project summaries.
 4. The Pages build supplies `https://aadarshathapa.github.io` as `NEXT_PUBLIC_SITE_URL`. Override that environment variable for a different host. Check canonical URLs, the sitemap, the résumé link and social cards when changing the origin.
 
 ## Content map
@@ -17,7 +17,7 @@ All paths in this table are relative to [src/content](src/content). Add personal
 
 | Area | File | Fields and behavior |
 | --- | --- | --- |
-| Wordmark, hero, introduction | [profile.ts](src/content/profile.ts) | `firstName`, `lastName`, `roles`, `statement`, `position`, `company`, `location`, `pitch`. The full name comes from the two name fields. |
+| Wordmark, hero, introduction | [profile.ts](src/content/profile.ts) | `firstName`, `lastName`, `roles`, `statement`, `location`, `pitch`. The full name comes from the two name fields. |
 | Home biography, /about, /journey | [profile.ts](src/content/profile.ts) | `portrait`, `bio`, `journey`. About links to Journey when chapters exist. Each chapter has a unique `title` and a `body`. Separate paragraphs with `\n\n`. |
 | Footer, contact and social links | [profile.ts](src/content/profile.ts) | `email`, `socials`, `location`, `resume`, optional `credit`. Use `{ label, href }` for a link. Use labels such as `LinkedIn` and `GitHub`. An empty array hides social actions. |
 | Desktop and mobile menus | [navigation.ts](src/content/navigation.ts) | One `navigation` array supplies six direct links in order. About, Experience, Projects, Research, Blog and Contact share the same destinations on both layouts. Blog uses `/blogs`. `currentSection` associates secondary pages with their parent links. |
@@ -28,7 +28,7 @@ All paths in this table are relative to [src/content](src/content). Add personal
 | Research, /research | [research.ts](src/content/research.ts) | Link each question to a case study by `slug`. Set the context, area, question and paragraphs in `body`. Only topics linked to visible projects appear. Keep study methods and project descriptions distinct from measured findings. |
 | Skills, search and /about | [skills.ts](src/content/skills.ts) | Add a group with a unique `id`, a `title` and a list of `items` in `published`. Search links to `/about#skills-<id>`. Choose a shorter list for the homepage marquee in `featured` using the same spellings. Only list a tool under an employer or project when you used it there. |
 | Experience and studies | [experience.ts](src/content/experience.ts), [education.ts](src/content/education.ts) | Add to `history` or `studies`. A blank start date with a known end month is supported for education. Set a stable `id`, `role` or program, `organization`, `start`, optional `end`, `highlights`, `tools` and optional `href`. Omit `end` for an ongoing role. |
-| Creations, /projects#creations | [creations.ts](src/content/creations.ts) | Add `id`, `title`, `date`, `description`, `cover`, `tools` and optional `href` to `studies`. The original `/creations` route uses the same gallery. |
+| Creations, /projects#creations | [creations.ts](src/content/creations.ts) | Add `id`, `title`, `date`, `description`, `cover`, `tools` and optional `href` to `studies`, then set `showStudies` to true. The gallery is currently hidden. The original `/creations` route uses the same gallery. |
 | Education & Credentials, /certifications | [certifications.ts](src/content/certifications.ts) | About and Experience link to this page. Degree summaries use `education.ts` and the graphics `public/art/graduate.svg` and `public/art/undergrad.svg`. Update their lettering when changing a degree. Add independent credentials to `published`. The first image in `previews` is the thumbnail. Extra images appear in the viewer. An empty list hides the viewer action. `document` and `verify` are optional. |
 | Latest writing, /blogs and individual posts | [posts/](src/content/posts) | Use one local `.mdx` file per post. Omit `demo: true` for CV mode. The filename without its extension is the URL slug. Dates determine order. The homepage uses the three most recent posts. |
 | Dates and durations | [dates.ts](src/content/dates.ts) | Use ISO dates like `2025-07-23`. Durations include the start and end calendar months. Dates display in UTC. |
@@ -132,7 +132,7 @@ Second-level headings populate the table of contents. Add a language after the o
 
 ## Before publishing
 
-- [ ] Keep `demoMode` false. Review the published notes, their dates, all six case studies and the illustrated education summaries. Demo assets remain in public/art until removed.
+- [ ] Keep `demoMode` false. Review the published notes, their dates, all five public case studies and the illustrated education summaries. Demo assets remain in public/art until removed.
 - [ ] Confirm the first role, all names, dates, qualifications, responsibilities and links. Remove any link to a demo case study. Check that private details have been removed from previews, PDFs and file metadata.
 - [ ] Set `siteUrl`, review the site description and inspect social previews, canonical URLs, sitemap and robots output. Both demo mode and a blank site URL turn indexing off.
 - [ ] Verify the recipient in a local draft and test the copy alternative. The form opens an email app. The visitor sends the draft there. No delivery service is configured.

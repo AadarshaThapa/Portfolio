@@ -5,7 +5,7 @@ export const lecture = {
   watch: "Watch demo · 30s",
   title: "Finding a passage in LectureIQ",
   demo: "/lectureiq/demo.mp4",
-  note: "Silent recording of the LectureIQ interface using a synthetic lecture and saved results from the retrieval test.",
+  note: "Silent recording of the LectureIQ interface using a synthetic lecture and saved results from the retrieval test. It shows the team version, which includes reranking.",
   transcriptLabel: "Read the demo transcript",
   transcript: [
     [
@@ -28,7 +28,7 @@ export const lecture = {
     },
     {
       title: "Semantic search",
-      body: "I encoded the passages with Sentence Transformers, stored their vectors in Qdrant and added a cross-encoder to rerank results.",
+      body: "I encoded the passages with Sentence Transformers and stored their vectors in Qdrant. I also added a cross-encoder to rerank results, then took it out of my own copy after my test showed it made search worse.",
       commit: "4b3f3a2b61eb81ad86b6ad50641f7ac14e05af06",
     },
     {
@@ -77,12 +77,12 @@ export const lecture = {
   method:
     "Each of 24 questions had one expected timestamp in a synthetic, 24-passage lecture. The table counts how often the expected passage appeared in the first result, first three or first five.",
   columns: ["Search method", "Top 1", "Top 3", "Top 5"],
-  reranked: "App with reranking",
-  baseline: "Vector search alone",
+  reranked: "With reranking (team version)",
+  baseline: "Vector search alone (my copy)",
   finding:
     "Reranking pushed four target passages out of the top three. For the question about duplicate charges, it moved the right passage from first to second, behind a passage about saving order events.",
   followUp:
-    "I’d compare both methods on longer lectures with questions from students before deciding whether to keep the reranker.",
+    "I removed the reranker from my own copy because it added a second model and returned fewer of the right passages. The team version still uses it. Next, I’d repeat the comparison on longer lectures with questions from students.",
   evaluationLink: "Reproduce the test",
   evaluationHref: "https://github.com/AadarshaThapa/Portfolio/tree/main/benchmarks/lectureiq",
   limitations:

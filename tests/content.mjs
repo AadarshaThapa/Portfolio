@@ -60,9 +60,7 @@ function fixture(projects = []) {
   load("content/projects").projects = projects;
   load("lib/posts").getPosts = () => [];
   Object.assign(load("content/profile").profile, {
-    position: "",
     location: "",
-    company: "",
     statement: "",
     pitch: "",
     email: "",
@@ -92,7 +90,7 @@ const longProject = {
   sections: [],
 };
 
-test("the homepage highlights three projects and the index keeps all six case studies in order", () => {
+test("the homepage highlights three projects and the index keeps all five case studies in order", () => {
   const load = scenario();
   const projects = load("content/projects").projects;
   const featured = projects
@@ -104,7 +102,7 @@ test("the homepage highlights three projects and the index keeps all six case st
   );
   assert.deepEqual(
     projects.map((project) => project.slug),
-    ["lectureiq", "formflow", "dynamic-forms", "e-learn-nepal", "web-usability", "gene-networks"],
+    ["lectureiq", "formflow", "dynamic-forms", "web-usability", "gene-networks"],
   );
   const home = render(load("components/Work").default);
   const index = render(load("app/(inside)/projects/page").default);

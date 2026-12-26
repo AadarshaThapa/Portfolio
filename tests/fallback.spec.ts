@@ -115,7 +115,7 @@ test("seven viewport widths, usable hero and routes", async ({ page }) => {
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
       expect(overflow, url + " at " + width).toBeLessThanOrEqual(1);
       if (url === "/") {
-        for (const link of await page.locator(".hero-links a, .hero-stack, .hero-statement").all()) {
+        for (const link of await page.locator(".hero-links a, .hero-statement").all()) {
           await expect(link).toBeInViewport({ ratio: 0.99 });
         }
         const data = await page

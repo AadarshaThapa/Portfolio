@@ -24,7 +24,7 @@ export const words = {
   availability: "Open to work",
   availabilityNote: "US · Remote, hybrid or relocation",
   contact: "Contact",
-  background: "Background",
+  background: demoMode ? "Background" : "What I’m looking for",
   workHistory: "Full experience",
   technicalSkills: "Technical skills",
   selected: "Selected work",

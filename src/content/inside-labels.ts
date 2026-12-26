@@ -129,9 +129,9 @@ export const inside = {
 
 export const inquiry = {
   direct: "Contact details",
-  invitation:
-    "If you have an **offer, opportunity, or introduction** that might make my life more interesting, feel free to email me at",
-  response: "I’ll definitely respond to proposals that are a **good match for my schedule and interests.**",
+  invitation: "Hiring for a **full-stack or backend role**? I’d love to hear about it. Email me at",
+  response:
+    "A link to the job description helps. I’m also happy to answer questions about any project on this site.",
   emailMe: "Email me",
   location: "Location",
   namePlaceholder: "Full name",
@@ -146,10 +146,9 @@ export const inquiry = {
   detail: profile.openToWork ? { name: "company", label: "Company" } : { name: "budget", label: "Budget" },
   optional: "Optional",
   topics: [
-    ...(profile.openToWork ? ["Job opportunity", "Introduction", "Research"] : []),
-    "Website",
-    "Application",
-    "Consulting",
+    ...(profile.openToWork
+      ? ["Job opportunity", "Introduction", "Research"]
+      : ["Website", "Application", "Consulting"]),
     "Other",
   ],
   subject: "Portfolio inquiry",

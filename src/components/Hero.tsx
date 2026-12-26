@@ -10,7 +10,7 @@ import { Surface } from "@/effects";
 
 const roles = profile.roles.length ? profile.roles : [[profile.firstName, profile.lastName]];
 const github = profile.socials.find((item) => item.label.toLowerCase() === "github");
-export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkills: boolean }) {
+export function Hero({ hasProjects }: { hasProjects: boolean }) {
   const { motion, theme } = usePreferences();
   const [idx, cycle] = useState(0);
   const wrap = useRef<HTMLHeadingElement>(null);
@@ -24,7 +24,6 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
     return () => clearInterval(interval);
   }, [motion]);
   const index = motion ? idx : 0;
-  const stack = [profile.position, profile.company].filter(Boolean).join(" · ");
   useEffect(() => {
     const el = wrap.current!;
     const fit = () => {
@@ -69,23 +68,10 @@ export function Hero({ hasProjects, hasSkills }: { hasProjects: boolean; hasSkil
             </span>
           ))}
         </h1>
-        {profile.statement && <p className="hero-statement difference">{profile.statement}</p>}
+        {profile.statement && <p className="hero-statement">{profile.statement}</p>}
       </div>
       <div className="hero-baseline difference">
-        <div className="hero-meta caps">
-          {stack && hasSkills ? (
-            <Link
-              href="/about#skills"
-              className="hero-stack"
-              aria-label={words.technicalSkills + " — " + stack}
-            >
-              {stack} <Arrow direction="up-right" />
-            </Link>
-          ) : (
-            stack
-          )}
-          {profile.location && <span>{profile.location}</span>}
-        </div>
+        <div className="hero-meta caps">{profile.location && <span>{profile.location}</span>}</div>
         <div className="hero-center">
           {(hasProjects || profile.resume || github?.href || profile.email) && (
             <nav className="hero-links caps" aria-label={words.shortcuts}>

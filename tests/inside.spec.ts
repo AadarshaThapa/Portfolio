@@ -230,12 +230,14 @@ test("the hiring link leads to contact details and a local job inquiry draft", a
     await expect(heading.getByRole("link", { name: /view résumé/i })).toHaveAttribute("href", profile.resume);
   }
   const details = page.locator(".contact-columns section");
-  await expect(details).toContainText("offer, opportunity, or introduction");
+  await expect(details).toContainText("full-stack or backend role");
   await expect(details.getByRole("link", { name: profile.email })).toHaveAttribute(
     "href",
     `mailto:${profile.email}`,
   );
-  await expect(details).toContainText("good match for my schedule and interests");
+  const topics = await page.locator(".inquiry-form select option").allTextContents();
+  expect(topics).toContain("Job opportunity");
+  for (const freelance of ["Website", "Consulting"]) expect(topics).not.toContain(freelance);
   const form = page.locator(".inquiry-form");
   await form.getByLabel("Your name").fill("Taylor");
   await form.getByLabel("Email address").fill("taylor@example.com");

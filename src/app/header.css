@@ -110,11 +110,15 @@
   height: 1.5px;
   background: currentColor;
 }
+/* A solid bar, so page text scrolls beneath the controls instead of behind them. */
 .float-controls {
   position: fixed;
   z-index: 29;
-  top: clamp(18px, 2.4vw, 32px);
-  right: var(--gutter);
+  inset: 0 0 auto;
+  justify-content: flex-end;
+  padding: 10px var(--gutter);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
   gap: 10px;
   animation: drop 0.38s var(--ease);
   color: var(--ink);
@@ -243,8 +247,8 @@
   right: max(var(--gutter), env(safe-area-inset-right));
   z-index: 25;
 }
-/* Inner pages keep theme controls in the menu, clear of article text and headings. */
-body:has(main .inside) .fixed-toggle {
+/* Inner pages and the scrolled homepage keep theme controls in the menu, clear of text. */
+body:has(main .inside, .float-controls) .fixed-toggle {
   display: none;
 }
 .theme-toggle span {

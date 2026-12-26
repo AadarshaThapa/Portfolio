@@ -2,11 +2,11 @@
 
 ## Current homepage and navigation
 
-The hero keeps the Full Stack Engineer heading and adds one sentence about full-stack applications, backend systems and AI. The first ink drop is smaller and offset from the title. Automatic drops use lower density, especially on phones. Pointer input retains full-strength ink. The first screen links directly to projects, the résumé, GitHub and grouped skills.
+The hero keeps the Full Stack Engineer heading and adds one sentence about full-stack applications, backend systems and AI. The first ink drop is smaller and offset from the title. Automatic drops use lower density, especially on phones. Pointer input retains full-strength ink. The first screen links directly to projects, the résumé, GitHub and contact. The summary sits on its own patch of paper so ink never covers it. Once the page scrolls, the search and menu controls sit in a solid bar and text passes beneath it.
 
-The hero names work at Procit and on LectureIQ. A fully visible introduction and employment history precede Selected Work, which features LectureIQ, Dynamic forms & field operations and GRN Visualizer. Short screens, phones and reduced motion use a stacked list. Projects lists six case studies and the Creations gallery.
+The hero summarizes skills and interests. One line about the role Aadarsha wants and the employment history precede Selected Work, which features FormFlow, LectureIQ and GRN Visualizer. Short screens, phones and reduced motion use a stacked list. Projects lists five case studies. E-Learn Nepal is marked `hidden` and the Creations gallery is switched off by `showStudies`. Both records stay in the source.
 
-GRN Visualizer occupies the fifth slot at `/projects/gene-networks/`. The retired `/projects/protein-structures/` route forwards old bookmarks with an HTTP redirect on Next.js and an immediate HTML refresh on GitHub Pages. The exported page also includes a canonical link, a noindex directive and a manual link. Only the current project record feeds the list, search, sitemap and next-project navigation.
+GRN Visualizer is the last of the five case studies at `/projects/gene-networks/`. The retired `/projects/protein-structures/` route forwards old bookmarks with an HTTP redirect on Next.js and an immediate HTML refresh on GitHub Pages. The exported page also includes a canonical link, a noindex directive and a manual link. Only the current project record feeds the list, search, sitemap and next-project navigation.
 
 The measurements below use Chromium with motion enabled, after fonts load. The first job is measured from the top of the document to the first employment row. The Experience link also opens the full work history directly.
 
@@ -16,7 +16,7 @@ The measurements below use Chromium with motion enabled, after fonts load. The f
 | 1366 × 768, revised export | 3.25 screens | 6.86 screens |
 | 390 × 844, revised export | 1.95 screens | 4.99 screens |
 
-Both menus have six direct links in the same order. About links to Journey. About and Experience link to Education & Credentials at `/certifications`. Projects links to `#creations` and the old `/creations` page remains available. Research connects the Kathmandu University study to applied work on LectureIQ and E-Learn Nepal. Blog retains `/blogs`. Contact still opens a local email draft.
+Both menus have six direct links in the same order. About links to Journey. About and Experience link to Education & Credentials at `/certifications`. Research connects the Kathmandu University study to applied work on LectureIQ. Blog retains `/blogs`. Contact still opens a local email draft.
 
 ## LectureIQ evidence
 
@@ -24,7 +24,7 @@ Both menus have six direct links in the same order. About links to Journey. Abou
 
 The [30-second silent recording and two screenshots](../public/lectureiq/) show the unmodified [portal at commit d255af3](https://github.com/Deepak878/LectureIQ/tree/d255af31ef312518563d3cd8cb6feb7db98453de) with local sample slides, a synthetic transcript and a saved `/search` response from the evaluation. The recording demonstrates navigation and playback. It cannot establish search latency.
 
-The [retrieval check](../benchmarks/lectureiq/README.md) compares the web app’s reranking with vector search alone. The expected passage appeared in the first three results for 20 of 24 questions with reranking and 24 of 24 with vector search alone. These figures apply to one synthetic lecture. For the question shown in the demo, reranking moved the expected passage from first to second place.
+The [retrieval check](../benchmarks/lectureiq/README.md) compares the web app’s reranking with vector search alone. The expected passage appeared in the first three results for 20 of 24 questions with reranking and 24 of 24 with vector search alone. These figures apply to one synthetic lecture. For the question shown in the demo, reranking moved the expected passage from first to second place. Aadarsha’s own copy of LectureIQ no longer uses the reranker, while the team repository still does. A rerun without it reproduced the vector search rankings exactly.
 
 ## Original reference measurements
 
@@ -54,7 +54,7 @@ The newer CV supplies contact details, education and employment dates, the Resea
 
 Aadarsha confirmed Raleigh-Durham, NC as the current location and supplied a screenshot of Wright State courses. The six selected subjects cover AI, data science, search, distributed systems and algorithms, including work with biological data. The website and résumé use shortened subject names. Both source CVs remain unchanged.
 
-The default catalog has six case studies. Four describe projects, one covers work at Procit B.V. and one covers usability research at Kathmandu University. FormFlow is an independent implementation with synthetic data. Its browser demo uses local storage, while the downloadable app uses Spring Boot and PostgreSQL. About uses the supplied illustrated portrait. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The separate demo catalog retains the sample viewer with multiple pages.
+The default catalog has five public case studies. Three describe projects, one covers work at Procit B.V. and one covers usability research at Kathmandu University. FormFlow is an independent implementation with synthetic data. Its browser demo uses local storage, while the downloadable app uses Spring Boot and PostgreSQL. About uses the supplied illustrated portrait. The two degree graphics are labeled education summaries. Official scans and verification links were unavailable. The separate demo catalog retains the sample viewer with multiple pages.
 
 ## Skills and résumé
 
